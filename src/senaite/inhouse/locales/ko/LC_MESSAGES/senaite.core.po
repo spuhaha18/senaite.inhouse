@@ -66,7 +66,7 @@ msgstr "&larr; 돌아가기"
 
 #: senaite/core/browser/samples/templates/multi_results.pt:46
 msgid "&larr; Go back to see all samples"
-msgstr "&larr; 전체 시료 목록으로 돌아가기"
+msgstr "&larr; 전체 검체 목록으로 돌아가기"
 
 #: bika/lims/validators.py:884
 msgid "'Max' value must be above 'Min' value"
@@ -176,11 +176,11 @@ msgstr "단순 이미지 첨부"
 
 #: bika/lims/profiles/default/types/ARTemplate.xml
 msgid "AR Template"
-msgstr "시료 템플릿"
+msgstr "검체 템플릿"
 
 #: bika/lims/profiles/default/types/ARTemplates.xml
 msgid "AR Templates"
-msgstr "시료 템플릿"
+msgstr "검체 템플릿"
 
 #: bika/lims/profiles/default/types/ARReport.xml
 msgid "ARReport"
@@ -284,7 +284,7 @@ msgstr "이중시험 추가"
 
 #: senaite/core/browser/viewlets/templates/add_samples.pt:22
 msgid "Add Samples"
-msgstr "시료 추가"
+msgstr "검체 추가"
 
 #: senaite/core/api/remarks.py:492
 msgid "Add a remark..."
@@ -309,11 +309,11 @@ msgstr "새 첨부파일 추가"
 
 #: bika/lims/content/analysisrequest.py:1026
 msgid "Add one or more attachments to describe the sample in this sample, or to specify your request."
-msgstr "시료를 설명하거나 의뢰 내용을 구체화할 첨부파일을 하나 이상 추가하십시오."
+msgstr "검체를 설명하거나 의뢰 내용을 구체화할 첨부파일을 하나 이상 추가하십시오."
 
 #: senaite/core/browser/samples/view.py:879
 msgid "Add or remove labels on the selected samples"
-msgstr "선택한 시료의 라벨 추가 또는 제거"
+msgstr "선택한 검체의 라벨 추가 또는 제거"
 
 #: senaite/core/api/remarks.py:477
 msgid "Add remarks"
@@ -354,7 +354,7 @@ msgstr "사용 가능한 스티커 템플릿"
 
 #: bika/lims/content/sampletype.py:204
 msgid "Admitted stickers for the sample type"
-msgstr "이 시료 유형에 사용할 수 있는 스티커"
+msgstr "이 검체 유형에 사용할 수 있는 스티커"
 
 #: senaite/core/browser/install/templates/senaite-overview.pt:138
 msgid "Advanced"
@@ -437,7 +437,7 @@ msgstr "허용된 시험 상태: {allowed_states}, "
 
 #: senaite/core/exportimport/instruments/importer.py:368
 msgid "Allowed sample states: {allowed_states}, "
-msgstr "허용된 시료 상태: {allowed_states}, "
+msgstr "허용된 검체 상태: {allowed_states}, "
 
 #: senaite/core/browser/worksheets/worksheet/templates/print/sample_by_column.pt:60
 #: senaite/core/browser/worksheets/worksheet/templates/print/sample_by_row.pt:60
@@ -478,7 +478,7 @@ msgstr "시험"
 
 #: senaite/core/exportimport/instruments/importer.py:657
 msgid "Analysis '{keyword}' of sample '{sid}' has the result '{result}' set, which is kept due to the selected override option"
-msgstr "시료 '{sid}'의 시험 '{keyword}'에 이미 결과 '{result}'이(가) 있으며, 선택한 덮어쓰기 옵션에 따라 유지됩니다"
+msgstr "검체 '{sid}'의 시험 '{keyword}'에 이미 결과 '{result}'이(가) 있으며, 선택한 덮어쓰기 옵션에 따라 유지됩니다"
 
 #: bika/lims/content/abstractbaseanalysis.py:362
 msgid "Analysis Keyword"
@@ -539,7 +539,7 @@ msgstr "시험 조건을 수정했습니다: {}"
 
 #: bika/lims/content/bikasetup.py:412
 msgid "Analysis specifications which are edited directly on the Sample."
-msgstr "시료에서 직접 수정한 시험 규격입니다."
+msgstr "검체에서 직접 수정한 시험 규격입니다."
 
 #: senaite/core/content/interpretationtemplate.py:59
 msgid "Analysis templates"
@@ -618,7 +618,7 @@ msgstr "선택 항목 필드에는 옵션이 두 개 이상 필요합니다"
 
 #: senaite/core/browser/viewlets/templates/attachments.pt:244
 msgid "Attach to Sample"
-msgstr "시료에 첨부"
+msgstr "검체에 첨부"
 
 #: senaite/core/exportimport/instruments/importer.py:815
 msgid "Attached file '{filename}' to worksheet {worksheet}"
@@ -664,7 +664,7 @@ msgstr "시험 '{}'에 첨부파일을 추가했습니다"
 
 #: senaite/core/browser/attachment/attachment.py:281
 msgid "Attachment added to the current sample"
-msgstr "현재 시료에 첨부파일을 추가했습니다"
+msgstr "현재 검체에 첨부파일을 추가했습니다"
 
 #: senaite/core/browser/widgets/services_widget.py:326
 msgid "Attachment required"
@@ -722,7 +722,7 @@ msgstr "접수 시 자동 분할"
 
 #: senaite/core/content/senaitesetup.py:1030
 msgid "Auto-receive samples"
-msgstr "시료 자동 접수"
+msgstr "검체 자동 접수"
 
 #: senaite/core/browser/worksheets/worksheet/templates/manage_results.pt:166
 msgid "Autofill"
@@ -738,11 +738,11 @@ msgstr "자동 로그아웃"
 
 #: bika/lims/content/bikasetup.py:476
 msgid "Automatic verification of samples"
-msgstr "시료 자동 검토"
+msgstr "검체 자동 검토"
 
 #: bika/lims/content/artemplate.py:242
 msgid "Automatically redirect the user to the partitions creation view when Sample is received."
-msgstr "시료가 접수되면 분할 생성 화면으로 자동 이동합니다."
+msgstr "검체가 접수되면 분할 생성 화면으로 자동 이동합니다."
 
 #: bika/lims/content/analysisservice.py:76
 msgid "Available instruments based on the selected methods."
@@ -1048,7 +1048,7 @@ msgstr "변경 내용을 저장했습니다."
 
 #: senaite/core/browser/viewlets/templates/sampleheader.pt:100
 msgid "Changes will be propagated to partitions"
-msgstr "변경 내용이 분할 시료에도 적용됩니다"
+msgstr "변경 내용이 분할 검체에도 적용됩니다"
 
 #: bika/lims/content/method.py:67
 msgid "Check if the method has been accredited"
@@ -1060,11 +1060,11 @@ msgstr "이 시험항목이 시험실의 인정 범위에 포함되면 선택하
 
 #: bika/lims/content/samplepoint.py:122
 msgid "Check this box if the samples taken at this point are 'composite' and put together from more than one sub sample, e.g. several surface samples from a dam mixed together to be a representative sample for the dam. The default, unchecked, indicates 'grab' samples"
-msgstr "이 지점에서 채취한 시료가 여러 부분 시료를 합친 '혼합' 시료이면 선택하십시오. 선택하지 않으면 '단일' 시료로 처리합니다"
+msgstr "이 지점에서 채취한 검체가 여러 부분 검체를 합친 '혼합' 검체이면 선택하십시오. 선택하지 않으면 '단일' 검체로 처리합니다"
 
 #: senaite/core/content/samplecontainer.py:86
 msgid "Check this box if this container is already preserved.Setting this will short-circuit the preservation workflow for sample partitions stored in this container."
-msgstr "용기가 이미 보존 처리된 경우 선택하십시오. 선택하면 이 용기에 보관된 분할 시료는 보존 단계를 건너뜁니다."
+msgstr "용기가 이미 보존 처리된 경우 선택하십시오. 선택하면 이 용기에 보관된 분할 검체는 보존 단계를 건너뜁니다."
 
 #: bika/lims/content/laboratory.py:112
 msgid "Check this box if your laboratory is accredited"
@@ -1072,7 +1072,7 @@ msgstr "시험실이 인정을 받았으면 선택하십시오"
 
 #: bika/lims/content/analysisservice.py:130
 msgid "Check this box to ensure a separate sample container is used for this analysis service"
-msgstr "이 시험항목에 별도의 시료 용기를 사용하려면 선택하십시오"
+msgstr "이 시험항목에 별도의 검체 용기를 사용하려면 선택하십시오"
 
 #: bika/lims/content/analysisservice.py:260
 msgid "Checkbox"
@@ -1085,19 +1085,19 @@ msgstr "선택 항목"
 
 #: senaite/core/content/senaitesetup.py:1174
 msgid "Choose the default template for 'large' stickers. Note: Sample-specific 'large' stickers are configured based on their sample type."
-msgstr "'대형' 스티커의 기본 템플릿을 선택하십시오. 참고: 시료별 '대형' 스티커는 시료 유형에서 설정합니다."
+msgstr "'대형' 스티커의 기본 템플릿을 선택하십시오. 참고: 검체별 '대형' 스티커는 검체 유형에서 설정합니다."
 
 #: bika/lims/content/bikasetup.py:1038
 msgid "Choose the default template for 'large' stickers.<br/><strong>Note:</strong> Sample-specific 'large' stickers are configured based on their sample type."
-msgstr "'대형' 스티커의 기본 템플릿을 선택하십시오.<br/><strong>참고:</strong> 시료별 '대형' 스티커는 시료 유형에서 설정합니다."
+msgstr "'대형' 스티커의 기본 템플릿을 선택하십시오.<br/><strong>참고:</strong> 검체별 '대형' 스티커는 검체 유형에서 설정합니다."
 
 #: senaite/core/content/senaitesetup.py:1162
 msgid "Choose the default template for 'small' stickers. Note: Sample-specific 'small' stickers are configured based on their sample type."
-msgstr "'소형' 스티커의 기본 템플릿을 선택하십시오. 참고: 시료별 '소형' 스티커는 시료 유형에서 설정합니다."
+msgstr "'소형' 스티커의 기본 템플릿을 선택하십시오. 참고: 검체별 '소형' 스티커는 검체 유형에서 설정합니다."
 
 #: bika/lims/content/bikasetup.py:1019
 msgid "Choose the default template for 'small' stickers.<br/><strong>Note:</strong> Sample-specific 'small' stickers are configured based on their sample type."
-msgstr "'소형' 스티커의 기본 템플릿을 선택하십시오.<br/><strong>참고:</strong> 시료별 '소형' 스티커는 시료 유형에서 설정합니다."
+msgstr "'소형' 스티커의 기본 템플릿을 선택하십시오.<br/><strong>참고:</strong> 검체별 '소형' 스티커는 검체 유형에서 설정합니다."
 
 #: bika/lims/content/bikasetup.py:530
 msgid "Choose type of multiple verification for the same user.This setting can enable/disable verifying/consecutively verifyingmore than once for the same user."
@@ -1105,11 +1105,11 @@ msgstr "동일 사용자의 다중 검토 방식을 선택하십시오. 동일 �
 
 #: bika/lims/content/bikasetup.py:977
 msgid "Choose when stickers should be automatically printed:<br/><ul><li><strong>Register:</strong> Stickers are printed  automatically when new samples are created.</li><li><strong>Receive:</strong> Stickers are printed  automatically when samples are received.</li><li><strong>None:</strong> Disables automatic sticker printing.</li></ul>"
-msgstr "스티커를 자동으로 인쇄할 시점을 선택하십시오:<br/><ul><li><strong>등록:</strong> 새 시료를 생성할 때 자동으로 인쇄합니다.</li><li><strong>접수:</strong> 시료를 접수할 때 자동으로 인쇄합니다.</li><li><strong>없음:</strong> 자동 인쇄를 사용하지 않습니다.</li></ul>"
+msgstr "스티커를 자동으로 인쇄할 시점을 선택하십시오:<br/><ul><li><strong>등록:</strong> 새 검체를 생성할 때 자동으로 인쇄합니다.</li><li><strong>접수:</strong> 검체를 접수할 때 자동으로 인쇄합니다.</li><li><strong>없음:</strong> 자동 인쇄를 사용하지 않습니다.</li></ul>"
 
 #: senaite/core/content/senaitesetup.py:1131
 msgid "Choose when stickers should be automatically printed:<br/><ul><li><strong>Register:</strong> Stickers are printed automatically when new samples are created.</li><li><strong>Receive:</strong> Stickers are printed automatically when samples are received.</li><li><strong>None:</strong> Disables automatic sticker printing.</li></ul>"
-msgstr "스티커를 자동으로 인쇄할 시점을 선택하십시오:<br/><ul><li><strong>등록:</strong> 새 시료를 생성할 때 자동으로 인쇄합니다.</li><li><strong>접수:</strong> 시료를 접수할 때 자동으로 인쇄합니다.</li><li><strong>없음:</strong> 자동 인쇄를 사용하지 않습니다.</li></ul>"
+msgstr "스티커를 자동으로 인쇄할 시점을 선택하십시오:<br/><ul><li><strong>등록:</strong> 새 검체를 생성할 때 자동으로 인쇄합니다.</li><li><strong>접수:</strong> 검체를 접수할 때 자동으로 인쇄합니다.</li><li><strong>없음:</strong> 자동 인쇄를 사용하지 않습니다.</li></ul>"
 
 #: senaite/core/skins/senaite_templates/senaite_widgets/addresswidget.pt:113
 #: senaite/core/z3cform/widgets/address.py:225
@@ -1190,11 +1190,11 @@ msgstr "의뢰처 참조번호"
 
 #: senaite/core/browser/samples/view.py:206
 msgid "Client SID"
-msgstr "의뢰처 시료 ID"
+msgstr "의뢰처 검체 ID"
 
 #: bika/lims/content/analysisrequest.py:851
 msgid "Client Sample ID"
-msgstr "의뢰처 시료 ID"
+msgstr "의뢰처 검체 ID"
 
 #: senaite/core/registry/schema.py:39
 msgid "Client Settings"
@@ -1239,7 +1239,7 @@ msgstr "현장시험 표 접기"
 
 #: senaite/core/registry/schema.py:134
 msgid "Collapse field analysis table in sample view"
-msgstr "시료 화면에서 현장시험 표 접기"
+msgstr "검체 화면에서 현장시험 표 접기"
 
 #: senaite/core/registry/schema.py:140
 msgid "Collapse lab analysis table"
@@ -1247,7 +1247,7 @@ msgstr "시험실 시험 표 접기"
 
 #: senaite/core/registry/schema.py:141
 msgid "Collapse lab analysis table in sample view"
-msgstr "시료 화면에서 시험실 시험 표 접기"
+msgstr "검체 화면에서 시험실 시험 표 접기"
 
 #: senaite/core/registry/schema.py:147
 msgid "Collapse qc analysis table"
@@ -1255,7 +1255,7 @@ msgstr "QC 시험 표 접기"
 
 #: senaite/core/registry/schema.py:148
 msgid "Collapse qc analysis table in sample view"
-msgstr "시료 화면에서 QC 시험 표 접기"
+msgstr "검체 화면에서 QC 시험 표 접기"
 
 #: senaite/core/browser/samples/rejection/templates/rejection_report.pt:117
 msgid "Collected"
@@ -1293,11 +1293,11 @@ msgstr "혼합"
 
 #: bika/lims/content/artemplate.py:109
 msgid "Composite sample"
-msgstr "혼합 시료"
+msgstr "혼합 검체"
 
 #: bika/lims/content/analysisservice.py:267
 msgid "Conditions to ask for this analysis on sample registration. For instance, laboratory may want the user to input the temperature, the ramp and flow when a thermogravimetric (TGA) analysis is selected on sample registration. The information provided will be later considered by the laboratory personnel when performing the test."
-msgstr "시료 등록 시 이 시험에 대해 입력받을 조건입니다. 예를 들어 열중량분석(TGA)을 선택하면 온도, 승온 속도, 유량을 입력받을 수 있습니다. 입력한 정보는 시험을 수행할 때 참고합니다."
+msgstr "검체 등록 시 이 시험에 대해 입력받을 조건입니다. 예를 들어 열중량분석(TGA)을 선택하면 온도, 승온 속도, 유량을 입력받을 수 있습니다. 입력한 정보는 시험을 수행할 때 참고합니다."
 
 #: bika/lims/content/laboratory.py:99
 msgid "Confidence Level %"
@@ -1313,7 +1313,7 @@ msgstr ""
 
 #: senaite/core/registry/schema.py:161
 msgid "Configuration for the sample header information"
-msgstr "시료 머리글 정보 설정"
+msgstr "검체 머리글 정보 설정"
 
 #: senaite/core/browser/samples/manage_sample_fields.py:119
 msgid "Configuration restored to default values."
@@ -1329,7 +1329,7 @@ msgstr "표 열 설정"
 
 #: bika/lims/content/artemplate.py:173
 msgid "Configure the sample partitions and preservations for this template. Assign analyses to the different partitions on the template's Analyses tab"
-msgstr "이 템플릿의 분할 시료와 보존 방법을 설정하십시오. 시험 탭에서 각 분할에 시험을 배정합니다"
+msgstr "이 템플릿의 분할 검체와 보존 방법을 설정하십시오. 시험 탭에서 각 분할에 시험을 배정합니다"
 
 #: senaite/core/browser/clients/client/contacts/templates/login_details.pt:253
 msgid "Confirm password"
@@ -1362,7 +1362,7 @@ msgstr "담당자"
 
 #: bika/lims/browser/templates/analysisreport_info.pt:72
 msgid "Contained Samples"
-msgstr "포함된 시료"
+msgstr "포함된 검체"
 
 #: senaite/core/browser/samples/templates/partition_magic.pt:175
 msgid "Container"
@@ -1424,7 +1424,7 @@ msgstr "현재 열의 값을 오른쪽의 다른 열에 복사"
 
 #: bika/lims/browser/analysisrequest/templates/ar_add2.pt:443
 msgid "Copy the value of the first sample to the others"
-msgstr "첫 번째 시료의 값을 나머지에 복사"
+msgstr "첫 번째 검체의 값을 나머지에 복사"
 
 #: senaite/core/browser/samples/view.py:901
 msgid "Copy to new"
@@ -1436,7 +1436,7 @@ msgstr "값 {}개를 정수로 변환할 수 없습니다: {}"
 
 #: bika/lims/browser/analysisrequest/add2.py:2368
 msgid "Could not create the following sample(s) due to transaction conflicts, please retry them: ${rows}"
-msgstr "트랜잭션 충돌로 다음 시료를 생성하지 못했습니다. 다시 시도하십시오: ${rows}"
+msgstr "트랜잭션 충돌로 다음 검체를 생성하지 못했습니다. 다시 시도하십시오: ${rows}"
 
 #: senaite/core/browser/clients/client/contacts/login_details.py:228
 msgid "Could not link User: ${error}"
@@ -1444,7 +1444,7 @@ msgstr "사용자를 연결할 수 없습니다: ${error}"
 
 #: bika/lims/browser/workflow/client.py:52
 msgid "Could not load PDF for sample {}"
-msgstr "시료 {}의 PDF를 불러올 수 없습니다"
+msgstr "검체 {}의 PDF를 불러올 수 없습니다"
 
 #: bika/lims/browser/publish/emailview.py:558
 msgid "Could not send email to {0} ({1})"
@@ -1452,7 +1452,7 @@ msgstr "{0}({1})에게 이메일을 보낼 수 없습니다"
 
 #: bika/lims/browser/workflow/analysisrequest.py:217
 msgid "Could not transition samples to the sampled state"
-msgstr "시료를 채취 완료 상태로 변경할 수 없습니다"
+msgstr "검체를 채취 완료 상태로 변경할 수 없습니다"
 
 #: senaite/core/browser/idserver/templates/numbergenerator.pt:103
 msgid "Counter <span class=\"sort-indicator\" />"
@@ -1477,7 +1477,7 @@ msgstr "청구서 PDF 생성"
 
 #: senaite/core/browser/samples/templates/partition_magic.pt:264
 msgid "Create Partitions"
-msgstr "분할 시료 생성"
+msgstr "분할 검체 생성"
 
 #: senaite/core/browser/install/templates/senaite-addsite.pt:214
 msgid "Create SENAITE Site"
@@ -1497,7 +1497,7 @@ msgstr "새 사용자 생성"
 
 #: senaite/core/browser/samples/view.py:868
 msgid "Create a new worksheet for the selected samples"
-msgstr "선택한 시료로 새 워크시트 생성"
+msgstr "선택한 검체로 새 워크시트 생성"
 
 #: senaite/core/browser/worksheets/templates/view.pt:26
 msgid "Create new worksheet"
@@ -1505,7 +1505,7 @@ msgstr "새 워크시트 생성"
 
 #: senaite/core/profiles/default/workflows/senaite_sample_workflow/definition.xml
 msgid "Create partitions"
-msgstr "분할 시료 생성"
+msgstr "분할 검체 생성"
 
 #: senaite/core/browser/clients/client/attachments/view.py:71
 msgid "Created"
@@ -1522,7 +1522,7 @@ msgstr "생성일"
 
 #: senaite/core/browser/samples/partition_magic.py:113
 msgid "Created {} partitions: {}"
-msgstr "분할 시료 {}개를 생성했습니다: {}"
+msgstr "분할 검체 {}개를 생성했습니다: {}"
 
 #: senaite/core/browser/clients/client/attachments/view.py:75
 #: senaite/core/browser/samples/view.py:148
@@ -1629,7 +1629,7 @@ msgstr "의뢰일"
 
 #: bika/lims/content/analysisrequest.py:1075
 msgid "Date Sample Received"
-msgstr "시료 접수일"
+msgstr "검체 접수일"
 
 #: senaite/core/browser/samples/view.py:161
 msgid "Date Sampled"
@@ -1706,7 +1706,7 @@ msgstr "이 의뢰처의 성적서에 사용할 소수점 기호입니다."
 
 #: bika/lims/content/client.py:134
 msgid "Default CC contacts for new samples. If set, these contacts are automatically selected in the sample add form."
-msgstr "새 시료의 기본 참조 담당자입니다. 설정하면 시료 추가 화면에서 자동으로 선택됩니다."
+msgstr "새 검체의 기본 참조 담당자입니다. 설정하면 검체 추가 화면에서 자동으로 선택됩니다."
 
 #: bika/lims/content/analysisservice.py:165
 msgid "Default Container"
@@ -1718,7 +1718,7 @@ msgstr "기본 부서"
 
 #: bika/lims/content/client.py:167
 msgid "Default Emails to CC all published Samples for this client"
-msgstr "이 의뢰처의 모든 발행 시료에 참조로 넣을 기본 이메일"
+msgstr "이 의뢰처의 모든 발행 검체에 참조로 넣을 기본 이메일"
 
 #: bika/lims/content/abstractbaseanalysis.py:414
 msgid "Default Instrument"
@@ -1742,11 +1742,11 @@ msgstr "기본 스티커 템플릿"
 
 #: bika/lims/content/client.py:99
 msgid "Default contact for new samples. If set, this contact is automatically selected in the sample add form."
-msgstr "새 시료의 기본 담당자입니다. 설정하면 시료 추가 화면에서 자동으로 선택됩니다."
+msgstr "새 검체의 기본 담당자입니다. 설정하면 검체 추가 화면에서 자동으로 선택됩니다."
 
 #: bika/lims/content/bikasetup.py:1216
 msgid "Default count of Sample to add."
-msgstr "추가할 시료의 기본 개수입니다."
+msgstr "추가할 검체의 기본 개수입니다."
 
 #: bika/lims/content/bikasetup.py:312
 #: bika/lims/content/client.py:229
@@ -1795,7 +1795,7 @@ msgstr "결과 입력 시 표시할 기본 결과"
 
 #: senaite/core/content/senaitesetup.py:1073
 msgid "Default sample retention period"
-msgstr "시료 기본 보관기간"
+msgstr "검체 기본 보관기간"
 
 #: bika/lims/content/bikasetup.py:326
 msgid "Default scientific notation format for reports"
@@ -1824,7 +1824,7 @@ msgstr "기본값"
 
 #: bika/lims/content/bikasetup.py:1217
 msgid "Default value of the 'Sample count' when users click 'ADD' button to create new Samples"
-msgstr "'추가' 버튼으로 새 시료를 만들 때 사용할 '시료 수' 기본값"
+msgstr "'추가' 버튼으로 새 검체를 만들 때 사용할 '검체 수' 기본값"
 
 #: bika/lims/content/method.py:57
 msgid "Define an identifier code for the method. It must be unique."
@@ -1844,15 +1844,15 @@ msgstr "값을 지수 표기로 변환할 때의 정밀도를 지정하십시오
 
 #: bika/lims/content/analysisrequest.py:494
 msgid "Define the sampler supposed to do the sample in the scheduled date"
-msgstr "예정일에 시료를 채취할 채취자를 지정하십시오"
+msgstr "예정일에 검체를 채취할 채취자를 지정하십시오"
 
 #: senaite/core/content/senaitesetup.py:1112
 msgid "Define the template for the email body that will be automatically sent to primary contacts and laboratory managers when a sample is invalidated. The following placeholders are supported: $sample_id, $retest_id, $retest_link, $reason, $lab_address."
-msgstr "시료가 무효화될 때 주 담당자와 시험실 관리자에게 자동 발송할 이메일 본문 템플릿입니다. 사용할 수 있는 치환자: $sample_id, $retest_id, $retest_link, $reason, $lab_address."
+msgstr "검체가 무효화될 때 주 담당자와 시험실 관리자에게 자동 발송할 이메일 본문 템플릿입니다. 사용할 수 있는 치환자: $sample_id, $retest_id, $retest_link, $reason, $lab_address."
 
 #: bika/lims/content/sampletype.py:232
 msgid "Defines the stickers to use for this sample type."
-msgstr "이 시료 유형에 사용할 스티커를 지정합니다."
+msgstr "이 검체 유형에 사용할 스티커를 지정합니다."
 
 #: bika/lims/browser/fields/coordinatefield.py:36
 msgid "Degrees"
@@ -1966,7 +1966,7 @@ msgstr "반출"
 
 #: senaite/core/browser/samples/templates/dispatch_samples.pt:15
 msgid "Dispatch samples"
-msgstr "시료 반출"
+msgstr "검체 반출"
 
 #: senaite/core/browser/samples/view.py:379
 #: senaite/core/profiles/default/workflows/senaite_sample_workflow/definition.xml
@@ -1995,7 +1995,7 @@ msgstr "검출한계 선택기 표시"
 
 #: bika/lims/content/bikasetup.py:722
 msgid "Display sample partitions to clients"
-msgstr "의뢰처에 분할 시료 표시"
+msgstr "의뢰처에 분할 검체 표시"
 
 #: senaite/core/browser/samples/templates/dispose_samples.pt:80
 #: senaite/core/profiles/default/workflows/senaite_referencesample_workflow/definition.xml
@@ -2005,7 +2005,7 @@ msgstr "폐기"
 
 #: senaite/core/browser/samples/templates/dispose_samples.pt:15
 msgid "Dispose samples"
-msgstr "시료 폐기"
+msgstr "검체 폐기"
 
 #: senaite/core/browser/samples/view.py:391
 #: senaite/core/profiles/default/workflows/senaite_referencesample_workflow/definition.xml
@@ -2118,7 +2118,7 @@ msgstr "이중시험 QC"
 
 #: senaite/core/profiles/default/workflows/senaite_sample_workflow/definition.xml
 msgid "Duplicate Sample"
-msgstr "시료 복제"
+msgstr "검체 복제"
 
 #: bika/lims/content/abstractbaseanalysis.py:479
 msgid "Duplicate Variation %"
@@ -2130,7 +2130,7 @@ msgstr "선택 항목 필드에 중복된 키가 있습니다"
 
 #: bika/lims/browser/workflow/analysisrequest.py:443
 msgid "Duplicated samples: {}"
-msgstr "복제한 시료: {}"
+msgstr "복제한 검체: {}"
 
 #: senaite/core/profiles/default/types/DynamicAnalysisSpec.xml
 msgid "Dynamic Analysis Specification"
@@ -2207,11 +2207,11 @@ msgstr "이메일 제목"
 
 #: senaite/core/content/senaitesetup.py:1111
 msgid "Email body for Sample Invalidation notifications"
-msgstr "시료 무효화 알림 이메일 본문"
+msgstr "검체 무효화 알림 이메일 본문"
 
 #: senaite/core/content/senaitesetup.py:1095
 msgid "Email body for Sample Rejection notifications"
-msgstr "시료 반려 알림 이메일 본문"
+msgstr "검체 반려 알림 이메일 본문"
 
 #: bika/lims/browser/publish/emailview.py:158
 msgid "Email cancelled"
@@ -2224,7 +2224,7 @@ msgstr "이메일 알림"
 
 #: senaite/core/content/senaitesetup.py:1085
 msgid "Email notification on Sample rejection"
-msgstr "시료 반려 시 이메일 알림"
+msgstr "검체 반려 시 이메일 알림"
 
 #: senaite/core/content/resultsreport.py:258
 msgid "Email send log"
@@ -2248,19 +2248,19 @@ msgstr "워크시트에서 장비 중복 사용을 허용합니다."
 
 #: senaite/core/content/senaitesetup.py:1040
 msgid "Enable Sample Preservation"
-msgstr "시료 보존 사용"
+msgstr "검체 보존 사용"
 
 #: bika/lims/content/bikasetup.py:411
 msgid "Enable Sample Specifications"
-msgstr "시료 규격 사용"
+msgstr "검체 규격 사용"
 
 #: senaite/core/content/senaitesetup.py:1012
 msgid "Enable Sampling"
-msgstr "시료 채취 사용"
+msgstr "검체 채취 사용"
 
 #: senaite/core/content/senaitesetup.py:1020
 msgid "Enable Sampling Scheduling"
-msgstr "시료 채취 일정 사용"
+msgstr "검체 채취 일정 사용"
 
 #: bika/lims/content/bikasetup.py:224
 msgid "Enable global Audit Log"
@@ -2272,7 +2272,7 @@ msgstr "전체 감사추적 사용"
 
 #: bika/lims/content/artemplate.py:119
 msgid "Enable sampling workflow for the created sample"
-msgstr "생성한 시료에 채취 단계 사용"
+msgstr "생성한 검체에 채취 단계 사용"
 
 #: senaite/core/content/senaitesetup.py:980
 msgid "Enable the Results Report Printing workflow"
@@ -2280,11 +2280,11 @@ msgstr "결과 성적서 인쇄 단계 사용"
 
 #: senaite/core/content/senaitesetup.py:1000
 msgid "Enable the Sample Dispatch workflow"
-msgstr "시료 반출 단계 사용"
+msgstr "검체 반출 단계 사용"
 
 #: senaite/core/content/senaitesetup.py:990
 msgid "Enable the Sample Dispose workflow"
-msgstr "시료 폐기 단계 사용"
+msgstr "검체 폐기 단계 사용"
 
 #: bika/lims/browser/pricelist.py:68
 msgid "End Date"
@@ -2309,7 +2309,7 @@ msgstr "할인율을 입력하십시오"
 
 #: bika/lims/browser/analysisrequest/templates/ar_add2.pt:453
 msgid "Enter individual values for this field per sample"
-msgstr "시료별로 이 필드의 값을 각각 입력하십시오"
+msgstr "검체별로 이 필드의 값을 각각 입력하십시오"
 
 #: bika/lims/content/abstractbaseanalysis.py:576
 #: bika/lims/content/labproduct.py:48
@@ -2362,7 +2362,7 @@ msgstr "시험 추이"
 
 #: senaite/core/browser/dashboard/dashboard.py:453
 msgid "Evolution of Samples"
-msgstr "시료 추이"
+msgstr "검체 추이"
 
 #: senaite/core/browser/dashboard/dashboard.py:535
 msgid "Evolution of Worksheets"
@@ -2529,7 +2529,7 @@ msgstr "필터 이름"
 
 #: senaite/core/browser/samples/view.py:601
 msgid "Filter samples by this analysis"
-msgstr "이 시험으로 시료 필터"
+msgstr "이 시험으로 검체 필터"
 
 # senaite.app.listing: Column-filter row — text-input placeholder
 msgid "Filter..."
@@ -2596,7 +2596,7 @@ msgstr "함수"
 
 #: senaite/core/browser/samples/view.py:736
 msgid "Future dated sample"
-msgstr "미래 날짜의 시료"
+msgstr "미래 날짜의 검체"
 
 #: senaite/core/browser/dexterity/views.py:206
 #: senaite/core/browser/viewlets/templates/resultsinterpretation.pt:27
@@ -2709,7 +2709,7 @@ msgstr "ID 템플릿 <span class=\"sort-indicator\" />"
 
 #: bika/lims/content/samplepoint.py:84
 msgid "If a sample is taken periodically at this sample point, enter frequency here, e.g. weekly"
-msgstr "이 지점에서 주기적으로 시료를 채취하면 주기를 입력하십시오. 예: 매주"
+msgstr "이 지점에서 주기적으로 검체를 채취하면 주기를 입력하십시오. 예: 매주"
 
 #: bika/lims/content/abstractbaseanalysis.py:317
 msgid "If checked, a selection list will be displayed next to the analysis' result field in results entry views. By using this selector, the analyst will be able to set the value as a Detection Limit (LDL or UDL) instead of a regular result"
@@ -2737,7 +2737,7 @@ msgstr "사용하면 시험 이름을 기울임꼴로 표시합니다."
 
 #: bika/lims/content/abstractbaseanalysis.py:805
 msgid "If enabled, this analysis and its results will not be displayed by default in reports. This setting can be overrided in Analysis Profile and/or Sample"
-msgstr "사용하면 이 시험과 결과가 기본적으로 성적서에 표시되지 않습니다. 시험 프로파일이나 시료에서 변경할 수 있습니다"
+msgstr "사용하면 이 시험과 결과가 기본적으로 성적서에 표시되지 않습니다. 시험 프로파일이나 검체에서 변경할 수 있습니다"
 
 #: bika/lims/content/batch.py:138
 msgid "If no Title value is entered, the Batch ID will be used."
@@ -2753,11 +2753,11 @@ msgstr "필요하면 이 시험방법에 연결된 시험항목에 사용할 계
 
 #: senaite/core/content/interpretationtemplate.py:72
 msgid "If set, this interpretation template will only be available for selection on samples from these types"
-msgstr "설정하면 이 해석 템플릿을 해당 유형의 시료에서만 선택할 수 있습니다"
+msgstr "설정하면 이 해석 템플릿을 해당 유형의 검체에서만 선택할 수 있습니다"
 
 #: senaite/core/content/interpretationtemplate.py:60
 msgid "If set, this interpretation template will only be available for selection on samples that have assigned any of these analysis templates"
-msgstr "설정하면 이 해석 템플릿을 해당 시험 템플릿이 지정된 시료에서만 선택할 수 있습니다"
+msgstr "설정하면 이 해석 템플릿을 해당 시험 템플릿이 지정된 검체에서만 선택할 수 있습니다"
 
 #: bika/lims/content/abstractbaseanalysis.py:69
 msgid "If text is entered here, it is used instead of the title when the service is listed in column headings. HTML formatting is allowed."
@@ -2765,7 +2765,7 @@ msgstr "여기에 입력한 내용은 시험항목이 열 머리글로 표시될
 
 #: senaite/core/exportimport/import.pt:74
 msgid "If the system doesn't find any match (Sample, Reference Analysis or Duplicate), it will use the record's identifier to find matches for Reference Sample IDs. <br /> If a Reference Sample ID is found, the system will automatically create a Calibration Test (Reference Analysis) and will link it to the selected Instrument."
-msgstr "일치하는 항목(시료, 표준시료 시험, 이중시험)이 없으면 기록의 식별자로 표준시료 ID를 찾습니다. <br /> 표준시료 ID가 있으면 시스템이 자동으로 교정시험(표준시료 시험)을 생성하여 선택한 장비에 연결합니다."
+msgstr "일치하는 항목(검체, 표준시료 시험, 이중시험)이 없으면 기록의 식별자로 표준시료 ID를 찾습니다. <br /> 표준시료 ID가 있으면 시스템이 자동으로 교정시험(표준시료 시험)을 생성하여 선택한 장비에 연결합니다."
 
 #: bika/lims/content/worksheettemplate.py:141
 msgid "If unchecked, Lab Managers won't be able to assign the same Instrument more than one Analyses while creating a Worksheet."
@@ -2790,11 +2790,11 @@ msgstr "가져오기 데이터 인터페이스"
 
 #: senaite/core/exportimport/instruments/importer.py:548
 msgid "Import finished successfully: {updated_ars} Samples and {updated_results} results updated"
-msgstr "가져오기를 완료했습니다: 시료 {updated_ars}개, 결과 {updated_results}개 수정"
+msgstr "가져오기를 완료했습니다: 검체 {updated_ars}개, 결과 {updated_results}개 수정"
 
 #: senaite/core/exportimport/instruments/importer.py:541
 msgid "Import finished successfully: {updated_ars} Samples, {updated_instruments} Instruments and {updated_results} results updated"
-msgstr "가져오기를 완료했습니다: 시료 {updated_ars}개, 장비 {updated_instruments}대, 결과 {updated_results}개 수정"
+msgstr "가져오기를 완료했습니다: 검체 {updated_ars}개, 장비 {updated_instruments}대, 결과 {updated_results}개 수정"
 
 #: bika/lims/browser/resultsimport/autoimportlogs.py:59
 msgid "Imported File"
@@ -3150,7 +3150,7 @@ msgstr "키워드"
 
 #: senaite/core/browser/samples/view.py:249
 msgid "Keywords of the analyses contained in the sample"
-msgstr "시료에 포함된 시험의 키워드"
+msgstr "검체에 포함된 시험의 키워드"
 
 #: bika/lims/browser/templates/analysisservice_info.pt:100
 #: bika/lims/config.py:52
@@ -3447,7 +3447,7 @@ msgstr "번호 생성기 관리"
 
 #: senaite/core/browser/samples/templates/partition_magic.pt:21
 msgid "Manage Partitions"
-msgstr "분할 시료 관리"
+msgstr "분할 검체 관리"
 
 #: senaite/core/profiles/default/types/Worksheet.xml
 msgid "Manage Results"
@@ -3455,7 +3455,7 @@ msgstr "결과 관리"
 
 #: senaite/core/browser/samples/templates/manage_sample_fields.pt:10
 msgid "Manage Sample Form Fields"
-msgstr "시료 입력 필드 관리"
+msgstr "검체 입력 필드 관리"
 
 #: senaite/core/browser/clients/client/contacts/templates/login_details.pt:41
 msgid "Manage linked User"
@@ -3463,15 +3463,15 @@ msgstr "연결된 사용자 관리"
 
 #: senaite/core/browser/viewlets/templates/sampleheader.pt:41
 msgid "Manage sample fields"
-msgstr "시료 필드 관리"
+msgstr "검체 필드 관리"
 
 #: bika/lims/browser/analysisrequest/templates/ar_add_manage.pt:38
 msgid "Manage the order and visibility of the fields displayed in analysis request add forms."
-msgstr "시료 추가 화면에 표시되는 필드의 순서와 표시 여부를 관리합니다."
+msgstr "검체 추가 화면에 표시되는 필드의 순서와 표시 여부를 관리합니다."
 
 #: senaite/core/browser/samples/templates/manage_sample_fields.pt:16
 msgid "Manage the order and visibility of the sample fields."
-msgstr "시료 필드의 순서와 표시 여부를 관리합니다."
+msgstr "검체 필드의 순서와 표시 여부를 관리합니다."
 
 #: senaite/core/browser/controlpanel/departments/view.py:75
 msgid "Manager"
@@ -3496,7 +3496,7 @@ msgstr "결과 수동 입력"
 
 #: bika/lims/browser/publish/reports_listing.py:161
 msgid "Manually publish all contained samples of the selected reports."
-msgstr "선택한 성적서에 포함된 모든 시료를 수동으로 발행합니다."
+msgstr "선택한 성적서에 포함된 모든 검체를 수동으로 발행합니다."
 
 #: senaite/core/exportimport/import.pt:192
 msgid "Manually trigger auto import"
@@ -3512,7 +3512,7 @@ msgstr "제조사"
 
 #: bika/lims/content/analysisrequest.py:1417
 msgid "Mark the sample for internal use only. This means it is only accessible to lab personnel and not to clients."
-msgstr "시료를 내부용으로 표시합니다. 시험실 직원만 볼 수 있고 의뢰처는 볼 수 없습니다."
+msgstr "검체를 내부용으로 표시합니다. 시험실 직원만 볼 수 있고 의뢰처는 볼 수 없습니다."
 
 #: bika/lims/browser/analysisrequest/manage_analyses.py:97
 #: bika/lims/browser/fields/referenceresultsfield.py:38
@@ -3537,11 +3537,11 @@ msgstr "경고 상한"
 
 #: senaite/core/content/samplecontainer.py:79
 msgid "Maximum possible size or volume of samples"
-msgstr "시료의 최대 크기 또는 부피"
+msgstr "검체의 최대 크기 또는 부피"
 
 #: bika/lims/content/container.py:75
 msgid "Maximum possible size or volume of samples."
-msgstr "시료의 최대 크기 또는 부피입니다."
+msgstr "검체의 최대 크기 또는 부피입니다."
 
 #: bika/lims/content/abstractbaseanalysis.py:443
 msgid "Maximum time allowed for completion of the analysis. A late analysis alert is raised when this period elapses"
@@ -3778,15 +3778,15 @@ msgstr "이 시험항목에 선택된 시험방법이 없습니다"
 
 #: senaite/core/exportimport/instruments/importer.py:415
 msgid "No Sample found for {sid}"
-msgstr "{sid} 시료를 찾을 수 없습니다"
+msgstr "{sid} 검체를 찾을 수 없습니다"
 
 #: senaite/core/exportimport/instruments/importer.py:403
 msgid "No Sample with '{allowed_ar_states}' statesfound, and no QC analyses found for {sid}, "
-msgstr "{sid}에 대해 '{allowed_ar_states}' 상태의 시료와 QC 시험을 찾을 수 없습니다, "
+msgstr "{sid}에 대해 '{allowed_ar_states}' 상태의 검체와 QC 시험을 찾을 수 없습니다, "
 
 #: bika/lims/browser/analysisrequest/add2.py:2189
 msgid "No Samples could be created."
-msgstr "시료를 생성하지 못했습니다."
+msgstr "검체를 생성하지 못했습니다."
 
 #: bika/lims/browser/batch/batchbook.py:175
 msgid "No Subgroup"
@@ -3861,7 +3861,7 @@ msgstr "생성된 이중시험이 없습니다"
 #: senaite/core/browser/samples/rejection/templates/reject_samples.pt:135
 #: senaite/core/browser/samples/templates/invalidate_samples.pt:138
 msgid "No email recipients available for this sample"
-msgstr "이 시료에 사용할 수 있는 이메일 수신자가 없습니다"
+msgstr "이 검체에 사용할 수 있는 이메일 수신자가 없습니다"
 
 #: bika/lims/browser/publish/emailview.py:167
 msgid "No email recipients selected"
@@ -3908,7 +3908,7 @@ msgstr "새로 생성된 항목이 없습니다."
 
 #: senaite/core/browser/samples/partition_magic.py:111
 msgid "No partitions were created"
-msgstr "생성된 분할 시료가 없습니다"
+msgstr "생성된 분할 검체가 없습니다"
 
 #: senaite/core/api/remarks.py:493
 msgid "No remarks yet"
@@ -3920,11 +3920,11 @@ msgstr "성적서가 없습니다"
 
 #: senaite/core/browser/samples/invalidate_samples.py:110
 msgid "No samples were invalidated. Please ensure samples are selected and meet the criteria for invalidation."
-msgstr "무효화된 시료가 없습니다. 시료를 선택했는지, 무효화 조건을 충족하는지 확인하십시오."
+msgstr "무효화된 검체가 없습니다. 검체를 선택했는지, 무효화 조건을 충족하는지 확인하십시오."
 
 #: senaite/core/browser/samples/rejection/reject_samples.py:112
 msgid "No samples were rejected"
-msgstr "반려된 시료가 없습니다"
+msgstr "반려된 검체가 없습니다"
 
 #: senaite/core/profiles/default/workflows/senaite_sample_workflow/definition.xml
 msgid "No sampling workflow"
@@ -3956,7 +3956,7 @@ msgstr "선택 항목 필드의 형식이 올바르지 않습니다. 사용할 �
 
 #: senaite/core/browser/samples/templates/multi_results.pt:115
 msgid "No visible analyses for this sample"
-msgstr "이 시료에 표시할 시험이 없습니다"
+msgstr "이 검체에 표시할 시험이 없습니다"
 
 #: senaite/core/browser/form/adapters/analysisservice.py:70
 #: senaite/core/browser/modals/analysis/vocabularies.py:53
@@ -3991,11 +3991,11 @@ msgstr "지정 안 됨"
 
 #: bika/lims/browser/analysisrequest/templates/ar_add_manage.pt:42
 msgid "Note: The settings apply to all Sample Add forms; Required fields can not be deselected."
-msgstr "참고: 이 설정은 모든 시료 추가 화면에 적용되며, 필수 필드는 선택을 해제할 수 없습니다."
+msgstr "참고: 이 설정은 모든 검체 추가 화면에 적용되며, 필수 필드는 선택을 해제할 수 없습니다."
 
 #: senaite/core/browser/samples/templates/manage_sample_fields.pt:19
 msgid "Note: The settings are global and apply to all sample views."
-msgstr "참고: 이 설정은 전체 시료 화면에 적용됩니다."
+msgstr "참고: 이 설정은 전체 검체 화면에 적용됩니다."
 
 #: senaite/core/browser/viewlets/templates/attachments.pt:168
 msgid "Note: You can also drag and drop the attachment rows to change the order they appear in the report."
@@ -4019,7 +4019,7 @@ msgstr "시험 수"
 
 #: senaite/core/browser/samples/templates/partition_magic.pt:82
 msgid "Number of Partitions to create"
-msgstr "생성할 분할 시료 수"
+msgstr "생성할 분할 검체 수"
 
 #: senaite/core/browser/stickers/templates/stickers_preview.pt:39
 msgid "Number of copies"
@@ -4056,7 +4056,7 @@ msgstr "오래된순"
 
 #: bika/lims/content/preservation.py:53
 msgid "Once preserved, the sample must be disposed of within this time period.  If not specified, the sample type retention period will be used."
-msgstr "보존 처리 후 이 기간 안에 시료를 폐기해야 합니다. 지정하지 않으면 시료 유형의 보관기간을 사용합니다."
+msgstr "보존 처리 후 이 기간 안에 검체를 폐기해야 합니다. 지정하지 않으면 검체 유형의 보관기간을 사용합니다."
 
 #: senaite/core/content/dynamicanalysisspec.py:51
 msgid "Only Excel files supported"
@@ -4102,7 +4102,7 @@ msgstr "진행 중인 워크시트"
 
 #: bika/lims/browser/publish/reports_listing.py:128
 msgid "Open email form to send the selected reports to the recipients. This will also publish the contained samples of the reports after the email was successfully sent."
-msgstr "선택한 성적서를 수신자에게 보내는 이메일 양식을 엽니다. 이메일이 발송되면 성적서에 포함된 시료도 발행됩니다."
+msgstr "선택한 성적서를 수신자에게 보내는 이메일 양식을 엽니다. 이메일이 발송되면 성적서에 포함된 검체도 발행됩니다."
 
 #: senaite/core/browser/dashboard/dashboard.py:522
 msgid "Open worksheets with analyses awaiting results"
@@ -4169,7 +4169,7 @@ msgstr "용지 크기"
 
 #: senaite/core/browser/samples/templates/partition_magic.pt:130
 msgid "Partition"
-msgstr "분할 시료"
+msgstr "분할 검체"
 
 #: senaite/core/browser/samples/partition_magic.py:120
 msgid "Partitioning canceled"
@@ -4234,7 +4234,7 @@ msgstr "이메일 본문을 입력하십시오"
 
 #: senaite/core/browser/viewlets/sample/templates/not_sampled.pt:11
 msgid "Please check that the sample has been physically collected and the value for \"Sampled Date\" field has been set in accordance."
-msgstr "시료가 실제로 채취되었는지, \"채취일\" 필드의 값이 올바르게 입력되었는지 확인하십시오."
+msgstr "검체가 실제로 채취되었는지, \"채취일\" 필드의 값이 올바르게 입력되었는지 확인하십시오."
 
 #: senaite/core/browser/viewlets/templates/attachments.pt:165
 msgid "Please click the update button after your changes."
@@ -4250,11 +4250,11 @@ msgstr "재시험 ${retest_id} 링크를 확인하십시오."
 
 #: senaite/core/browser/samples/templates/invalidate_samples.pt:95
 msgid "Please provide a comment explaining the reason for invalidating the sample. If the email notification option is selected, the sample contact will be informed, and this comment will be included in the email content."
-msgstr "시료를 무효화하는 사유를 입력하십시오. 이메일 알림을 선택하면 시료 담당자에게 알림이 발송되며 이 사유가 본문에 포함됩니다."
+msgstr "검체를 무효화하는 사유를 입력하십시오. 이메일 알림을 선택하면 검체 담당자에게 알림이 발송되며 이 사유가 본문에 포함됩니다."
 
 #: senaite/core/browser/samples/templates/invalidate_samples.pt:109
 msgid "Please provide the reason for invalidating the sample."
-msgstr "시료를 무효화하는 사유를 입력하십시오."
+msgstr "검체를 무효화하는 사유를 입력하십시오."
 
 #: senaite/core/browser/clients/client/contacts/login_details.py:213
 msgid "Please select a User from the list"
@@ -4270,7 +4270,7 @@ msgstr "첨부할 시험 또는 시험항목을 선택하십시오"
 
 #: senaite/core/browser/samples/templates/partition_magic.pt:111
 msgid "Please select number of partitions to create and press the preview button"
-msgstr "생성할 분할 시료 수를 선택하고 미리보기 버튼을 누르십시오"
+msgstr "생성할 분할 검체 수를 선택하고 미리보기 버튼을 누르십시오"
 
 #: senaite/core/browser/samples/dispatch_samples.py:61
 #: senaite/core/browser/samples/dispose_samples.py:61
@@ -4279,7 +4279,7 @@ msgstr "사유를 입력하십시오"
 
 #: bika/lims/content/analysisservice.py:183
 msgid "Please specify preservations that differ from the analysis service's default preservation per sample type here."
-msgstr "시료 유형별로 시험항목의 기본 보존 방법과 다른 보존 방법을 지정하십시오."
+msgstr "검체 유형별로 시험항목의 기본 보존 방법과 다른 보존 방법을 지정하십시오."
 
 #: bika/lims/content/laboratory.py:163
 msgid "Please upload the logo you are authorised to use on your website and results reports by your accreditation body. Maximum size is 175 x 175 pixels."
@@ -4291,11 +4291,11 @@ msgstr "선택 옵션은 다음 형식으로 입력하십시오: key1:value1|key
 
 #: senaite/core/browser/samples/templates/dispatch_samples.pt:71
 msgid "Please write a comment where the listed sample(s) are dispatched"
-msgstr "시료를 반출하는 장소를 입력하십시오"
+msgstr "검체를 반출하는 장소를 입력하십시오"
 
 #: senaite/core/browser/samples/templates/dispose_samples.pt:73
 msgid "Please write a comment where the listed sample(s) are disposed"
-msgstr "시료를 폐기하는 장소를 입력하십시오"
+msgstr "검체를 폐기하는 장소를 입력하십시오"
 
 #: bika/lims/browser/templates/analysisservice_info.pt:96
 #: bika/lims/content/abstractbaseanalysis.py:513
@@ -4355,7 +4355,7 @@ msgstr "결과에 사용할 소수점 기호"
 
 #: bika/lims/content/bikasetup.py:575
 msgid "Preferred layout of the results entry table in the Worksheet view. Classic layout displays the Samples in rows and the analyses in columns. Transposed layout displays the Samples in columns and the analyses in rows."
-msgstr "워크시트 화면의 결과 입력 표 레이아웃입니다. 기본형은 시료를 행에, 시험을 열에 표시합니다. 전치형은 시료를 열에, 시험을 행에 표시합니다."
+msgstr "워크시트 화면의 결과 입력 표 레이아웃입니다. 기본형은 검체를 행에, 시험을 열에 표시합니다. 전치형은 검체를 열에, 시험을 행에 표시합니다."
 
 #: bika/lims/content/bikasetup.py:327
 msgid "Preferred scientific notation format for reports"
@@ -4392,7 +4392,7 @@ msgstr "이 용기의 보존 방법"
 
 #: bika/lims/content/analysisservice.py:182
 msgid "Preservation per sample type"
-msgstr "시료 유형별 보존 방법"
+msgstr "검체 유형별 보존 방법"
 
 #: senaite/core/profiles/default/workflows/senaite_sample_workflow/definition.xml
 msgid "Preserve"
@@ -4454,7 +4454,7 @@ msgstr "주 담당자"
 #: bika/lims/browser/publish/reports_listing.py:73
 #: bika/lims/browser/templates/analysisreport_info.pt:60
 msgid "Primary Sample"
-msgstr "원시료"
+msgstr "원검체"
 
 #: senaite/core/browser/samples/view.py:851
 #: senaite/core/browser/stickers/templates/stickers_preview.pt:51
@@ -4569,7 +4569,7 @@ msgstr "발행된 결과"
 
 #: senaite/core/browser/dashboard/dashboard.py:448
 msgid "Published samples whose reports have not been printed yet"
-msgstr "성적서를 아직 인쇄하지 않은 발행 시료"
+msgstr "성적서를 아직 인쇄하지 않은 발행 검체"
 
 #: bika/lims/browser/workflow/client.py:122
 msgid "Published {}, "
@@ -4590,7 +4590,7 @@ msgstr "QC 결과"
 #: bika/lims/browser/analyses/qc.py:55
 #: bika/lims/browser/instrument.py:554
 msgid "QC Sample ID"
-msgstr "QC 시료 ID"
+msgstr "QC 검체 ID"
 
 #: senaite/core/browser/dashboard/dashboard.py:138
 msgid "Quarterly"
@@ -4653,7 +4653,7 @@ msgstr "접수됨"
 
 #: senaite/core/browser/dashboard/dashboard.py:420
 msgid "Received samples with analyses awaiting results"
-msgstr "결과를 기다리는 시험이 있는 접수 시료"
+msgstr "결과를 기다리는 시험이 있는 접수 검체"
 
 #: senaite/core/browser/dashboard/dashboard.py:160
 msgid "Reception pending"
@@ -4720,7 +4720,7 @@ msgstr "등록"
 
 #: senaite/core/browser/dashboard/dashboard.py:105
 msgid "Register Samples"
-msgstr "시료 등록"
+msgstr "검체 등록"
 
 #: senaite/core/browser/dashboard/dashboard.py:145
 #: senaite/core/profiles/default/workflows/senaite_analysis_workflow/definition.xml
@@ -4746,7 +4746,7 @@ msgstr "시험 반려"
 
 #: senaite/core/browser/samples/rejection/templates/reject_samples.pt:17
 msgid "Reject samples"
-msgstr "시료 반려"
+msgstr "검체 반려"
 
 #: senaite/core/browser/dashboard/dashboard.py:153
 #: senaite/core/browser/samples/rejection/templates/rejection_report.pt:121
@@ -4760,11 +4760,11 @@ msgstr "반려한 항목: {}"
 
 #: bika/lims/browser/viewlets/templates/rejected_ar_viewlet.pt:13
 msgid "Rejected sample"
-msgstr "반려된 시료"
+msgstr "반려된 검체"
 
 #: senaite/core/browser/samples/rejection/reject_samples.py:114
 msgid "Rejected {} samples: {}"
-msgstr "시료 {}개를 반려했습니다: {}"
+msgstr "검체 {}개를 반려했습니다: {}"
 
 #: bika/lims/content/bikasetup.py:1202
 msgid "Rejection Reasons"
@@ -5136,60 +5136,60 @@ msgstr "호칭"
 #: senaite/core/browser/worksheets/worksheet/templates/print/sample_by_column.pt:99
 #: senaite/core/content/resultsreport.py:151
 msgid "Sample"
-msgstr "시료"
+msgstr "검체"
 
 #: bika/lims/browser/analysisrequest/add2.py:2195
 msgid "Sample ${AR} was successfully created."
-msgstr "시료 ${AR}을(를) 생성했습니다."
+msgstr "검체 ${AR}을(를) 생성했습니다."
 
 #: senaite/core/browser/samples/invalidate_samples.py:149
 msgid "Sample ${sample_id} has been successfully invalidated."
-msgstr "시료 ${sample_id}을(를) 무효화했습니다."
+msgstr "검체 ${sample_id}을(를) 무효화했습니다."
 
 #: senaite/core/browser/samples/invalidate_samples.py:139
 msgid "Sample ${sample_id} was successfully invalidated, and a notification email has been sent to the following recipients: ${recipients}."
-msgstr "시료 ${sample_id}을(를) 무효화하고 다음 수신자에게 알림 이메일을 보냈습니다: ${recipients}."
+msgstr "검체 ${sample_id}을(를) 무효화하고 다음 수신자에게 알림 이메일을 보냈습니다: ${recipients}."
 
 #: senaite/core/profiles/default/types/SampleCondition.xml
 msgid "Sample Condition"
-msgstr "시료 상태"
+msgstr "검체 상태"
 
 #: senaite/core/profiles/default/types/SampleConditions.xml
 msgid "Sample Conditions"
-msgstr "시료 상태"
+msgstr "검체 상태"
 
 #: senaite/core/profiles/default/types/SampleContainer.xml
 msgid "Sample Container"
-msgstr "시료 용기"
+msgstr "검체 용기"
 
 #: senaite/core/profiles/default/types/SampleContainers.xml
 msgid "Sample Containers"
-msgstr "시료 용기"
+msgstr "검체 용기"
 
 #: senaite/core/registry/schema.py:160
 msgid "Sample Header"
-msgstr "시료 머리글"
+msgstr "검체 머리글"
 
 #: senaite/core/browser/samples/rejection/templates/rejection_report.pt:105
 #: senaite/core/browser/samples/view.py:139
 msgid "Sample ID"
-msgstr "시료 ID"
+msgstr "검체 ID"
 
 #: senaite/core/browser/samples/templates/invalidate_samples.pt:17
 msgid "Sample Invalidation"
-msgstr "시료 무효화"
+msgstr "검체 무효화"
 
 #: senaite/core/profiles/default/types/SampleMatrices.xml
 msgid "Sample Matrices"
-msgstr "시료 매트릭스"
+msgstr "검체 매트릭스"
 
 #: senaite/core/profiles/default/types/SampleMatrix.xml
 msgid "Sample Matrix"
-msgstr "시료 매트릭스"
+msgstr "검체 매트릭스"
 
 #: bika/lims/content/artemplate.py:172
 msgid "Sample Partitions"
-msgstr "분할 시료"
+msgstr "분할 검체"
 
 #: senaite/core/browser/samples/view.py:217
 #: senaite/core/browser/worksheets/worksheet/analyses_listing.py:579
@@ -5203,45 +5203,45 @@ msgstr "채취 지점"
 
 #: senaite/core/profiles/default/types/SamplePreservation.xml
 msgid "Sample Preservation"
-msgstr "시료 보존"
+msgstr "검체 보존"
 
 #: senaite/core/profiles/default/types/SamplePreservations.xml
 msgid "Sample Preservations"
-msgstr "시료 보존"
+msgstr "검체 보존"
 
 #: bika/lims/content/analysisrequest.py:671
 msgid "Sample Rejection"
-msgstr "시료 반려"
+msgstr "검체 반려"
 
 #: bika/lims/profiles/default/types/Client.xml
 msgid "Sample Templates"
-msgstr "시료 템플릿"
+msgstr "검체 템플릿"
 
 #: senaite/core/browser/samples/templates/partition_magic.pt:155
 #: senaite/core/browser/samples/view.py:213
 #: senaite/core/browser/worksheets/worksheet/analyses_listing.py:572
 msgid "Sample Type"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #: bika/lims/content/sampletype.py:156
 msgid "Sample Type Prefix"
-msgstr "시료 유형 접두어"
+msgstr "검체 유형 접두어"
 
 #: senaite/core/registry/schema.py:124
 msgid "Sample View"
-msgstr "시료 화면"
+msgstr "검체 화면"
 
 #: bika/lims/content/artemplate.py:118
 msgid "Sample collected by the laboratory"
-msgstr "시험실에서 채취한 시료"
+msgstr "시험실에서 채취한 검체"
 
 #: bika/lims/browser/analysisrequest/add2.py:1992
 msgid "Sample creation cancelled"
-msgstr "시료 생성을 취소했습니다"
+msgstr "검체 생성을 취소했습니다"
 
 #: bika/lims/browser/workflow/analysisrequest.py:248
 msgid "Sample date required for sample %s"
-msgstr "시료 %s의 채취일을 입력해야 합니다"
+msgstr "검체 %s의 채취일을 입력해야 합니다"
 
 #: senaite/core/profiles/default/workflows/senaite_sample_workflow/definition.xml
 msgid "Sample due"
@@ -5249,35 +5249,35 @@ msgstr "접수 대기"
 
 #: senaite/core/browser/samples/rejection/templates/rejection_report.pt:111
 msgid "Sample type"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #: senaite/core/content/interpretationtemplate.py:71
 msgid "Sample types"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #: senaite/core/registry/schema.py:125
 msgid "Sample view configuration"
-msgstr "시료 화면 설정"
+msgstr "검체 화면 설정"
 
 #: bika/lims/browser/viewlets/templates/primary_ar_viewlet.pt:15
 msgid "Sample with partitions"
-msgstr "분할 시료가 있는 시료"
+msgstr "분할 검체가 있는 검체"
 
 #: senaite/core/profiles/default/types/SampleTemplate.xml
 msgid "SampleTemplate"
-msgstr "시료 템플릿"
+msgstr "검체 템플릿"
 
 #: senaite/core/profiles/default/types/SampleTemplates.xml
 msgid "SampleTemplates"
-msgstr "시료 템플릿"
+msgstr "검체 템플릿"
 
 #: senaite/core/profiles/default/types/SampleType.xml
 msgid "SampleType"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #: senaite/core/profiles/default/types/SampleTypes.xml
 msgid "SampleTypes"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #: senaite/core/browser/samples/view.py:231
 msgid "Sampler"
@@ -5289,66 +5289,66 @@ msgstr "예정된 채취의 채취자"
 
 #: bika/lims/browser/workflow/analysisrequest.py:241
 msgid "Sampler required for sample %s"
-msgstr "시료 %s의 채취자를 입력해야 합니다"
+msgstr "검체 %s의 채취자를 입력해야 합니다"
 
 #: senaite/core/browser/dashboard/dashboard.py:457
 #: senaite/core/browser/samples/view.py:112
 #: senaite/core/profiles/default/types/Samples.xml
 msgid "Samples"
-msgstr "시료"
+msgstr "검체"
 
 #: bika/lims/browser/analysisrequest/add2.py:2192
 msgid "Samples ${ARs} were successfully created."
-msgstr "시료 ${ARs}을(를) 생성했습니다."
+msgstr "검체 ${ARs}을(를) 생성했습니다."
 
 #: senaite/core/browser/samples/invalidate_samples.py:155
 msgid "Samples ${sample_ids} were successfully invalidated, with notification emails sent for the following: ${notified_ids}."
-msgstr "시료 ${sample_ids}을(를) 무효화하고 다음 시료에 대한 알림 이메일을 보냈습니다: ${notified_ids}."
+msgstr "검체 ${sample_ids}을(를) 무효화하고 다음 검체에 대한 알림 이메일을 보냈습니다: ${notified_ids}."
 
 #: senaite/core/browser/samples/invalidate_samples.py:164
 msgid "Samples ${sample_ids} were successfully invalidated."
-msgstr "시료 ${sample_ids}을(를) 무효화했습니다."
+msgstr "검체 ${sample_ids}을(를) 무효화했습니다."
 
 #: senaite/core/browser/dashboard/dashboard.py:400
 msgid "Samples awaiting collection of the sample"
-msgstr "채취를 기다리는 시료"
+msgstr "채취를 기다리는 검체"
 
 #: senaite/core/browser/dashboard/dashboard.py:404
 msgid "Samples awaiting preservation"
-msgstr "보존 처리를 기다리는 시료"
+msgstr "보존 처리를 기다리는 검체"
 
 #: senaite/core/browser/dashboard/dashboard.py:416
 msgid "Samples awaiting reception at the laboratory"
-msgstr "시험실 접수를 기다리는 시료"
+msgstr "시험실 접수를 기다리는 검체"
 
 #: bika/lims/content/referencesample.py:106
 #: bika/lims/content/sampletype.py:128
 msgid "Samples of this type should be treated as hazardous"
-msgstr "이 유형의 시료를 유해물질로 취급"
+msgstr "이 유형의 검체를 유해물질로 취급"
 
 #: senaite/core/browser/samples/rejection/templates/rejection_report.pt:67
 msgid "Samples rejection reporting form"
-msgstr "시료 반려 보고 양식"
+msgstr "검체 반려 보고 양식"
 
 #: senaite/core/browser/dashboard/dashboard.py:81
 msgid "Samples to Receive"
-msgstr "접수할 시료"
+msgstr "접수할 검체"
 
 #: senaite/core/browser/dashboard/dashboard.py:432
 msgid "Samples whose reports have been published"
-msgstr "성적서가 발행된 시료"
+msgstr "성적서가 발행된 검체"
 
 #: senaite/core/browser/dashboard/dashboard.py:424
 msgid "Samples whose results are awaiting verification"
-msgstr "결과 검토를 기다리는 시료"
+msgstr "결과 검토를 기다리는 검체"
 
 #: senaite/core/browser/dashboard/dashboard.py:409
 msgid "Samples with a scheduled sampling date"
-msgstr "채취일이 예정된 시료"
+msgstr "채취일이 예정된 검체"
 
 #: senaite/core/content/senaitesetup.py:1362
 msgid "Sampling"
-msgstr "시료 채취"
+msgstr "검체 채취"
 
 #: senaite/core/browser/worksheets/worksheet/templates/print/sample_by_column.pt:106
 msgid "Sampling Date"
@@ -5456,11 +5456,11 @@ msgstr "가져오기 인터페이스 선택"
 
 #: senaite/core/browser/samples/templates/partition_magic.pt:215
 msgid "Select Partition Analyses"
-msgstr "분할 시료의 시험 선택"
+msgstr "분할 검체의 시험 선택"
 
 #: bika/lims/content/analysisservice.py:146
 msgid "Select a default preservation for this analysis service. If the preservation depends on the sample type combination, specify a preservation per sample type in the table below"
-msgstr "이 시험항목의 기본 보존 방법을 선택하십시오. 시료 유형에 따라 다르면 아래 표에서 시료 유형별로 지정하십시오"
+msgstr "이 시험항목의 기본 보존 방법을 선택하십시오. 검체 유형에 따라 다르면 아래 표에서 검체 유형별로 지정하십시오"
 
 # senaite.core.browser.modals.templates.create_worksheet.pt
 msgid "Select all"
@@ -5534,7 +5534,7 @@ msgstr "가격 표시에 사용할 통화를 선택하십시오."
 
 #: bika/lims/content/analysisservice.py:166
 msgid "Select the default container to be used for this analysis service. If the container to be used depends on the sample type and preservation combination, specify the container in the sample type table below"
-msgstr "이 시험항목에 사용할 기본 용기를 선택하십시오. 시료 유형과 보존 방법에 따라 용기가 다르면 아래 시료 유형 표에서 지정하십시오"
+msgstr "이 시험항목에 사용할 기본 용기를 선택하십시오. 검체 유형과 보존 방법에 따라 용기가 다르면 아래 검체 유형 표에서 지정하십시오"
 
 #: bika/lims/profiles/default/registry.xml
 msgid "Select the default landing page. This is used when a Client user logs into the system, or when a client is selected from the client folder listing."
@@ -5554,7 +5554,7 @@ msgstr "이 ID로 식별할 유형을 선택하십시오."
 
 #: senaite/core/content/senaitesetup.py:1086
 msgid "Select this to activate automatic notifications via email to the Client when a Sample is rejected."
-msgstr "시료가 반려되면 의뢰처에 이메일 알림을 자동으로 보냅니다."
+msgstr "검체가 반려되면 의뢰처에 이메일 알림을 자동으로 보냅니다."
 
 #: bika/lims/content/bikasetup.py:593
 msgid "Select this to activate the dashboard as a default front page."
@@ -5562,31 +5562,31 @@ msgstr "대시보드를 기본 첫 화면으로 사용합니다."
 
 #: senaite/core/content/senaitesetup.py:1013
 msgid "Select this to activate the sample collection workflow steps."
-msgstr "시료 채취 단계를 사용합니다."
+msgstr "검체 채취 단계를 사용합니다."
 
 #: senaite/core/content/senaitesetup.py:1021
 msgid "Select this to allow a Sampling Coordinator to schedule a sampling. This functionality only takes effect when 'Sampling workflow' is active"
-msgstr "채취 관리자가 시료 채취 일정을 등록할 수 있도록 허용합니다. '시료 채취 사용'이 켜져 있을 때만 적용됩니다"
+msgstr "채취 관리자가 검체 채취 일정을 등록할 수 있도록 허용합니다. '검체 채취 사용'이 켜져 있을 때만 적용됩니다"
 
 #: senaite/core/content/senaitesetup.py:1001
 msgid "Select this to allow dispatching samples through the 'dispatch' transition and to enable the additional 'dispatched' status. The analyses of a dispatched sample become read-only and are brought back to their previous status when the sample is restored. Disabled by default."
-msgstr "'반출' 작업으로 시료를 반출하고 '반출됨' 상태를 사용할 수 있도록 허용합니다. 반출된 시료의 시험은 읽기 전용이 되며, 시료를 복원하면 이전 상태로 돌아갑니다. 기본값은 사용 안 함입니다."
+msgstr "'반출' 작업으로 검체를 반출하고 '반출됨' 상태를 사용할 수 있도록 허용합니다. 반출된 검체의 시험은 읽기 전용이 되며, 검체를 복원하면 이전 상태로 돌아갑니다. 기본값은 사용 안 함입니다."
 
 #: senaite/core/content/senaitesetup.py:991
 msgid "Select this to allow disposing samples through the 'dispose' transition and to enable the additional 'disposed' status. Disabled by default."
-msgstr "'폐기' 작업으로 시료를 폐기하고 '폐기됨' 상태를 사용할 수 있도록 허용합니다. 기본값은 사용 안 함입니다."
+msgstr "'폐기' 작업으로 검체를 폐기하고 '폐기됨' 상태를 사용할 수 있도록 허용합니다. 기본값은 사용 안 함입니다."
 
 #: senaite/core/content/senaitesetup.py:981
 msgid "Select this to allow the user to set an additional 'Printed' status to those Analysis Requests that have been Published. Disabled by default."
-msgstr "발행된 시료에 '인쇄됨' 상태를 추가로 지정할 수 있도록 허용합니다. 기본값은 사용 안 함입니다."
+msgstr "발행된 검체에 '인쇄됨' 상태를 추가로 지정할 수 있도록 허용합니다. 기본값은 사용 안 함입니다."
 
 #: senaite/core/content/senaitesetup.py:1031
 msgid "Select to receive the samples automatically when created by lab personnel and sampling workflow is disabled. Samples created by client contacts won't be received automatically"
-msgstr "채취 단계를 사용하지 않고 시험실 직원이 시료를 생성하면 자동으로 접수합니다. 의뢰처 담당자가 생성한 시료는 자동으로 접수되지 않습니다"
+msgstr "채취 단계를 사용하지 않고 시험실 직원이 검체를 생성하면 자동으로 접수합니다. 의뢰처 담당자가 생성한 검체는 자동으로 접수되지 않습니다"
 
 #: bika/lims/content/bikasetup.py:723
 msgid "Select to show sample partitions to client contacts. If deactivated, partitions won't be included in listings and no info message with links to the primary sample will be displayed to client contacts."
-msgstr "의뢰처 담당자에게 분할 시료를 표시합니다. 끄면 분할 시료가 목록에 나타나지 않고 원시료 링크 안내도 표시되지 않습니다."
+msgstr "의뢰처 담당자에게 분할 검체를 표시합니다. 끄면 분할 검체가 목록에 나타나지 않고 원검체 링크 안내도 표시되지 않습니다."
 
 #: bika/lims/content/worksheettemplate.py:82
 msgid "Select which Analyses should be included on the Worksheet"
@@ -5670,7 +5670,7 @@ msgstr "선택한 시험에 비고 입력"
 
 #: bika/lims/content/analysisrequest.py:672
 msgid "Set the Sample Rejection workflow and the reasons"
-msgstr "시료 반려 단계와 사유 설정"
+msgstr "검체 반려 단계와 사유 설정"
 
 #: bika/lims/content/instrumentmaintenancetask.py:128
 msgid "Set the maintenance task as closed."
@@ -5678,7 +5678,7 @@ msgstr "유지보수 작업을 종료로 표시합니다."
 
 #: senaite/core/content/senaitesetup.py:1096
 msgid "Set the text for the body of the email to be sent to the Sample's client contact if the option 'Email notification on Sample rejection' is enabled. You can use reserved keywords: $sample_id, $sample_link, $reasons, $lab_address"
-msgstr "'시료 반려 시 이메일 알림'을 사용할 때 의뢰처 담당자에게 보낼 이메일 본문입니다. 사용할 수 있는 예약어: $sample_id, $sample_link, $reasons, $lab_address"
+msgstr "'검체 반려 시 이메일 알림'을 사용할 때 의뢰처 담당자에게 보낼 이메일 본문입니다. 사용할 수 있는 예약어: $sample_id, $sample_link, $reasons, $lab_address"
 
 #: senaite/core/registry/schema.py:40
 msgid "Settings for Clients"
@@ -5706,7 +5706,7 @@ msgstr "배송지 주소"
 
 #: bika/lims/content/client.py:61
 msgid "Short and unique identifier of this client. Besides fast searches by client in Samples listings, the purposes of this field depend on the laboratory needs. For instance, the Client ID can be included as part of the Sample identifier, so the lab can easily know the client a given sample belongs to by just looking to its ID."
-msgstr "의뢰처의 짧고 고유한 식별자입니다. 시료 목록에서 의뢰처를 빠르게 검색할 수 있고, 시료 ID에 포함하면 ID만 보고도 어느 의뢰처의 시료인지 알 수 있습니다."
+msgstr "의뢰처의 짧고 고유한 식별자입니다. 검체 목록에서 의뢰처를 빠르게 검색할 수 있고, 검체 ID에 포함하면 ID만 보고도 어느 의뢰처의 검체인지 알 수 있습니다."
 
 #: bika/lims/content/method.py:160
 msgid "Short method description"
@@ -5799,7 +5799,7 @@ msgstr "크기"
 
 #: senaite/core/exportimport/instruments/importer.py:648
 msgid "Skipping result for analysis '{keyword}' of sample '{sid}' with calculation '{calculation}'"
-msgstr "시료 '{sid}'의 시험 '{keyword}'은(는) 계산식 '{calculation}'을(를) 사용하므로 결과를 건너뜁니다"
+msgstr "검체 '{sid}'의 시험 '{keyword}'은(는) 계산식 '{calculation}'을(를) 사용하므로 결과를 건너뜁니다"
 
 #: bika/lims/profiles/default/types/AnalysisRequest.xml
 msgid "Small Sticker"
@@ -5861,7 +5861,7 @@ msgstr "각 스티커의 기본 인쇄 매수를 지정하십시오."
 
 #: bika/lims/content/worksheettemplate.py:63
 msgid "Specify the size of the Worksheet, e.g. corresponding to a specific instrument's tray size. Then select an Analysis 'type' per Worksheet position.Where QC samples are selected, also select which Reference Sample should be used.If a duplicate analysis is selected, indicate which sample position it should be a duplicate of"
-msgstr "장비 트레이 크기 등에 맞춰 워크시트의 크기를 지정하십시오. 그런 다음 위치별로 시험 '유형'을 선택하십시오. QC 시료를 선택하면 사용할 표준시료도 선택하십시오. 이중시험을 선택하면 복제할 시료의 위치를 지정하십시오"
+msgstr "장비 트레이 크기 등에 맞춰 워크시트의 크기를 지정하십시오. 그런 다음 위치별로 시험 '유형'을 선택하십시오. QC 검체를 선택하면 사용할 표준시료도 선택하십시오. 이중시험을 선택하면 복제할 검체의 위치를 지정하십시오"
 
 #: senaite/core/content/senaitesetup.py:246
 msgid "Split Length"
@@ -6079,11 +6079,11 @@ msgstr "밸리데이션을 담당하는 시험자"
 
 #: bika/lims/browser/batch/batchbook.py:38
 msgid "The batch book allows to introduce analysis results for all samples in this batch. Please note that submitting the results for verification is only possible within samples or worksheets, because additional information like e.g. the instrument or the method need to be set additionally."
-msgstr "배치 결과 입력 화면에서는 이 배치에 속한 모든 시료의 시험 결과를 입력할 수 있습니다. 장비나 시험방법 등 추가 정보가 필요하므로 검토를 위한 제출은 시료 또는 워크시트에서만 할 수 있습니다."
+msgstr "배치 결과 입력 화면에서는 이 배치에 속한 모든 검체의 시험 결과를 입력할 수 있습니다. 장비나 시험방법 등 추가 정보가 필요하므로 검토를 위한 제출은 검체 또는 워크시트에서만 할 수 있습니다."
 
 #: bika/lims/content/analysisrequest.py:852
 msgid "The client side identifier of the sample"
-msgstr "의뢰처에서 사용하는 시료 식별자"
+msgstr "의뢰처에서 사용하는 검체 식별자"
 
 #: bika/lims/content/analysisrequest.py:818
 msgid "The client side order number for this request"
@@ -6099,11 +6099,11 @@ msgstr "장비 설치일"
 
 #: bika/lims/content/analysisrequest.py:623
 msgid "The date when the sample was preserved"
-msgstr "시료 보존 처리일"
+msgstr "검체 보존 처리일"
 
 #: bika/lims/content/analysisrequest.py:1077
 msgid "The date when the sample was received"
-msgstr "시료 접수일"
+msgstr "검체 접수일"
 
 #: bika/lims/content/client.py:230
 msgid "The decimal mark selected in Bika Setup will be used."
@@ -6123,7 +6123,7 @@ msgstr "보낸 사람 이메일 주소가 올바르지 않습니다. 설정 > �
 
 #: bika/lims/content/analysisrequest.py:940
 msgid "The environmental condition during sampling"
-msgstr "시료 채취 시의 환경 조건"
+msgstr "검체 채취 시의 환경 조건"
 
 #: senaite/core/browser/samples/templates/manage_sample_fields.pt:104
 msgid "The fields are always listed on top and can not be faded out. You can drag and drop any fields to the lower list to change thier visibility."
@@ -6135,15 +6135,15 @@ msgstr "이 필드는 주요 필드 아래에 표시되며 숨길 수 있습니�
 
 #: bika/lims/browser/viewlets/templates/primary_ar_viewlet.pt:20
 msgid "The following partitions have been created from this Sample:"
-msgstr "이 시료에서 다음 분할 시료를 생성했습니다:"
+msgstr "이 검체에서 다음 분할 검체를 생성했습니다:"
 
 #: senaite/core/browser/samples/templates/dispatch_samples.pt:47
 msgid "The following sample(s) will be dispatched"
-msgstr "다음 시료를 반출합니다"
+msgstr "다음 검체를 반출합니다"
 
 #: senaite/core/browser/samples/templates/dispose_samples.pt:47
 msgid "The following sample(s) will be disposed"
-msgstr "다음 시료를 폐기합니다"
+msgstr "다음 검체를 폐기합니다"
 
 #: senaite/core/content/senaitesetup.py:299
 msgid "The global Auditlog shows all modifications of the system. When enabled, all entities will be indexed in a separate catalog. This will increase the time when objects are created or modified."
@@ -6151,15 +6151,15 @@ msgstr "전체 감사추적에는 시스템의 모든 변경 내용이 표시됩
 
 #: bika/lims/content/samplepoint.py:75
 msgid "The height or depth at which the sample has to be taken"
-msgstr "시료를 채취할 높이 또는 깊이"
+msgstr "검체를 채취할 높이 또는 깊이"
 
 #: bika/lims/browser/analyses/view.py:1846
 msgid "The holding time for this sample and analysis has expired. Proceeding with the analysis may compromise the reliability of the results."
-msgstr "이 시료와 시험의 보관 허용시간이 지났습니다. 시험을 진행하면 결과의 신뢰성이 떨어질 수 있습니다."
+msgstr "이 검체와 시험의 보관 허용시간이 지났습니다. 시험을 진행하면 결과의 신뢰성이 떨어질 수 있습니다."
 
 #: bika/lims/browser/analyses/view.py:1858
 msgid "The holding time for this sample and analysis is about to expire. Please complete the analysis as soon as possible to ensure data accuracy and reliability."
-msgstr "이 시료와 시험의 보관 허용시간이 곧 끝납니다. 정확하고 신뢰할 수 있는 결과를 위해 가능한 한 빨리 시험을 완료하십시오."
+msgstr "이 검체와 시험의 보관 허용시간이 곧 끝납니다. 정확하고 신뢰할 수 있는 결과를 위해 가능한 한 빨리 시험을 완료하십시오."
 
 #: bika/lims/content/instrument.py:309
 #: bika/lims/content/instrumentcertification.py:58
@@ -6188,7 +6188,7 @@ msgstr "사이트의 기본 언어입니다."
 
 #: bika/lims/content/sampletype.py:166
 msgid "The minimum sample volume required for analysis eg. '10 ml' or '1 kg'."
-msgstr "시험에 필요한 최소 시료량입니다. 예: '10 ml' 또는 '1 kg'."
+msgstr "시험에 필요한 최소 검체량입니다. 예: '10 ml' 또는 '1 kg'."
 
 #: senaite/core/browser/idserver/templates/numbergenerator.pt:40
 msgid "The number generator storage is empty. Counters are seeded on the first ID generation for each prefix."
@@ -6196,7 +6196,7 @@ msgstr "번호 생성기 저장소가 비어 있습니다. 접두어별로 첫 I
 
 #: senaite/core/content/senaitesetup.py:1074
 msgid "The number of days before a sample expires and cannot be analysed any more. This setting can be overwritten per individual sample type in the sample types setup"
-msgstr "시료가 만료되어 더 이상 시험할 수 없게 될 때까지의 일수입니다. 시료 유형 설정에서 유형별로 변경할 수 있습니다"
+msgstr "검체가 만료되어 더 이상 시험할 수 없게 될 때까지의 일수입니다. 검체 유형 설정에서 유형별로 변경할 수 있습니다"
 
 #: bika/lims/content/bikasetup.py:163
 msgid "The number of minutes before a user is automatically logged off. 0 disables automatic log-off"
@@ -6204,15 +6204,15 @@ msgstr "사용자가 자동으로 로그아웃될 때까지의 시간(분)입니
 
 #: bika/lims/content/sampletype.py:117
 msgid "The period for which un-preserved samples of this type can be kept before they expire and cannot be analysed any further"
-msgstr "보존 처리하지 않은 이 유형의 시료를 보관할 수 있는 기간입니다. 기간이 지나면 만료되어 시험할 수 없습니다"
+msgstr "보존 처리하지 않은 이 유형의 검체를 보관할 수 있는 기간입니다. 기간이 지나면 만료되어 시험할 수 없습니다"
 
 #: bika/lims/content/analysisrequest.py:644
 msgid "The person who preserved the sample"
-msgstr "시료를 보존 처리한 사람"
+msgstr "검체를 보존 처리한 사람"
 
 #: bika/lims/content/analysisrequest.py:477
 msgid "The person who took the sample"
-msgstr "시료를 채취한 사람"
+msgstr "검체를 채취한 사람"
 
 #: bika/lims/content/abstractbaseanalysis.py:562
 msgid "The price charged per analysis for clients who qualify for bulk discounts"
@@ -6248,15 +6248,15 @@ msgstr "이 시험방법을 사용하는 시험항목의 결과를 수동으로 
 
 #: bika/lims/content/abstractbaseanalysis.py:514
 msgid "The results of field analyses are captured during sampling at the sample point, e.g. the temperature of a water sample in the river where it is sampled. Lab analyses are done in the laboratory"
-msgstr "현장시험 결과는 시료를 채취할 때 채취 지점에서 입력합니다(예: 강물을 채취할 때의 수온). 시험실 시험은 시험실에서 수행합니다"
+msgstr "현장시험 결과는 검체를 채취할 때 채취 지점에서 입력합니다(예: 강물을 채취할 때의 수온). 시험실 시험은 시험실에서 수행합니다"
 
 #: senaite/core/browser/viewlets/sample/templates/not_sampled.pt:8
 msgid "The sample cannot be received"
-msgstr "시료를 접수할 수 없습니다"
+msgstr "검체를 접수할 수 없습니다"
 
 #: bika/lims/content/artemplate.py:110
 msgid "The sample is a mix of sub samples"
-msgstr "여러 부분 시료를 혼합한 시료입니다"
+msgstr "여러 부분 검체를 혼합한 검체입니다"
 
 #: bika/lims/content/instrument.py:146
 msgid "The serial number that uniquely identifies the instrument"
@@ -6280,11 +6280,11 @@ msgstr "입력한 이메일이 올바르지 않습니다."
 
 #: bika/lims/content/referencesample.py:65
 msgid "The unique identifier for this reference sample. If specified, the system will use this value as the sample's ID instead of automatically generating one based on the formatting rules defined in the setup's ID server."
-msgstr "이 표준시료의 고유 식별자입니다. 입력하면 ID 서버 규칙으로 자동 생성하지 않고 이 값을 시료 ID로 사용합니다."
+msgstr "이 표준시료의 고유 식별자입니다. 입력하면 ID 서버 규칙으로 자동 생성하지 않고 이 값을 검체 ID로 사용합니다."
 
 #: bika/lims/content/abstractbaseanalysis.py:363
 msgid "The unique keyword used to identify the analysis service in import files of bulk Sample requests and results imports from instruments. It is also used to identify dependent analysis services in user defined results calculations"
-msgstr "시료 일괄 의뢰 파일과 장비 결과 파일에서 시험항목을 식별하는 고유 키워드입니다. 사용자 정의 계산식에서 종속 시험항목을 식별할 때도 사용합니다"
+msgstr "검체 일괄 의뢰 파일과 장비 결과 파일에서 시험항목을 식별하는 고유 키워드입니다. 사용자 정의 계산식에서 종속 시험항목을 식별할 때도 사용합니다"
 
 #: bika/lims/browser/analysisrequest/add2.py:1461
 msgid "The value of field '%s' was emptied. Please select a new value."
@@ -6304,19 +6304,19 @@ msgstr "이 시험 규격에는 동적 규격이 지정되어 있습니다"
 
 #: bika/lims/browser/viewlets/templates/rejected_ar_viewlet.pt:15
 msgid "This Sample has been rejected due to the following reasons:"
-msgstr "이 시료는 다음 사유로 반려되었습니다:"
+msgstr "이 검체는 다음 사유로 반려되었습니다:"
 
 #: bika/lims/browser/viewlets/templates/partition_ar_viewlet.pt:14
 msgid "This is a Partition from Sample"
-msgstr "다음 시료의 분할 시료입니다:"
+msgstr "다음 검체의 분할 검체입니다:"
 
 #: bika/lims/browser/viewlets/templates/secondary_ar_viewlet.pt:15
 msgid "This is a Secondary Sample of"
-msgstr "다음 시료의 2차 시료입니다:"
+msgstr "다음 검체의 2차 검체입니다:"
 
 #: bika/lims/browser/viewlets/templates/detached_partition_viewlet.pt:15
 msgid "This is a detached partition from Sample"
-msgstr "다음 시료에서 분리된 분할 시료입니다:"
+msgstr "다음 검체에서 분리된 분할 검체입니다:"
 
 #: bika/lims/content/bikasetup.py:769
 msgid "This is the default maximum time allowed for performing analyses.  It is only used for analyses where the analysis service does not specify a turnaround time. Only laboratory workdays are considered."
@@ -6336,15 +6336,15 @@ msgstr "이 성적서를 다음 담당자에게 보냈습니다:"
 
 #: bika/lims/browser/viewlets/templates/retest_ar_viewlet.pt:19
 msgid "This sample is a retest, automatically generated following the invalidation of sample ${invalidated_id}."
-msgstr "이 시료는 시료 ${invalidated_id}이(가) 무효화되어 자동으로 생성된 재시험 시료입니다."
+msgstr "이 검체는 검체 ${invalidated_id}이(가) 무효화되어 자동으로 생성된 재시험 검체입니다."
 
 #: senaite/core/browser/viewlets/sample/templates/invalidated.pt:28
 msgid "This sample was invalidated by ${actor_fullname} (${actor_id}) on ${date} for the following reason(s): ${reason}."
-msgstr "${actor_fullname}(${actor_id}) 님이 ${date}에 다음 사유로 이 시료를 무효화했습니다: ${reason}."
+msgstr "${actor_fullname}(${actor_id}) 님이 ${date}에 다음 사유로 이 검체를 무효화했습니다: ${reason}."
 
 #: senaite/core/browser/viewlets/sample/templates/invalidated.pt:38
 msgid "This sample was invalidated by ${actor_fullname} (${actor_id}) on ${date}."
-msgstr "${actor_fullname}(${actor_id}) 님이 ${date}에 이 시료를 무효화했습니다."
+msgstr "${actor_fullname}(${actor_id}) 님이 ${date}에 이 검체를 무효화했습니다."
 
 #: bika/lims/browser/analysisrequest/templates/ar_add2.pt:618
 msgid "This service cannot be selected to prevent the analysis from being conducted beyond the analytical holding time."
@@ -6456,7 +6456,7 @@ msgstr "계산식을 테스트하려면 모든 계산 매개변수의 값을 여
 
 #: senaite/core/registry/schema.py:174
 msgid "Toggle visibility of standard sample header fields"
-msgstr "표준 시료 머리글 필드 표시/숨기기"
+msgstr "표준 검체 머리글 필드 표시/숨기기"
 
 #: senaite/core/browser/samples/view.py:650
 msgid "Total"
@@ -6933,7 +6933,7 @@ msgstr "검토자"
 
 #: senaite/core/browser/dashboard/dashboard.py:428
 msgid "Verified samples ready to be published"
-msgstr "발행할 수 있는 검토 완료 시료"
+msgstr "발행할 수 있는 검토 완료 검체"
 
 #: senaite/core/profiles/default/workflows/senaite_analysis_workflow/definition.xml
 #: senaite/core/profiles/default/workflows/senaite_duplicateanalysis_workflow/definition.xml
@@ -7026,7 +7026,7 @@ msgstr "사용하면 시험실 관리자만 워크시트를 생성하고 관리�
 
 #: bika/lims/content/bikasetup.py:477
 msgid "When enabled, the sample is automatically verified as soon as all results are verified. Otherwise, users with enough privileges have to manually verify the sample afterwards. Default: enabled"
-msgstr "사용하면 모든 결과의 검토가 완료되는 즉시 시료도 자동으로 검토 완료됩니다. 사용하지 않으면 권한이 있는 사용자가 시료를 별도로 검토해야 합니다. 기본값: 사용"
+msgstr "사용하면 모든 결과의 검토가 완료되는 즉시 검체도 자동으로 검토 완료됩니다. 사용하지 않으면 권한이 있는 사용자가 검체를 별도로 검토해야 합니다. 기본값: 사용"
 
 #: bika/lims/content/bikasetup.py:191
 msgid "When enabled, users can submit results for analyses not assigned to them or for unassigned analyses. When disabled, users can only submit results for analyses assigned to themselves. This setting does not apply to users with role Lab Manager."
@@ -7038,7 +7038,7 @@ msgstr "설정하면 시험 프로파일의 가격으로 견적을 계산하고,
 
 #: bika/lims/content/abstractbaseanalysis.py:480
 msgid "When the results of duplicate analyses on worksheets, carried out on the same sample, differ with more than this percentage, an alert is raised"
-msgstr "워크시트에서 같은 시료로 수행한 이중시험의 결과 차이가 이 백분율을 넘으면 경고가 표시됩니다"
+msgstr "워크시트에서 같은 검체로 수행한 이중시험의 결과 차이가 이 백분율을 넘으면 경고가 표시됩니다"
 
 #: bika/lims/validators.py:518
 msgid "Wildcards for interims are not allowed: ${wildcards}"
@@ -7295,7 +7295,7 @@ msgstr "비활성화"
 #. Default: "Sample disposed after the retention period."
 #: senaite/core/browser/samples/templates/dispose_samples.pt:66
 msgid "default_dispose_reason"
-msgstr "보관기간이 지나 시료를 폐기했습니다."
+msgstr "보관기간이 지나 검체를 폐기했습니다."
 
 #: senaite/core/api/remarks.py:485
 msgid "deleted by {user} at {time}"
@@ -7349,7 +7349,7 @@ msgstr "담당 부서를 선택하십시오"
 #. Default: "This service will not appear for selection on the sample registration form if the elapsed time since sample collection exceeds the holding time limit. Exceeding this time limit may result in unreliable or compromised data, as the integrity of the sample can degrade over time. Consequently, any results obtained after this period may not accurately reflect the sample's true composition, impacting data validity. Note: This setting does not affect the test's availability in the 'Manage Analyses' view."
 #: bika/lims/content/abstractbaseanalysis.py:457
 msgid "description_analysis_maxholdingtime"
-msgstr "시료 채취 후 경과 시간이 보관 허용시간을 넘으면 시료 등록 화면에서 이 시험항목을 선택할 수 없습니다. 시간이 지나면 시료의 상태가 변해 결과를 신뢰하기 어려울 수 있습니다. 참고: '시험 관리' 화면에서의 선택에는 영향을 주지 않습니다."
+msgstr "검체 채취 후 경과 시간이 보관 허용시간을 넘으면 검체 등록 화면에서 이 시험항목을 선택할 수 없습니다. 시간이 지나면 검체의 상태가 변해 결과를 신뢰하기 어려울 수 있습니다. 참고: '시험 관리' 화면에서의 선택에는 영향을 주지 않습니다."
 
 #. Default: "Criteria to use when result options are displayed for selection in results entry listings. Note this only applies to the options displayed in the selection list. It does not have any effect to the order in which results are displayed after being submitted"
 #: bika/lims/content/abstractbaseanalysis.py:773
@@ -7409,7 +7409,7 @@ msgstr "프로파일 가격에 더할 부가세율(%)을 입력하십시오"
 #. Default: "Sample types for which this analysis profile is supported. This profile won't be available for selection in sample creation and edit forms unless the selected sample type is one of these. If no sample type is set here, this profile will always be available for selection, regardless of the sample type of the sample."
 #: senaite/core/content/analysisprofile.py:184
 msgid "description_analysisprofile_sampletypes"
-msgstr "이 시험 프로파일을 사용할 수 있는 시료 유형입니다. 지정하면 해당 유형의 시료에서만 선택할 수 있고, 지정하지 않으면 모든 유형에서 선택할 수 있습니다."
+msgstr "이 시험 프로파일을 사용할 수 있는 검체 유형입니다. 지정하면 해당 유형의 검체에서만 선택할 수 있고, 지정하지 않으면 모든 유형에서 선택할 수 있습니다."
 
 #. Default: "Select the included analyses for this profile"
 #: senaite/core/content/analysisprofile.py:110
@@ -7424,7 +7424,7 @@ msgstr "개별 시험 가격 대신 프로파일 가격 사용"
 #. Default: "Number of samples to create with the information provided"
 #: bika/lims/content/analysisrequest.py:1441
 msgid "description_analysisrequest_numsamples"
-msgstr "입력한 정보로 생성할 시료 수"
+msgstr "입력한 정보로 생성할 검체 수"
 
 #. Default: "Link dynamic analysis specification"
 #: bika/lims/content/analysisspec.py:72
@@ -7439,17 +7439,17 @@ msgstr "'최소'와 '최대'는 유효한 결과 범위입니다. 이 범위를 
 #. Default: "Select the sample type for this specification"
 #: bika/lims/content/analysisspec.py:52
 msgid "description_analysisspec_sampletype"
-msgstr "이 규격의 시료 유형을 선택하십시오"
+msgstr "이 규격의 검체 유형을 선택하십시오"
 
 #. Default: "Contained samples in the PDF"
 #: bika/lims/content/arreport.py:82
 msgid "description_arreport_contained_samples"
-msgstr "PDF에 포함된 시료"
+msgstr "PDF에 포함된 검체"
 
 #. Default: "The primary sample of the PDF"
 #: bika/lims/content/arreport.py:52
 msgid "description_arreport_sample"
-msgstr "PDF의 원시료"
+msgstr "PDF의 원검체"
 
 #. Default: "Select the analysis profile for this template"
 #: bika/lims/content/artemplate.py:257
@@ -7464,7 +7464,7 @@ msgstr "이 템플릿의 채취 지점을 선택하십시오"
 #. Default: "Select the sample type for this template"
 #: bika/lims/content/artemplate.py:89
 msgid "description_artemplate_sampletype"
-msgstr "이 템플릿의 시료 유형을 선택하십시오"
+msgstr "이 템플릿의 검체 유형을 선택하십시오"
 
 #. Default: "Select the type of the attachment"
 #: bika/lims/content/attachment.py:64
@@ -7504,12 +7504,12 @@ msgstr "선택하면 관련된 모든 시험실 부서의 책임자가 발행 �
 #. Default: "Group analyses by category for samples"
 #: bika/lims/content/bikasetup.py:369
 msgid "description_bikasetup_categorizesampleanalyses"
-msgstr "시료의 시험을 분류별로 묶어 표시"
+msgstr "검체의 시험을 분류별로 묶어 표시"
 
 #. Default: "Select this to make DateSampled field required on sample creation. This functionality only takes effect when 'Sampling workflow' is not active"
 #: bika/lims/content/bikasetup.py:690
 msgid "description_bikasetup_date_sampled_required"
-msgstr "시료를 생성할 때 채취일을 필수로 입력하게 합니다. '시료 채취 사용'이 꺼져 있을 때만 적용됩니다"
+msgstr "검체를 생성할 때 채취일을 필수로 입력하게 합니다. '검체 채취 사용'이 꺼져 있을 때만 적용됩니다"
 
 #. Default: "Set the email body text to be used by default when sending out result reports to the selected recipients. You can use reserved keywords: $client_name, $recipients, $lab_name, $lab_address"
 #: bika/lims/content/bikasetup.py:830
@@ -7524,22 +7524,22 @@ msgstr "성적서 발행 이메일의 '보낸 사람' 주소입니다. 포털의
 #. Default: "Allow the user to directly enter results after sample creation, e.g. to enter field results immediately, or lab results, when the automatic sample reception is activated."
 #: bika/lims/content/bikasetup.py:444
 msgid "description_bikasetup_immediateresultsentry"
-msgstr "시료를 생성한 후 바로 결과를 입력할 수 있도록 허용합니다. 예를 들어 현장시험 결과를 즉시 입력하거나, 시료 자동 접수를 사용할 때 시험실 결과를 바로 입력할 수 있습니다."
+msgstr "검체를 생성한 후 바로 결과를 입력할 수 있도록 허용합니다. 예를 들어 현장시험 결과를 즉시 입력하거나, 검체 자동 접수를 사용할 때 시험실 결과를 바로 입력할 수 있습니다."
 
 #. Default: "Define the template for the email body that will be automatically sent to primary contacts and laboratory managers when a sample is invalidated. The following placeholders are supported: <code title='The ID of the sample'>$sample_id</code>, <code title='The ID of the sample retest'>$retest_id</code>, <code title='The link to the retest'>$retest_link</code>, <code title='The reason(s) for invalidation'>$reason</code>, <code title='The address of the lab'>$lab_address</code>."
 #: bika/lims/content/bikasetup.py:947
 msgid "description_bikasetup_invalidation_email_body"
-msgstr "시료가 무효화될 때 주 담당자와 시험실 관리자에게 자동 발송할 이메일 본문 템플릿입니다. 사용할 수 있는 치환자: <code title='시료 ID'>$sample_id</code>, <code title='재시험 시료 ID'>$retest_id</code>, <code title='재시험 링크'>$retest_link</code>, <code title='무효화 사유'>$reason</code>, <code title='시험실 주소'>$lab_address</code>."
+msgstr "검체가 무효화될 때 주 담당자와 시험실 관리자에게 자동 발송할 이메일 본문 템플릿입니다. 사용할 수 있는 치환자: <code title='검체 ID'>$sample_id</code>, <code title='재시험 검체 ID'>$retest_id</code>, <code title='재시험 링크'>$retest_link</code>, <code title='무효화 사유'>$reason</code>, <code title='시험실 주소'>$lab_address</code>."
 
 #. Default: "Specify whether providing a reason is mandatory when invalidating a sample. If enabled, the '$reason' placeholder in the sample invalidation notification email body will be replaced with the entered reason."
 #: bika/lims/content/bikasetup.py:914
 msgid "description_bikasetup_invalidation_reason_required"
-msgstr "시료를 무효화할 때 사유를 필수로 입력할지 지정합니다. 사용하면 무효화 알림 이메일 본문의 '$reason'이 입력한 사유로 바뀝니다."
+msgstr "검체를 무효화할 때 사유를 필수로 입력할지 지정합니다. 사용하면 무효화 알림 이메일 본문의 '$reason'이 입력한 사유로 바뀝니다."
 
 #. Default: "Analyses are required for sample registration"
 #: bika/lims/content/bikasetup.py:383
 msgid "description_bikasetup_sampleanalysesrequired"
-msgstr "시료를 등록하려면 시험을 선택해야 합니다"
+msgstr "검체를 등록하려면 시험을 선택해야 합니다"
 
 #. Default: "Dependent services of this calculation"
 #: bika/lims/content/calculation.py:84
@@ -7594,7 +7594,7 @@ msgstr "이 값은 발행되는 모든 결과의 하단에 표시됩니다"
 #. Default: "Contacts in CC for new samples"
 #: senaite/core/content/contact.py:155
 msgid "description_contact_cccontact"
-msgstr "새 시료의 참조 담당자"
+msgstr "새 검체의 참조 담당자"
 
 #. Default: "If this container is pre-preserved, then the preservation method could be selected here."
 #: bika/lims/content/container.py:100
@@ -7759,12 +7759,12 @@ msgstr "표준시료의 값이 0이거나 '공시료'입니다"
 #. Default: "Hazard categories that apply to samples of this reference definition."
 #: bika/lims/content/referencedefinition.py:106
 msgid "description_referencedefinition_hazard_categories"
-msgstr "이 표준시료 정의의 시료에 적용되는 유해성 분류입니다."
+msgstr "이 표준시료 정의의 검체에 적용되는 유해성 분류입니다."
 
 #. Default: "Samples of this type should be treated as hazardous"
 #: bika/lims/content/referencedefinition.py:91
 msgid "description_referencedefinition_hazardous"
-msgstr "이 유형의 시료를 유해물질로 취급"
+msgstr "이 유형의 검체를 유해물질로 취급"
 
 #. Default: "Click on Analysis Categories to see Analysis Services in each category. Enter minimum and maximum values to indicate a valid results range. Any result outside this range will raise an alert. The % Error field allows for an % uncertainty to be considered when evaluating results against minimum and maximum values. A result out of range but still in range if the % error is taken into consideration, will raise a less severe alert."
 #: bika/lims/content/referencedefinition.py:55
@@ -7779,17 +7779,17 @@ msgstr "이 표준시료의 유해성 분류입니다. 비워 두면 표준시�
 #. Default: "Select the manufacturer for this sample"
 #: bika/lims/content/referencesample.py:136
 msgid "description_referencesample_manufacturer"
-msgstr "이 시료의 제조사를 선택하십시오"
+msgstr "이 검체의 제조사를 선택하십시오"
 
 #. Default: "Select the reference definition for this sample"
 #: bika/lims/content/referencesample.py:82
 msgid "description_referencesample_referencedefinition"
-msgstr "이 시료의 표준시료 정의를 선택하십시오"
+msgstr "이 검체의 표준시료 정의를 선택하십시오"
 
 #. Default: "Add all field names that support to enter multiple values using the paste popup in the sample add form. Please note that the paste button will only show for the fields listed here."
 #: senaite/core/registry/schema.py:375
 msgid "description_registry_allow_multi_paste"
-msgstr "시료 추가 화면에서 붙여넣기 창으로 여러 값을 입력할 수 있는 필드 이름을 모두 추가하십시오. 붙여넣기 버튼은 여기에 등록된 필드에만 표시됩니다."
+msgstr "검체 추가 화면에서 붙여넣기 창으로 여러 값을 입력할 수 있는 필드 이름을 모두 추가하십시오. 붙여넣기 버튼은 여기에 등록된 필드에만 표시됩니다."
 
 #. Default: "Define the relationship between portal types and the additional catalogs in which these portal types should be indexed, beyond the default catalogs. A restart is required for these changes to take effect."
 #: senaite/core/registry/schema.py:278
@@ -7824,22 +7824,22 @@ msgstr ""
 #. Default: "When enabled, copying a sample will also create partitions matching the source sample structure. Each partition will be created with the same configuration (sample type, container, preservation) and analyses as the source partition."
 #: senaite/core/registry/schema.py:328
 msgid "description_registry_sample_add_copy_partitions"
-msgstr "사용하면 시료를 복사할 때 원본의 구성과 같은 분할 시료도 생성합니다. 각 분할 시료의 설정(시료 유형, 용기, 보존)과 시험은 원본과 같습니다."
+msgstr "사용하면 검체를 복사할 때 원본의 구성과 같은 분할 검체도 생성합니다. 각 분할 검체의 설정(검체 유형, 용기, 보존)과 시험은 원본과 같습니다."
 
 #. Default: "Add all analyses workflow states that should be skipped when copying analyses to a new sample in the sample add form."
 #: senaite/core/registry/schema.py:359
 msgid "description_registry_sample_add_skip_analyses_in_states"
-msgstr "시료 추가 화면에서 시험을 새 시료로 복사할 때 제외할 시험 상태를 추가하십시오."
+msgstr "검체 추가 화면에서 시험을 새 검체로 복사할 때 제외할 시험 상태를 추가하십시오."
 
 #. Default: "When enabled, analyses from partitions will be excluded when copying a sample. Only analyses that directly belong to the source sample will be copied to the new sample."
 #: senaite/core/registry/schema.py:344
 msgid "description_registry_sample_add_skip_partition_analyses"
-msgstr "사용하면 시료를 복사할 때 분할 시료의 시험을 제외하고 원본 시료에 직접 속한 시험만 복사합니다."
+msgstr "사용하면 검체를 복사할 때 분할 검체의 시험을 제외하고 원본 검체에 직접 속한 시험만 복사합니다."
 
 #. Default: "When enabled, triggers “before” and “after” transition events upon sample creation. This option is disabled by default, but certain add-ons may depend on it to operate correctly."
 #: senaite/core/registry/schema.py:410
 msgid "description_registry_trigger_events_on_sample_creation"
-msgstr "사용하면 시료를 생성할 때 상태 전환 전후 이벤트를 발생시킵니다. 기본값은 사용 안 함이지만 일부 애드온에서 필요할 수 있습니다."
+msgstr "사용하면 검체를 생성할 때 상태 전환 전후 이벤트를 발생시킵니다. 기본값은 사용 안 함이지만 일부 애드온에서 필요할 수 있습니다."
 
 #. Default: "Worksheet view configuration"
 #: senaite/core/registry/schema.py:99
@@ -7849,17 +7849,17 @@ msgstr "워크시트 화면 설정"
 #. Default: "Contained samples in the PDF"
 #: senaite/core/content/resultsreport.py:187
 msgid "description_resultsreport_contained_samples"
-msgstr "PDF에 포함된 시료"
+msgstr "PDF에 포함된 검체"
 
 #. Default: "The primary sample of the PDF"
 #: senaite/core/content/resultsreport.py:159
 msgid "description_resultsreport_sample"
-msgstr "PDF의 원시료"
+msgstr "PDF의 원검체"
 
 #. Default: "Assign sample to a batch"
 #: bika/lims/content/analysisrequest.py:331
 msgid "description_sample_batch"
-msgstr "시료를 배치에 배정"
+msgstr "검체를 배치에 배정"
 
 #. Default: "The contacts used in CC for email notifications"
 #: bika/lims/content/analysisrequest.py:200
@@ -7869,102 +7869,102 @@ msgstr "이메일 알림에 참조로 넣을 담당자"
 #. Default: "Select the client for this sample"
 #: bika/lims/content/analysisrequest.py:258
 msgid "description_sample_client"
-msgstr "이 시료의 의뢰처를 선택하십시오"
+msgstr "이 검체의 의뢰처를 선택하십시오"
 
 #. Default: "Select the primary contact for this sample"
 #: bika/lims/content/analysisrequest.py:159
 msgid "description_sample_contact"
-msgstr "이 시료의 주 담당자를 선택하십시오"
+msgstr "이 검체의 주 담당자를 선택하십시오"
 
 #. Default: "Select a container for this sample"
 #: bika/lims/content/analysisrequest.py:569
 msgid "description_sample_container"
-msgstr "이 시료의 용기를 선택하십시오"
+msgstr "이 검체의 용기를 선택하십시오"
 
 #. Default: "The date when the sample was taken"
 #: bika/lims/content/analysisrequest.py:453
 msgid "description_sample_datesampled"
-msgstr "시료를 채취한 날짜"
+msgstr "검체를 채취한 날짜"
 
 #. Default: "Reference to detached sample"
 #: bika/lims/content/analysisrequest.py:1311
 msgid "description_sample_detached_from"
-msgstr "분리된 시료에 대한 참조"
+msgstr "분리된 검체에 대한 참조"
 
 #. Default: "Reference to the source sample this sample was duplicated from"
 #: bika/lims/content/analysisrequest.py:1283
 msgid "description_sample_duplicated_from"
-msgstr "이 시료를 복제한 원본 시료에 대한 참조"
+msgstr "이 검체를 복제한 원본 검체에 대한 참조"
 
 #. Default: "Generated invoice for this sample"
 #: bika/lims/content/analysisrequest.py:1049
 msgid "description_sample_invoice"
-msgstr "이 시료에 대해 생성된 청구서"
+msgstr "이 검체에 대해 생성된 청구서"
 
 #. Default: "Reference to parent sample"
 #: bika/lims/content/analysisrequest.py:1255
 msgid "description_sample_parent_sample"
-msgstr "상위 시료에 대한 참조"
+msgstr "상위 검체에 대한 참조"
 
 #. Default: "Select the needed preservation for this sample"
 #: bika/lims/content/analysisrequest.py:600
 msgid "description_sample_preservation"
-msgstr "이 시료에 필요한 보존 방법을 선택하십시오"
+msgstr "이 검체에 필요한 보존 방법을 선택하십시오"
 
 #. Default: "Select a sample to create a secondary Sample"
 #: bika/lims/content/analysisrequest.py:295
 msgid "description_sample_primary"
-msgstr "2차 시료를 만들 시료를 선택하십시오"
+msgstr "2차 검체를 만들 검체를 선택하십시오"
 
 #. Default: "Select an analysis profile for this sample"
 #: bika/lims/content/analysisrequest.py:421
 msgid "description_sample_profiles"
-msgstr "이 시료의 시험 프로파일을 선택하십시오"
+msgstr "이 검체의 시험 프로파일을 선택하십시오"
 
 #. Default: "Select an analysis specification that should be used in the sample publication report"
 #: bika/lims/content/analysisrequest.py:737
 msgid "description_sample_publicationspecification"
-msgstr "시료 발행 성적서에 사용할 시험 규격을 선택하십시오"
+msgstr "검체 발행 성적서에 사용할 시험 규격을 선택하십시오"
 
 #. Default: "Reference to retracted sample"
 #: bika/lims/content/analysisrequest.py:1339
 msgid "description_sample_retracted"
-msgstr "철회된 시료에 대한 참조"
+msgstr "철회된 검체에 대한 참조"
 
 #. Default: "The condition of the sample"
 #: bika/lims/content/analysisrequest.py:900
 msgid "description_sample_samplecondition"
-msgstr "시료의 상태"
+msgstr "검체의 상태"
 
 #. Default: "Location where the sample was taken"
 #: bika/lims/content/analysisrequest.py:770
 msgid "description_sample_samplepoint"
-msgstr "시료를 채취한 위치"
+msgstr "검체를 채취한 위치"
 
 #. Default: "Select the sample type of this sample"
 #: bika/lims/content/analysisrequest.py:541
 msgid "description_sample_sampletype"
-msgstr "이 시료의 유형을 선택하십시오"
+msgstr "이 검체의 유형을 선택하십시오"
 
 #. Default: "The date when the sample will be taken"
 #: bika/lims/content/analysisrequest.py:516
 msgid "description_sample_samplingdate"
-msgstr "시료를 채취할 날짜"
+msgstr "검체를 채취할 날짜"
 
 #. Default: "Deviation between the sample and how it was sampled"
 #: bika/lims/content/analysisrequest.py:872
 msgid "description_sample_samplingdeviation"
-msgstr "시료와 채취 방법 간의 일탈"
+msgstr "검체와 채취 방법 간의 일탈"
 
 #. Default: "Select an analysis specification for this sample"
 #: bika/lims/content/analysisrequest.py:693
 msgid "description_sample_specification"
-msgstr "이 시료의 시험 규격을 선택하십시오"
+msgstr "이 검체의 시험 규격을 선택하십시오"
 
 #. Default: "Location where the sample is kept"
 #: bika/lims/content/analysisrequest.py:794
 msgid "description_sample_storagelocation"
-msgstr "시료를 보관하는 위치"
+msgstr "검체를 보관하는 위치"
 
 #. Default: "The assigned batch sub group of this request"
 #: bika/lims/content/analysisrequest.py:366
@@ -7974,52 +7974,52 @@ msgstr "이 의뢰에 지정된 배치 하위 그룹"
 #. Default: "Select an analysis template for this sample"
 #: bika/lims/content/analysisrequest.py:393
 msgid "description_sample_template"
-msgstr "이 시료의 시험 템플릿을 선택하십시오"
+msgstr "이 검체의 시험 템플릿을 선택하십시오"
 
 #. Default: "Check this box if the samples taken at this point are 'composite' and put together from more than one sub sample, e.g. several surface samples from a dam mixed together to be a representative sample for the dam. The default, unchecked, indicates 'grab' samples"
 #: senaite/core/content/samplepoint.py:147
 msgid "description_samplepoint_composite"
-msgstr "이 지점에서 채취한 시료가 여러 부분 시료를 합친 '혼합' 시료이면 선택하십시오. 선택하지 않으면 '단일' 시료로 처리합니다"
+msgstr "이 지점에서 채취한 검체가 여러 부분 검체를 합친 '혼합' 검체이면 선택하십시오. 선택하지 않으면 '단일' 검체로 처리합니다"
 
 #. Default: "The height or depth at which the sample has to be taken"
 #: senaite/core/content/samplepoint.py:91
 msgid "description_samplepoint_elevation"
-msgstr "시료를 채취할 높이 또는 깊이"
+msgstr "검체를 채취할 높이 또는 깊이"
 
 #. Default: "The geographical point or area from which samples are taken for further analysis. It plays a pivotal role in research as it can significantly influence the results and conclusions drawn from the study."
 #: senaite/core/content/samplepoint.py:76
 msgid "description_samplepoint_location"
-msgstr "시험할 시료를 채취하는 지점 또는 구역입니다."
+msgstr "시험할 검체를 채취하는 지점 또는 구역입니다."
 
 #. Default: "The list of sample types that can be collected at this sample point. The field for the selection of a sample point in sample creation and edit forms will be filtered in accordance. Still, sample points that do not have any sample type assigned will always be available for selection, regardless of the type."
 #: bika/lims/content/samplepoint.py:98
 msgid "description_samplepoint_sampletypes"
-msgstr "이 채취 지점에서 채취할 수 있는 시료 유형입니다. 시료 화면의 채취 지점 목록이 이에 맞게 필터링됩니다. 유형을 지정하지 않은 채취 지점은 항상 선택할 수 있습니다."
+msgstr "이 채취 지점에서 채취할 수 있는 검체 유형입니다. 검체 화면의 채취 지점 목록이 이에 맞게 필터링됩니다. 유형을 지정하지 않은 채취 지점은 항상 선택할 수 있습니다."
 
 #. Default: "If a sample is taken periodically at this sample point, enter frequency here, e.g. weekly"
 #: senaite/core/content/samplepoint.py:103
 msgid "description_samplepoint_sampling_frequency"
-msgstr "이 지점에서 주기적으로 시료를 채취하면 주기를 입력하십시오. 예: 매주"
+msgstr "이 지점에서 주기적으로 검체를 채취하면 주기를 입력하십시오. 예: 매주"
 
 #. Default: "The list of sample types that can be collected at this sample point. The field for the selection of a sample point in sample creation and edit forms will be filtered in accordance. Still, sample points that do not have any sample type assigned will always be available for selection, regardless of the type."
 #: senaite/core/content/samplepoint.py:126
 msgid "description_samplepoint_sampling_sample_types"
-msgstr "이 채취 지점에서 채취할 수 있는 시료 유형입니다. 시료 화면의 채취 지점 목록이 이에 맞게 필터링됩니다. 유형을 지정하지 않은 채취 지점은 항상 선택할 수 있습니다."
+msgstr "이 채취 지점에서 채취할 수 있는 검체 유형입니다. 검체 화면의 채취 지점 목록이 이에 맞게 필터링됩니다. 유형을 지정하지 않은 채취 지점은 항상 선택할 수 있습니다."
 
 #. Default: "Automatically redirect the user to the partitions view when the sample is received"
 #: senaite/core/content/sampletemplate.py:258
 msgid "description_sampletemplate_auto_partition"
-msgstr "시료가 접수되면 분할 시료 화면으로 자동 이동"
+msgstr "검체가 접수되면 분할 검체 화면으로 자동 이동"
 
 #. Default: "Select if the sample is a mix of sub samples"
 #: senaite/core/content/sampletemplate.py:219
 msgid "description_sampletemplate_composite"
-msgstr "여러 부분 시료를 혼합한 시료이면 선택하십시오"
+msgstr "여러 부분 검체를 혼합한 검체이면 선택하십시오"
 
 #. Default: "Each line defines a new partition identified by the 'Partition ID'"
 #: senaite/core/content/sampletemplate.py:245
 msgid "description_sampletemplate_partitions"
-msgstr "각 행은 '분할 ID'로 구분되는 새 분할 시료를 정의합니다"
+msgstr "각 행은 '분할 ID'로 구분되는 새 분할 검체를 정의합니다"
 
 #. Default: "Select the sample point for this template"
 #: senaite/core/content/sampletemplate.py:187
@@ -8029,12 +8029,12 @@ msgstr "이 템플릿의 채취 지점을 선택하십시오"
 #. Default: "Select the sample type for this template"
 #: senaite/core/content/sampletemplate.py:209
 msgid "description_sampletemplate_sampletype"
-msgstr "이 템플릿의 시료 유형을 선택하십시오"
+msgstr "이 템플릿의 검체 유형을 선택하십시오"
 
 #. Default: "Enable sampling workflow for the created samples"
 #: senaite/core/content/sampletemplate.py:228
 msgid "description_sampletemplate_sampling_required"
-msgstr "생성한 시료에 채취 단계 사용"
+msgstr "생성한 검체에 채취 단계 사용"
 
 #. Default: "Select the services for this template"
 #: senaite/core/content/sampletemplate.py:273
@@ -8044,32 +8044,32 @@ msgstr "이 템플릿의 시험항목을 선택하십시오"
 #. Default: "Defines the stickers to use for this sample type."
 #: senaite/core/content/sampletype.py:281
 msgid "description_sampletype_admitted_stickers_templates"
-msgstr "이 시료 유형에 사용할 스티커를 지정합니다."
+msgstr "이 검체 유형에 사용할 스티커를 지정합니다."
 
 #. Default: "The default container type. New sample partitions are automatically assigned a container of this type, unless it has been specified in more details per analysis service"
 #: senaite/core/content/sampletype.py:258
 msgid "description_sampletype_containertype"
-msgstr "기본 용기 유형입니다. 시험항목에 별도로 지정하지 않으면 새 분할 시료에 이 유형의 용기가 자동으로 배정됩니다"
+msgstr "기본 용기 유형입니다. 시험항목에 별도로 지정하지 않으면 새 분할 검체에 이 유형의 용기가 자동으로 배정됩니다"
 
 #. Default: "The period for which unpreserved samples of this type can be kept before they expire and cannot be analysed any further"
 #: senaite/core/content/sampletype.py:155
 msgid "description_sampletype_duration_period"
-msgstr "보존 처리하지 않은 이 유형의 시료를 보관할 수 있는 기간입니다. 기간이 지나면 만료되어 시험할 수 없습니다"
+msgstr "보존 처리하지 않은 이 유형의 검체를 보관할 수 있는 기간입니다. 기간이 지나면 만료되어 시험할 수 없습니다"
 
 #. Default: "Hazard categories that apply to samples of this type. Used to display the appropriate pictograms in reports and lists."
 #: senaite/core/content/sampletype.py:180
 msgid "description_sampletype_hazard_categories"
-msgstr "이 유형의 시료에 적용되는 유해성 분류입니다. 성적서와 목록에 해당 그림문자를 표시하는 데 사용합니다."
+msgstr "이 유형의 검체에 적용되는 유해성 분류입니다. 성적서와 목록에 해당 그림문자를 표시하는 데 사용합니다."
 
 #. Default: "Samples of this type should be treated as hazardous"
 #: senaite/core/content/sampletype.py:168
 msgid "description_sampletype_hazardous"
-msgstr "이 유형의 시료를 유해물질로 취급"
+msgstr "이 유형의 검체를 유해물질로 취급"
 
 #. Default: "The minimum sample volume required for analysis eg. '10 ml' or '1 kg'."
 #: senaite/core/content/sampletype.py:235
 msgid "description_sampletype_min_volume"
-msgstr "시험에 필요한 최소 시료량입니다. 예: '10 ml' 또는 '1 kg'."
+msgstr "시험에 필요한 최소 검체량입니다. 예: '10 ml' 또는 '1 kg'."
 
 #. Default: "Only ASCII characters without whitespaces are allowed."
 #: senaite/core/content/sampletype.py:222
@@ -8079,7 +8079,7 @@ msgstr "공백 없는 ASCII 문자만 사용할 수 있습니다."
 #. Default: "Select the sample matrix for this sample type"
 #: senaite/core/content/sampletype.py:208
 msgid "description_sampletype_samplematrix"
-msgstr "이 시료 유형의 시료 매트릭스를 선택하십시오"
+msgstr "이 검체 유형의 검체 매트릭스를 선택하십시오"
 
 #. Default: "If this option is activated, the result capture date can be entered manually for analyses"
 #: senaite/core/content/senaitesetup.py:362
@@ -8104,7 +8104,7 @@ msgstr "사용자가 자동으로 로그아웃될 때까지의 시간(분)입니
 #. Default: "When enabled, the sample is automatically verified as soon as all results are verified. Otherwise, users with enough privileges have to manually verify the sample afterwards. Default: enabled"
 #: senaite/core/content/senaitesetup.py:655
 msgid "description_senaitesetup_auto_verify_samples"
-msgstr "사용하면 모든 결과의 검토가 완료되는 즉시 시료도 자동으로 검토 완료됩니다. 사용하지 않으면 권한이 있는 사용자가 시료를 별도로 검토해야 합니다. 기본값: 사용"
+msgstr "사용하면 모든 결과의 검토가 완료되는 즉시 검체도 자동으로 검토 완료됩니다. 사용하지 않으면 권한이 있는 사용자가 검체를 별도로 검토해야 합니다. 기본값: 사용"
 
 #. Default: "Group analysis services by category in the LIMS tables, helpful when the list is long"
 #: senaite/core/content/senaitesetup.py:600
@@ -8114,7 +8114,7 @@ msgstr "LIMS 표에서 시험항목을 분류별로 묶어 표시합니다. 목�
 #. Default: "Group analyses by category for samples"
 #: senaite/core/content/senaitesetup.py:341
 msgid "description_senaitesetup_categorizesampleanalyses"
-msgstr "시료의 시험을 분류별로 묶어 표시"
+msgstr "검체의 시험을 분류별로 묶어 표시"
 
 #. Default: "Select the currency the site will use to display prices."
 #: senaite/core/content/senaitesetup.py:497
@@ -8129,7 +8129,7 @@ msgstr "대시보드를 기본 첫 화면으로 사용합니다."
 #. Default: "Select this to make DateSampled field required on sample creation. This functionality only takes effect when 'Sampling workflow' is not active"
 #: senaite/core/content/senaitesetup.py:387
 msgid "description_senaitesetup_date_sampled_required"
-msgstr "시료를 생성할 때 채취일을 필수로 입력하게 합니다. '시료 채취 사용'이 꺼져 있을 때만 적용됩니다"
+msgstr "검체를 생성할 때 채취일을 필수로 입력하게 합니다. '검체 채취 사용'이 꺼져 있을 때만 적용됩니다"
 
 #. Default: "Preferred decimal mark for reports."
 #: senaite/core/content/senaitesetup.py:558
@@ -8144,7 +8144,7 @@ msgstr "사이트에 기본으로 표시할 국가를 선택하십시오"
 #. Default: "Default value of the 'Sample count' when users click 'ADD' button to create new Samples"
 #: senaite/core/content/senaitesetup.py:745
 msgid "description_senaitesetup_default_number_of_ars_to_add"
-msgstr "'추가' 버튼으로 새 시료를 만들 때 사용할 '시료 수' 기본값"
+msgstr "'추가' 버튼으로 새 검체를 만들 때 사용할 '검체 수' 기본값"
 
 #. Default: "E-mail to use as the 'From' address for outgoing e-mails when publishing results reports. This address overrides the value set at portal's 'Mail settings'."
 #: senaite/core/content/senaitesetup.py:261
@@ -8159,12 +8159,12 @@ msgstr "사용하면 결과 입력 화면의 각 시험 옆에 자유 입력란�
 #. Default: "Analysis specifications which are edited directly on the Sample."
 #: senaite/core/content/senaitesetup.py:613
 msgid "description_senaitesetup_enable_ar_specs"
-msgstr "시료에서 직접 수정한 시험 규격입니다."
+msgstr "검체에서 직접 수정한 시험 규격입니다."
 
 #. Default: "Select this to activate the rejection workflow for Samples. A 'Reject' option will be displayed in the actions menu."
 #: senaite/core/content/senaitesetup.py:759
 msgid "description_senaitesetup_enable_rejection_workflow"
-msgstr "시료 반려 단계를 사용합니다. 작업 메뉴에 '반려'가 표시됩니다."
+msgstr "검체 반려 단계를 사용합니다. 작업 메뉴에 '반려'가 표시됩니다."
 
 #. Default: "Result values with at least this number of significant digits are displayed in scientific notation using the letter 'e' to indicate the exponent. The precision can be configured in individual Analysis Services."
 #: senaite/core/content/senaitesetup.py:626
@@ -8174,12 +8174,12 @@ msgstr "유효숫자가 이 자릿수 이상인 결과값은 'e'를 사용한 �
 #. Default: "Allow the user to directly enter results after sample creation, e.g. to enter field results immediately, or lab results, when the automatic sample reception is activated."
 #: senaite/core/content/senaitesetup.py:330
 msgid "description_senaitesetup_immediateresultsentry"
-msgstr "시료를 생성한 후 바로 결과를 입력할 수 있도록 허용합니다. 예를 들어 현장시험 결과를 즉시 입력하거나, 시료 자동 접수를 사용할 때 시험실 결과를 바로 입력할 수 있습니다."
+msgstr "검체를 생성한 후 바로 결과를 입력할 수 있도록 허용합니다. 예를 들어 현장시험 결과를 즉시 입력하거나, 검체 자동 접수를 사용할 때 시험실 결과를 바로 입력할 수 있습니다."
 
 #. Default: "Specify whether providing a reason is mandatory when invalidating a sample. If enabled, the '$reason' placeholder in the sample invalidation notification email body will be replaced with the entered reason."
 #: senaite/core/content/senaitesetup.py:412
 msgid "description_senaitesetup_invalidation_reason_required"
-msgstr "시료를 무효화할 때 사유를 필수로 입력할지 지정합니다. 사용하면 무효화 알림 이메일 본문의 '$reason'이 입력한 사유로 바뀝니다."
+msgstr "검체를 무효화할 때 사유를 필수로 입력할지 지정합니다. 사용하면 무효화 알림 이메일 본문의 '$reason'이 입력한 사유로 바뀝니다."
 
 #. Default: "The landing page is shown for non-authenticated users if the Dashboard is not selected as the default front page. If no landing page is selected, the default frontpage is displayed."
 #: senaite/core/content/senaitesetup.py:875
@@ -8189,7 +8189,7 @@ msgstr "대시보드를 기본 첫 화면으로 사용하지 않을 때 로그�
 #. Default: "Maximum number of samples that can be created in accordance with the value set for the field 'Number of samples' on the sample registration form"
 #: senaite/core/content/senaitesetup.py:374
 msgid "description_senaitesetup_maxnumberofsamplesadd"
-msgstr "시료 등록 화면의 '시료 수' 필드에 입력하여 생성할 수 있는 최대 시료 수"
+msgstr "검체 등록 화면의 '검체 수' 필드에 입력하여 생성할 수 있는 최대 검체 수"
 
 #. Default: "The discount percentage entered here, is applied to the prices for clients flagged as 'members', normally co-operative members or associates deserving of this discount"
 #: senaite/core/content/senaitesetup.py:525
@@ -8214,7 +8214,7 @@ msgstr "성적서를 보낼 때 기본으로 사용할 이메일 본문입니다
 #. Default: "Enter the predefined rejection reasons that users can select when rejecting a sample."
 #: senaite/core/content/senaitesetup.py:774
 msgid "description_senaitesetup_rejection_reasons"
-msgstr "시료를 반려할 때 선택할 수 있는 반려 사유를 입력하십시오."
+msgstr "검체를 반려할 때 선택할 수 있는 반려 사유를 입력하십시오."
 
 #. Default: "When enabled, only lab managers can create and manage worksheets. When disabled, analysts and lab clerks can also manage worksheets. Note: This setting is automatically enabled and locked when worksheet access is restricted to assigned analysts."
 #: senaite/core/content/senaitesetup.py:472
@@ -8234,17 +8234,17 @@ msgstr "결과에 사용할 소수점 기호"
 #. Default: "If enabled, users with sufficient privileges can create a sibling sample directly from an existing one via the 'Duplicate' action in the samples listing. Enabled by default."
 #: senaite/core/content/senaitesetup.py:969
 msgid "description_senaitesetup_sample_duplicate_enabled"
-msgstr "사용하면 권한 있는 사용자가 시료 목록에서 '복제' 작업으로 기존 시료와 같은 시료를 바로 생성할 수 있습니다. 기본값은 사용입니다."
+msgstr "사용하면 권한 있는 사용자가 검체 목록에서 '복제' 작업으로 기존 검체와 같은 검체를 바로 생성할 수 있습니다. 기본값은 사용입니다."
 
 #. Default: "Analyses are required for sample registration"
 #: senaite/core/content/senaitesetup.py:351
 msgid "description_senaitesetup_sampleanalysesrequired"
-msgstr "시료를 등록하려면 시험을 선택해야 합니다"
+msgstr "검체를 등록하려면 시험을 선택해야 합니다"
 
 #. Default: "Select which columns to display in sample analysis listings. The order of selection determines the display order. Unselected columns are hidden. Leave empty to show all columns in default order."
 #: senaite/core/content/senaitesetup.py:805
 msgid "description_senaitesetup_sampleview_columns_order"
-msgstr "시료의 시험 목록에 표시할 열을 선택하십시오. 선택한 순서대로 표시되고 선택하지 않은 열은 숨겨집니다. 비워 두면 모든 열을 기본 순서로 표시합니다."
+msgstr "검체의 시험 목록에 표시할 열을 선택하십시오. 선택한 순서대로 표시되고 선택하지 않은 열은 숨겨집니다. 비워 두면 모든 열을 기본 순서로 표시합니다."
 
 #. Default: "Preferred scientific notation format for reports"
 #: senaite/core/content/senaitesetup.py:571
@@ -8269,7 +8269,7 @@ msgstr "선택하면 로그인 화면의 입력란 위에 시험실 이름이 �
 #. Default: "Select to show sample partitions to client contacts. If deactivated, partitions won't be included in listings and no info message with links to the primary sample will be displayed to client contacts."
 #: senaite/core/content/senaitesetup.py:899
 msgid "description_senaitesetup_show_partitions"
-msgstr "의뢰처 담당자에게 분할 시료를 표시합니다. 끄면 분할 시료가 목록에 나타나지 않고 원시료 링크 안내도 표시되지 않습니다."
+msgstr "의뢰처 담당자에게 분할 검체를 표시합니다. 끄면 분할 검체가 목록에 나타나지 않고 원검체 링크 안내도 표시되지 않습니다."
 
 #. Default: "Select which top-level folders should be displayed in the sidebar navigation. The order of selection determines the display order in the sidebar. If none are selected, all folders will be shown in the default order."
 #: senaite/core/content/senaitesetup.py:914
@@ -8299,7 +8299,7 @@ msgstr "백분율을 입력하십시오. 예: 14.0. 시스템 전체에 적용�
 #. Default: "Preferred layout of the results entry table in the Worksheet view. Classic layout displays the Samples in rows and the analyses in columns. Transposed layout displays the Samples in columns and the analyses in rows."
 #: senaite/core/content/senaitesetup.py:846
 msgid "description_senaitesetup_worksheet_layout"
-msgstr "워크시트 화면의 결과 입력 표 레이아웃입니다. 기본형은 시료를 행에, 시험을 열에 표시합니다. 전치형은 시료를 열에, 시험을 행에 표시합니다."
+msgstr "워크시트 화면의 결과 입력 표 레이아웃입니다. 기본형은 검체를 행에, 시험을 열에 표시합니다. 전치형은 검체를 열에, 시험을 행에 표시합니다."
 
 #. Default: "Select which columns to display in worksheet analysis listings. The order of selection determines the display order. Unselected columns are hidden. Leave empty to show all columns in default order."
 #: senaite/core/content/senaitesetup.py:825
@@ -8399,7 +8399,7 @@ msgstr "워크시트에 포함할 시험을 선택하십시오"
 #. Default: "Specify the size of the Worksheet, e.g. corresponding to a specific instrument's tray size. Then select an Analysis 'type' per Worksheet position. Where QC samples are selected, also select which Reference Sample should be used. If a duplicate analysis is selected, indicate which sample position it should be a duplicate of"
 #: senaite/core/content/worksheettemplate.py:315
 msgid "description_worksheettemplate_template_layout"
-msgstr "장비 트레이 크기 등에 맞춰 워크시트의 크기를 지정하십시오. 그런 다음 위치별로 시험 '유형'을 선택하십시오. QC 시료를 선택하면 사용할 표준시료도 선택하십시오. 이중시험을 선택하면 복제할 시료의 위치를 지정하십시오"
+msgstr "장비 트레이 크기 등에 맞춰 워크시트의 크기를 지정하십시오. 그런 다음 위치별로 시험 '유형'을 선택하십시오. QC 검체를 선택하면 사용할 표준시료도 선택하십시오. 이중시험을 선택하면 복제할 검체의 위치를 지정하십시오"
 
 #. Default: "Not found Analysis position for duplicate."
 #: senaite/core/browser/form/adapters/worksheettemplate.py:114
@@ -8463,7 +8463,7 @@ msgstr "수정됨"
 #. Default: "The number of samples to create for the record 'Sample ${record_index}' (${num_samples}) is above ${max_num_samples}"
 #: bika/lims/browser/analysisrequest/add2.py:2081
 msgid "error_analyssirequest_numsamples_above_max"
-msgstr "'시료 ${record_index}'에서 생성할 시료 수(${num_samples})가 ${max_num_samples}을(를) 초과합니다"
+msgstr "'검체 ${record_index}'에서 생성할 검체 수(${num_samples})가 ${max_num_samples}을(를) 초과합니다"
 
 #. Default: "${name} is after ${max_date}, please correct."
 #: senaite/core/browser/fields/datetime.py:120
@@ -8493,7 +8493,7 @@ msgstr "시험"
 #. Default: "Partitions"
 #: senaite/core/content/sampletemplate.py:141
 msgid "fieldset_sampletemplate_partitions"
-msgstr "분할 시료"
+msgstr "분할 검체"
 
 #. Default: "Validation chain internal error: ${error}"
 #: senaite/core/validators/formula.py:121
@@ -8856,12 +8856,12 @@ msgstr "정량한계 상한(ULOQ)"
 #. Default: "Sample types"
 #: senaite/core/content/analysisprofile.py:180
 msgid "label_analysisprofile_sampletypes"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #. Default: "Number of samples"
 #: bika/lims/content/analysisrequest.py:1437
 msgid "label_analysisrequest_numsamples"
-msgstr "시료 수"
+msgstr "검체 수"
 
 #. Default: "Dynamic Analysis Specification"
 #: bika/lims/content/analysisspec.py:69
@@ -8871,17 +8871,17 @@ msgstr "동적 시험 규격"
 #. Default: "Sample Type"
 #: bika/lims/content/analysisspec.py:49
 msgid "label_analysisspec_sampletype"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #. Default: "Contained Samples"
 #: bika/lims/content/arreport.py:79
 msgid "label_arreport_contained_samples"
-msgstr "포함된 시료"
+msgstr "포함된 검체"
 
 #. Default: "Primary Sample"
 #: bika/lims/content/arreport.py:49
 msgid "label_arreport_sample"
-msgstr "원시료"
+msgstr "원검체"
 
 #. Default: "Analysis Profile"
 #: bika/lims/content/artemplate.py:254
@@ -8896,7 +8896,7 @@ msgstr "채취 지점"
 #. Default: "Sample Type"
 #: bika/lims/content/artemplate.py:86
 msgid "label_artemplate_sampletype"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #. Default: "Attachment Type"
 #: bika/lims/content/attachment.py:61
@@ -8936,7 +8936,7 @@ msgstr "항상 책임자에게 발행 이메일 발송"
 #. Default: "Categorize sample analyses"
 #: bika/lims/content/bikasetup.py:367
 msgid "label_bikasetup_categorizesampleanalyses"
-msgstr "시료의 시험을 분류별로 표시"
+msgstr "검체의 시험을 분류별로 표시"
 
 #. Default: "Date sampled required"
 #: bika/lims/content/bikasetup.py:686
@@ -8946,7 +8946,7 @@ msgstr "채취일 필수"
 #. Default: "Email body for Sample publication notifications"
 #: bika/lims/content/bikasetup.py:827
 msgid "label_bikasetup_email_body_sample_publication"
-msgstr "시료 발행 알림 이메일 본문"
+msgstr "검체 발행 알림 이메일 본문"
 
 #. Default: "Publication 'From' address"
 #: bika/lims/content/bikasetup.py:802
@@ -8961,7 +8961,7 @@ msgstr "결과 즉시 입력"
 #. Default: "Email body for Sample Invalidation notifications"
 #: bika/lims/content/bikasetup.py:943
 msgid "label_bikasetup_invalidation_email_body"
-msgstr "시료 무효화 알림 이메일 본문"
+msgstr "검체 무효화 알림 이메일 본문"
 
 #. Default: "Invalidation reason required"
 #: bika/lims/content/bikasetup.py:910
@@ -8971,7 +8971,7 @@ msgstr "무효화 사유 필수"
 #. Default: "Require sample analyses"
 #: bika/lims/content/bikasetup.py:381
 msgid "label_bikasetup_sampleanalysesrequired"
-msgstr "시료의 시험 필수"
+msgstr "검체의 시험 필수"
 
 #. Default: "DependentServices"
 #: senaite/core/content/calculation.py:352
@@ -9441,12 +9441,12 @@ msgstr "여러 값 붙여넣기 허용"
 #. Default: "Commit each sample in its own transaction"
 #: senaite/core/registry/schema.py:387
 msgid "label_registry_sample_add_commit_per_sample"
-msgstr "시료마다 별도 트랜잭션으로 저장"
+msgstr "검체마다 별도 트랜잭션으로 저장"
 
 #. Default: "Copy sample structure with partitions"
 #: senaite/core/registry/schema.py:324
 msgid "label_registry_sample_add_copy_partitions"
-msgstr "분할 시료를 포함한 시료 구성 복사"
+msgstr "분할 검체를 포함한 검체 구성 복사"
 
 #. Default: "Skip analyses workflow states on copy"
 #: senaite/core/registry/schema.py:355
@@ -9456,17 +9456,17 @@ msgstr "복사 시 제외할 시험 상태"
 #. Default: "Skip partition analyses on copy"
 #: senaite/core/registry/schema.py:340
 msgid "label_registry_sample_add_skip_partition_analyses"
-msgstr "복사 시 분할 시료의 시험 제외"
+msgstr "복사 시 분할 검체의 시험 제외"
 
 #. Default: "Samples"
 #: senaite/core/registry/schema.py:309
 msgid "label_registry_samples"
-msgstr "시료"
+msgstr "검체"
 
 #. Default: "Trigger events on sample creation"
 #: senaite/core/registry/schema.py:406
 msgid "label_registry_trigger_events_on_sample_creation"
-msgstr "시료 생성 시 이벤트 발생"
+msgstr "검체 생성 시 이벤트 발생"
 
 #. Default: "Worksheet"
 #: senaite/core/registry/schema.py:95
@@ -9476,12 +9476,12 @@ msgstr "워크시트"
 #. Default: "Contained Samples"
 #: senaite/core/content/resultsreport.py:184
 msgid "label_resultsreport_contained_samples"
-msgstr "포함된 시료"
+msgstr "포함된 검체"
 
 #. Default: "Primary Sample"
 #: senaite/core/content/resultsreport.py:156
 msgid "label_resultsreport_sample"
-msgstr "원시료"
+msgstr "원검체"
 
 #. Default: "Batch"
 #: bika/lims/content/analysisrequest.py:328
@@ -9516,12 +9516,12 @@ msgstr "채취일"
 #. Default: "Detached from sample"
 #: bika/lims/content/analysisrequest.py:1308
 msgid "label_sample_detached_from"
-msgstr "분리 전 시료"
+msgstr "분리 전 검체"
 
 #. Default: "Duplicated from sample"
 #: bika/lims/content/analysisrequest.py:1280
 msgid "label_sample_duplicated_from"
-msgstr "복제 원본 시료"
+msgstr "복제 원본 검체"
 
 #. Default: "Invoice"
 #: bika/lims/content/analysisrequest.py:1046
@@ -9531,7 +9531,7 @@ msgstr "청구서"
 #. Default: "Parent sample"
 #: bika/lims/content/analysisrequest.py:1252
 msgid "label_sample_parent_sample"
-msgstr "상위 시료"
+msgstr "상위 검체"
 
 #. Default: "Preservation"
 #: bika/lims/content/analysisrequest.py:597
@@ -9541,7 +9541,7 @@ msgstr "보존"
 #. Default: "Primary Sample"
 #: bika/lims/content/analysisrequest.py:292
 msgid "label_sample_primary"
-msgstr "원시료"
+msgstr "원검체"
 
 #. Default: "Analysis Profiles"
 #: bika/lims/content/analysisrequest.py:418
@@ -9556,12 +9556,12 @@ msgstr "발행 규격"
 #. Default: "Retest from sample"
 #: bika/lims/content/analysisrequest.py:1336
 msgid "label_sample_retracted"
-msgstr "재시험 원본 시료"
+msgstr "재시험 원본 검체"
 
 #. Default: "Sample Condition"
 #: bika/lims/content/analysisrequest.py:897
 msgid "label_sample_samplecondition"
-msgstr "시료 상태"
+msgstr "검체 상태"
 
 #. Default: "Sample Point"
 #: bika/lims/content/analysisrequest.py:767
@@ -9571,7 +9571,7 @@ msgstr "채취 지점"
 #. Default: "Sample Type"
 #: bika/lims/content/analysisrequest.py:538
 msgid "label_sample_sampletype"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #. Default: "Expected Sampling Date"
 #: bika/lims/content/analysisrequest.py:512
@@ -9601,12 +9601,12 @@ msgstr "배치 하위 그룹"
 #. Default: "Sample Template"
 #: bika/lims/content/analysisrequest.py:390
 msgid "label_sample_template"
-msgstr "시료 템플릿"
+msgstr "검체 템플릿"
 
 #. Default: "Sample Types"
 #: bika/lims/content/samplepoint.py:95
 msgid "label_samplepoint_sampletypes"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #. Default: "Category"
 #: senaite/core/content/samplepreservation.py:55
@@ -9631,12 +9631,12 @@ msgstr "보존"
 #. Default: "Sample Type"
 #: senaite/core/content/sampletemplate.py:125
 msgid "label_sampletemplate_partition_sampletype"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #. Default: "Partitions"
 #: senaite/core/content/sampletemplate.py:243
 msgid "label_sampletemplate_partitions"
-msgstr "분할 시료"
+msgstr "분할 검체"
 
 #. Default: "Sample Point"
 #: senaite/core/content/sampletemplate.py:185
@@ -9646,12 +9646,12 @@ msgstr "채취 지점"
 #. Default: "Sample Type"
 #: senaite/core/content/sampletemplate.py:207
 msgid "label_sampletemplate_sampletype"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #. Default: "Admitted stickers for the sample type"
 #: senaite/core/content/sampletype.py:100
 msgid "label_sampletype_admitted"
-msgstr "이 시료 유형에 사용할 수 있는 스티커"
+msgstr "이 검체 유형에 사용할 수 있는 스티커"
 
 #. Default: "Admitted sticker templates"
 #: senaite/core/content/sampletype.py:279
@@ -9676,7 +9676,7 @@ msgstr "기본 대형 스티커"
 #. Default: "Sample Matrix"
 #: senaite/core/content/sampletype.py:204
 msgid "label_sampletype_samplematrix"
-msgstr "시료 매트릭스"
+msgstr "검체 매트릭스"
 
 #. Default: "Default small sticker"
 #: senaite/core/content/sampletype.py:111
@@ -9701,7 +9701,7 @@ msgstr ""
 #. Default: "Maximum value for 'Number of samples' field on registration"
 #: senaite/core/content/senaitesetup.py:369
 msgid "label_senaitesetup_maxnumberofsamplesadd"
-msgstr "등록 화면의 '시료 수' 필드 최댓값"
+msgstr "등록 화면의 '검체 수' 필드 최댓값"
 
 #. Default: "Landing Page"
 #: bika/lims/content/bikasetup.py:614
@@ -9767,17 +9767,17 @@ msgstr "시험방법으로 제한"
 #. Default: "Added ${count} label(s) to ${affected} sample(s)"
 #: senaite/core/browser/modals/manage_labels.py:185
 msgid "labels_added"
-msgstr "시료 ${affected}개에 라벨 ${count}개를 추가했습니다"
+msgstr "검체 ${affected}개에 라벨 ${count}개를 추가했습니다"
 
 #. Default: "Applied ${added} added and ${removed} removed across ${affected} sample(s)"
 #: senaite/core/browser/modals/manage_labels.py:174
 msgid "labels_changed"
-msgstr "시료 ${affected}개에 라벨 ${added}개를 추가하고 ${removed}개를 제거했습니다"
+msgstr "검체 ${affected}개에 라벨 ${added}개를 추가하고 ${removed}개를 제거했습니다"
 
 #. Default: "Removed ${count} label(s) from ${affected} sample(s)"
 #: senaite/core/browser/modals/manage_labels.py:194
 msgid "labels_removed"
-msgstr "시료 ${affected}개에서 라벨 ${count}개를 제거했습니다"
+msgstr "검체 ${affected}개에서 라벨 ${count}개를 제거했습니다"
 
 #. Default: "Category"
 #: senaite/core/browser/worksheets/worksheet/add_analyses.py:119
@@ -9937,7 +9937,7 @@ msgstr "프로파일 키"
 #. Default: "Sample Types"
 #: senaite/core/browser/controlpanel/analysisprofiles/view.py:91
 msgid "listing_analysisprofiles_column_sampletypes"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #. Default: "Profile"
 #: senaite/core/browser/controlpanel/analysisprofiles/view.py:69
@@ -10227,7 +10227,7 @@ msgstr "설명"
 #. Default: "Sample Types"
 #: senaite/core/browser/controlpanel/interpretationtemplates/view.py:81
 msgid "listing_interpretationtemplates_column_sampletypes"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #. Default: "Text"
 #: senaite/core/browser/controlpanel/interpretationtemplates/view.py:88
@@ -10432,7 +10432,7 @@ msgstr "비활성"
 #. Default: "Sample Containers"
 #: senaite/core/browser/controlpanel/samplecontainers/view.py:56
 msgid "listing_sampleconatiners_title"
-msgstr "시료 용기"
+msgstr "검체 용기"
 
 #. Default: "Add"
 #: senaite/core/browser/controlpanel/sampleconditions/view.py:47
@@ -10447,7 +10447,7 @@ msgstr "설명"
 #. Default: "Sample Condition"
 #: senaite/core/browser/controlpanel/sampleconditions/view.py:62
 msgid "listing_sampleconditions_column_title"
-msgstr "시료 상태"
+msgstr "검체 상태"
 
 #. Default: "Active"
 #: senaite/core/browser/controlpanel/sampleconditions/view.py:78
@@ -10467,7 +10467,7 @@ msgstr "비활성"
 #. Default: "Sample Conditions"
 #: senaite/core/browser/controlpanel/sampleconditions/view.py:54
 msgid "listing_sampleconditions_title"
-msgstr "시료 상태"
+msgstr "검체 상태"
 
 #. Default: "Add"
 #: senaite/core/browser/controlpanel/samplematrices/view.py:47
@@ -10482,7 +10482,7 @@ msgstr "설명"
 #. Default: "Sample Matrix"
 #: senaite/core/browser/controlpanel/samplematrices/view.py:62
 msgid "listing_samplematrices_column_title"
-msgstr "시료 매트릭스"
+msgstr "검체 매트릭스"
 
 #. Default: "Active"
 #: senaite/core/browser/controlpanel/samplematrices/view.py:78
@@ -10502,7 +10502,7 @@ msgstr "비활성"
 #. Default: "Sample Matrices"
 #: senaite/core/browser/controlpanel/samplematrices/view.py:54
 msgid "listing_samplematrices_title"
-msgstr "시료 매트릭스"
+msgstr "검체 매트릭스"
 
 #. Default: "Add"
 #: senaite/core/browser/controlpanel/samplepoints/view.py:51
@@ -10517,7 +10517,7 @@ msgstr "설명"
 #. Default: "Sample Types"
 #: senaite/core/browser/controlpanel/samplepoints/view.py:80
 msgid "listing_samplepoints_column_sampletypes"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #. Default: "Sample Point"
 #: senaite/core/browser/controlpanel/samplepoints/view.py:66
@@ -10557,7 +10557,7 @@ msgstr "설명"
 #. Default: "Sample Preservation"
 #: senaite/core/browser/controlpanel/samplepreservations/view.py:62
 msgid "listing_samplepreservations_column_title"
-msgstr "시료 보존"
+msgstr "검체 보존"
 
 #. Default: "Active"
 #: senaite/core/browser/controlpanel/samplepreservations/view.py:78
@@ -10577,7 +10577,7 @@ msgstr "비활성"
 #. Default: "Sample Preservations"
 #: senaite/core/browser/controlpanel/samplepreservations/view.py:54
 msgid "listing_samplepreservations_title"
-msgstr "시료 보존"
+msgstr "검체 보존"
 
 #. Default: "Add"
 #: senaite/core/browser/controlpanel/sampletemplates/view.py:52
@@ -10592,7 +10592,7 @@ msgstr "설명"
 #. Default: "Sample Template"
 #: senaite/core/browser/controlpanel/sampletemplates/view.py:67
 msgid "listing_sampletemplates_column_title"
-msgstr "시료 템플릿"
+msgstr "검체 템플릿"
 
 #. Default: "Active"
 #: senaite/core/browser/controlpanel/sampletemplates/view.py:83
@@ -10612,7 +10612,7 @@ msgstr "비활성"
 #. Default: "Sample Templates"
 #: senaite/core/browser/controlpanel/sampletemplates/view.py:59
 msgid "listing_sampletemplates_title"
-msgstr "시료 템플릿"
+msgstr "검체 템플릿"
 
 #. Default: "Add"
 #: senaite/core/browser/controlpanel/sampletypes/view.py:52
@@ -10652,12 +10652,12 @@ msgstr "보관기간"
 #. Default: "SampleMatrix"
 #: senaite/core/browser/controlpanel/sampletypes/view.py:103
 msgid "listing_sampletypes_column_sample_matrix"
-msgstr "시료 매트릭스"
+msgstr "검체 매트릭스"
 
 #. Default: "Sample Type"
 #: senaite/core/browser/controlpanel/sampletypes/view.py:66
 msgid "listing_sampletypes_column_title"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #. Default: "Active"
 #: senaite/core/browser/controlpanel/sampletypes/view.py:119
@@ -10677,7 +10677,7 @@ msgstr "비활성"
 #. Default: "Sample Types"
 #: senaite/core/browser/controlpanel/sampletypes/view.py:58
 msgid "listing_sampletypes_title"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #. Default: "Add"
 #: senaite/core/browser/controlpanel/samplingdeviations/view.py:49
@@ -10739,7 +10739,7 @@ msgstr "시험방법"
 #. Default: "Partition"
 #: senaite/core/browser/widgets/sampletemplate_services_widget.py:51
 msgid "listing_services_column_partition"
-msgstr "분할 시료"
+msgstr "분할 검체"
 
 #. Default: "Price"
 #: senaite/core/browser/widgets/services_widget.py:105
@@ -10980,7 +10980,7 @@ msgstr "QC 시험"
 #. Default: "Samples"
 #: senaite/core/browser/worksheets/view.py:132
 msgid "listing_worksheets_column_number_samples"
-msgstr "시료"
+msgstr "검체"
 
 #. Default: "Progress"
 #: senaite/core/browser/worksheets/view.py:105
@@ -11230,12 +11230,12 @@ msgstr "인터페이스 코드"
 #. Default: "This sample has been dispatched by ${actor} on ${date}"
 #: senaite/core/browser/viewlets/templates/sample_dispatched_viewlet.pt:14
 msgid "this_sample_has_been_dispatched_by"
-msgstr "${actor} 님이 ${date}에 이 시료를 반출했습니다"
+msgstr "${actor} 님이 ${date}에 이 검체를 반출했습니다"
 
 #. Default: "This sample has been disposed by ${actor} on ${date}"
 #: senaite/core/browser/viewlets/templates/sample_disposed_viewlet.pt:14
 msgid "this_sample_has_been_disposed_by"
-msgstr "${actor} 님이 ${date}에 이 시료를 폐기했습니다"
+msgstr "${actor} 님이 ${date}에 이 검체를 폐기했습니다"
 
 #. Default: "${I}:${M} ${p}"
 #. The variables used here are the same as used in the strftime formating.
@@ -11729,7 +11729,7 @@ msgstr "채취 주기"
 #. Default: "Sample Types"
 #: senaite/core/content/samplepoint.py:122
 msgid "title_samplepoint_sampling_sample_types"
-msgstr "시료 유형"
+msgstr "검체 유형"
 
 #. Default: "Name"
 #: senaite/core/content/samplepoint.py:56
@@ -11754,7 +11754,7 @@ msgstr "채취자"
 #. Default: "Auto-partition on sample reception"
 #: senaite/core/content/sampletemplate.py:256
 msgid "title_sampletemplate_auto_partition"
-msgstr "시료 접수 시 자동 분할"
+msgstr "검체 접수 시 자동 분할"
 
 #. Default: "Composite"
 #: senaite/core/content/sampletemplate.py:217
@@ -11769,7 +11769,7 @@ msgstr "설명"
 #. Default: "Sample collected by the laboratory"
 #: senaite/core/content/sampletemplate.py:226
 msgid "title_sampletemplate_sampling_required"
-msgstr "시험실에서 채취한 시료"
+msgstr "시험실에서 채취한 검체"
 
 #. Default: "Services"
 #: senaite/core/content/sampletemplate.py:269
@@ -11804,7 +11804,7 @@ msgstr "최소 부피"
 #. Default: "Sample Type Prefix"
 #: senaite/core/content/sampletype.py:218
 msgid "title_sampletype_prefix"
-msgstr "시료 유형 접두어"
+msgstr "검체 유형 접두어"
 
 #. Default: "Description"
 #: senaite/core/content/samplingdeviation.py:44
@@ -11839,7 +11839,7 @@ msgstr "자동 로그아웃"
 #. Default: "Automatic verification of samples"
 #: senaite/core/content/senaitesetup.py:651
 msgid "title_senaitesetup_auto_verify_samples"
-msgstr "시료 자동 검토"
+msgstr "검체 자동 검토"
 
 #. Default: "Categorise analysis services"
 #: senaite/core/content/senaitesetup.py:596
@@ -11849,7 +11849,7 @@ msgstr "시험항목을 분류별로 표시"
 #. Default: "Categorize sample analyses"
 #: senaite/core/content/senaitesetup.py:339
 msgid "title_senaitesetup_categorizesampleanalyses"
-msgstr "시료의 시험을 분류별로 표시"
+msgstr "검체의 시험을 분류별로 표시"
 
 #. Default: "Currency"
 #: senaite/core/content/senaitesetup.py:493
@@ -11879,7 +11879,7 @@ msgstr "국가"
 #. Default: "Default count of Sample to add."
 #: senaite/core/content/senaitesetup.py:741
 msgid "title_senaitesetup_default_number_of_ars_to_add"
-msgstr "추가할 시료의 기본 개수입니다."
+msgstr "추가할 검체의 기본 개수입니다."
 
 #. Default: "Publication 'From' address"
 #: senaite/core/content/senaitesetup.py:257
@@ -11894,7 +11894,7 @@ msgstr "모든 시험에 비고 입력란 추가"
 #. Default: "Enable Sample Specifications"
 #: senaite/core/content/senaitesetup.py:609
 msgid "title_senaitesetup_enable_ar_specs"
-msgstr "시료 규격 사용"
+msgstr "검체 규격 사용"
 
 #. Default: "Enable the rejection workflow"
 #: senaite/core/content/senaitesetup.py:755
@@ -11959,17 +11959,17 @@ msgstr "기본 소수점 기호"
 #. Default: "Allow sample duplication"
 #: senaite/core/content/senaitesetup.py:965
 msgid "title_senaitesetup_sample_duplicate_enabled"
-msgstr "시료 복제 허용"
+msgstr "검체 복제 허용"
 
 #. Default: "Require sample analyses"
 #: senaite/core/content/senaitesetup.py:349
 msgid "title_senaitesetup_sampleanalysesrequired"
-msgstr "시료의 시험 필수"
+msgstr "검체의 시험 필수"
 
 #. Default: "Sample view analysis columns"
 #: senaite/core/content/senaitesetup.py:801
 msgid "title_senaitesetup_sampleview_columns_order"
-msgstr "시료 화면의 시험 열"
+msgstr "검체 화면의 시험 열"
 
 #. Default: "Default scientific notation format for reports"
 #: senaite/core/content/senaitesetup.py:567
@@ -11994,7 +11994,7 @@ msgstr "로그인 화면에 시험실 이름 표시"
 #. Default: "Display sample partitions to clients"
 #: senaite/core/content/senaitesetup.py:895
 msgid "title_senaitesetup_show_partitions"
-msgstr "의뢰처에 분할 시료 표시"
+msgstr "의뢰처에 분할 검체 표시"
 
 #. Default: "Include and display pricing information"
 #: senaite/core/content/senaitesetup.py:485
@@ -12383,7 +12383,7 @@ msgstr "시험방법의 식별 코드를 지정하십시오. 중복될 수 없�
 #. Default: "Select this to make the Sample Condition field required"
 #: senaite/core/content/senaitesetup.py
 msgid "description_senaitesetup_sample_condition_required"
-msgstr "시료 상태 필드를 필수로 입력하게 합니다"
+msgstr "검체 상태 필드를 필수로 입력하게 합니다"
 
 #. Default: "Add"
 #: senaite/core/browser/controlpanel/methods/view.py
@@ -12433,7 +12433,7 @@ msgstr "시험방법"
 #. Default: "No services selected for: ${samples}"
 #: senaite/core/browser/worksheets/worksheet/referencesamples.py
 msgid "message_reference_samples_no_services_selected"
-msgstr "다음 시료에 선택한 시험항목이 없습니다: ${samples}"
+msgstr "다음 검체에 선택한 시험항목이 없습니다: ${samples}"
 
 #. Default: "Accredited"
 #: senaite/core/content/method.py
@@ -12483,7 +12483,7 @@ msgstr "이름"
 #. Default: "Sample Condition required"
 #: senaite/core/content/senaitesetup.py
 msgid "title_senaitesetup_sample_condition_required"
-msgstr "시료 상태 필수"
+msgstr "검체 상태 필수"
 
 #: senaite/core/profiles/default/types.xml
 msgid "Analysis Categories"
@@ -12495,4 +12495,4 @@ msgstr "장비 유형"
 
 #: senaite/core/profiles/default/types.xml
 msgid "Sample Types"
-msgstr "시료 유형"
+msgstr "검체 유형"

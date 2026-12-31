@@ -4,9 +4,25 @@
     xmlns:i18n="http://namespaces.zope.org/i18n"
     i18n_domain="senaite.inhouse">
 
+  <include package="archetypes.schemaextender" />
   <include package="senaite.lims" />
 
   <i18n:registerTranslations directory="locales" />
+
+  <!-- Request origin, project and number of the samples -->
+  <adapter
+      name="senaite.inhouse.sample.fields"
+      factory=".sample.SampleSchemaExtender"
+      provides="archetypes.schemaextender.interfaces.IOrderableSchemaExtender" />
+  <adapter
+      name="senaite.inhouse.sample.validator"
+      for="*"
+      factory=".sample.SampleRecordsValidator"
+      provides="bika.lims.interfaces.IAddSampleRecordsValidator" />
+  <adapter
+      name="senaite.inhouse.sample.number"
+      factory=".sample.SampleIdServer"
+      provides="senaite.core.interfaces.IIdServer" />
 
   <genericsetup:registerProfile
       name="default"
@@ -22,5 +38,12 @@
       description="Uninstalls SENAITE INHOUSE. Settings are kept."
       directory="profiles/uninstall"
       provides="Products.GenericSetup.interfaces.EXTENSION" />
+
+  <genericsetup:upgradeDepends
+      title="Add the request origin and project fields to samples"
+      profile="senaite.inhouse:default"
+      source="1"
+      destination="2"
+      import_steps="browserlayer" />
 
 </configure>

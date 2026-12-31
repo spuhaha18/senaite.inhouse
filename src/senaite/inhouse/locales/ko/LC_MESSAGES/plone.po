@@ -1017,7 +1017,7 @@ msgstr "모양"
 #. Default: "Sampling"
 #: bika/lims/content/bikasetup.py
 msgid "label_schema_Sampling"
-msgstr "시료 채취"
+msgstr "검체 채취"
 
 #. Default: "Notifications"
 #: bika/lims/content/bikasetup.py
