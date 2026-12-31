@@ -26,6 +26,7 @@ from senaite.core.interfaces import INumberGenerator
 from senaite.core.permissions import FieldEditClientSampleID
 from senaite.inhouse import messageFactory as _
 from senaite.inhouse import numbering
+from senaite.inhouse import request_form
 from senaite.inhouse.interfaces import ISenaiteInhouseLayer
 from zope.component import adapter
 from zope.component import getUtility
@@ -174,7 +175,7 @@ class SampleSchemaExtender(object):
                 visible=_visible(),
             ),
         ),
-    ]
+    ] + request_form.FIELDS
 
     def __init__(self, context):
         self.context = context
@@ -214,6 +215,10 @@ class SampleRecordsValidator(object):
                     get_year())
             except numbering.NumberingError as exc:
                 errors.append(u"검체 {}: {}".format(index, exc.message_text))
+            missing = request_form.get_missing(record)
+            if missing:
+                errors.append(u"검체 {}: 다음 항목을 입력하십시오: {}".format(
+                    index, u", ".join(missing)))
         if errors:
             return {"message": u" ".join(errors), "fielderrors": {}}
         return None
