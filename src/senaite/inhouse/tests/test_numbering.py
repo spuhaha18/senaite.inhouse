@@ -12,9 +12,8 @@ class TestNumbering(unittest.TestCase):
     def test_formats(self):
         self.assertEqual(
             get_prefix("internal", " abc01 ", "", 2026), "AN-ABC01")
-        self.assertEqual(
-            get_prefix("internal", "AB-01", "", 2026), "AN-AB-01")
-        self.assertEqual(get_prefix("factory", "", "", 2026), "AN-FACT2026")
+        self.assertEqual(get_prefix("factory", "", "", 2026), "AN-FACT26")
+        self.assertEqual(get_prefix("factory", "", "", 2105), "AN-FACT05")
         self.assertEqual(get_prefix("precode", None, "demo", 2026), "AN-DEMO")
         self.assertEqual(make_number("AN-DEMO", 7), "AN-DEMO-0007")
 
@@ -25,9 +24,9 @@ class TestNumbering(unittest.TestCase):
                 ("other", "ABC01", ""),
                 ("internal", "", "DEMO"),
                 ("internal", "A B", ""),
-                ("internal", "-AB", ""),
+                ("internal", "AB-C001", ""),
                 ("internal", u"과제", ""),
-                ("internal", "FACT2026", ""),
+                ("internal", "FACT26", ""),
                 ("precode", "", "DEM"),
                 ("precode", "", "DEMOS"),
                 ("precode", "", u"가나다라"),

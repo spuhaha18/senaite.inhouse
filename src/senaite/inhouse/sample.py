@@ -96,6 +96,17 @@ class ProjectCodeField(ProjectField):
             return False
         return super(ProjectCodeField, self).is_locked(instance)
 
+    def validate(self, value, instance, errors=None, **kw):
+        # Also covers codes that are filled in after the registration
+        code = numbering.normalize(value)
+        if code:
+            try:
+                numbering.check_code(code)
+            except numbering.NumberingError as exc:
+                return exc.message_text
+        return super(ProjectCodeField, self).validate(
+            value, instance, errors, **kw)
+
 
 def _visible():
     return {
@@ -141,7 +152,7 @@ class SampleSchemaExtender(object):
                     default=u"과제코드"),
                 description=_(
                     "description_ProjectCode",
-                    default=u"연구소 내부 의뢰는 필수입니다."),
+                    default=u"연구소 내부 의뢰는 필수입니다. 하이픈 없이 입력합니다."),
                 render_own_label=True,
                 size=20,
                 visible=_visible(),

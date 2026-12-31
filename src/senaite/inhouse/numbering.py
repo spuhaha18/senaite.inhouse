@@ -2,7 +2,7 @@
 """Sample numbering rules, free of any Plone dependency
 
     Internal request            AN-<project code>-<4 digits>
-    Factory or external request AN-FACT<year>-<4 digits>
+    Factory or external request AN-FACT<2-digit year>-<4 digits>
     No project code yet         AN-<4 characters of project name>-<4 digits>
 
 Each prefix has its own sequence.
@@ -20,10 +20,10 @@ ORIGINS = (
     (PRECODE, u"과제코드 부여 전"),
 )
 
-CODE_REGEX = re.compile(r"^[A-Z0-9]+(-[A-Z0-9]+)*$")
+CODE_REGEX = re.compile(r"^[A-Z0-9]+$")
 NAME_REGEX = re.compile(r"^[A-Z0-9]{4}$")
 # Would read as a factory request
-RESERVED_REGEX = re.compile(r"^FACT[0-9]{4}$")
+RESERVED_REGEX = re.compile(r"^FACT[0-9]{2}$")
 
 
 class NumberingError(ValueError):
@@ -44,25 +44,31 @@ def normalize(value):
     return (value or u"").strip().upper()
 
 
+def check_code(code):
+    """Raise an error if the normalized project code is not allowed
+    """
+    if not CODE_REGEX.match(code):
+        raise NumberingError(
+            u"과제코드는 하이픈(-) 없이 영문자와 숫자로만 입력해야 합니다.")
+    if RESERVED_REGEX.match(code):
+        raise NumberingError(
+            u"'FACT+연도'는 공장·외부 의뢰 번호이므로 "
+            u"과제코드로 사용할 수 없습니다.")
+
+
 def get_prefix(origin, code, name, year):
-    """Return the sample number without the sequence, e.g. AN-FACT2026
+    """Return the sample number without the sequence, e.g. AN-FACT26
     """
     code = normalize(code)
     name = normalize(name)
 
     if origin == FACTORY:
-        return "AN-FACT{:04d}".format(year)
+        return "AN-FACT{:02d}".format(year % 100)
 
     if origin == INTERNAL:
         if not code:
             raise NumberingError(u"연구소 내부 의뢰는 과제코드를 입력해야 합니다.")
-        if not CODE_REGEX.match(code):
-            raise NumberingError(
-                u"과제코드에는 영문자, 숫자, 중간 하이픈(-)만 사용할 수 있습니다.")
-        if RESERVED_REGEX.match(code):
-            raise NumberingError(
-                u"'FACT+연도'는 공장·외부 의뢰 번호이므로 "
-                u"과제코드로 사용할 수 없습니다.")
+        check_code(code)
         return str("AN-" + code)
 
     if origin == PRECODE:
