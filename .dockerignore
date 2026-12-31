@@ -1,0 +1,5 @@
+*.py[co]
+*.mo
+*.egg-info/
+.env
+.git
