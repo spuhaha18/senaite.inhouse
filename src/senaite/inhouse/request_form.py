@@ -2,11 +2,12 @@
 """Fields of the test request form
 
 The requesting party and the requester are the Client and the Contact of the
-sample, the test items its analyses. Receiver and date of receipt are recorded
+sample, the test items its analyses. The test registration number of the form is
+the sample number. Receiver and date of receipt are recorded
 by the "receive" transition.
 """
 
-from archetypes.schemaextender.field import ExtensionField
+from bika.lims import api
 from bika.lims.browser.widgets import DateTimeWidget
 from bika.lims.browser.widgets import SelectionWidget
 from Products.Archetypes.atapi import DisplayList
@@ -14,9 +15,13 @@ from Products.Archetypes.atapi import StringField
 from Products.Archetypes.atapi import StringWidget
 from Products.Archetypes.atapi import TextAreaWidget
 from Products.CMFCore.permissions import View
+from senaite.core.api.workflow import get_workflow
 from senaite.core.browser.fields.datetime import DateTimeField
 from senaite.core.permissions import FieldEditClientSampleID
+from senaite.core.workflow import SAMPLE_WORKFLOW
+from senaite.inhouse import approval
 from senaite.inhouse import messageFactory as _
+from senaite.inhouse.fields import LockableField
 
 EMPTY = (("", u"선택하십시오"), )
 
@@ -35,12 +40,73 @@ AFTER_TEST = DisplayList(EMPTY + (
 ))
 
 
-class ExtStringField(ExtensionField, StringField):
+class RequestField(LockableField):
+    """Field that cannot be changed once the request is approved
+    """
+
+    def is_locked(self, instance):
+        return approval.get_approval(instance) is not None
+
+    def set(self, instance, value, **kw):
+        if approval.is_derived(instance):
+            # Gets the values of the approved sample
+            super(LockableField, self).set(instance, value, **kw)
+        else:
+            super(RequestField, self).set(instance, value, **kw)
+
+
+class ExtStringField(RequestField, StringField):
     pass
 
 
-class ExtDateField(ExtensionField, DateTimeField):
+class ExtDateField(RequestField, DateTimeField):
     pass
+
+
+class ManagerField(ExtStringField):
+    """Holds the id of the user that has to approve the request
+    """
+
+    def Vocabulary(self, content_instance=None):
+        user_ids = set(approval.get_manager_ids())
+        if content_instance is not None:
+            # may not be a member of the group anymore
+            user_ids.add(self.get_stored(content_instance))
+        users = [(user_id, approval.get_fullname(user_id))
+                 for user_id in user_ids if user_id]
+        users.sort(key=lambda user: user[1])
+        return DisplayList(EMPTY + tuple(users))
+
+    def set(self, instance, value, **kw):
+        previous = self.get_stored(instance)
+        super(ManagerField, self).set(instance, value, **kw)
+        value = self.get_stored(instance)
+        if previous and previous != value:
+            self.update_role(instance, previous, False)
+        if value:
+            self.update_role(instance, value, True)
+
+    def update_role(self, instance, user_id, grant):
+        """Let the manager view the sample, or no longer
+        """
+        roles = set(instance.get_local_roles_for_userid(user_id))
+        roles.discard(approval.MANAGER_ROLE)
+        if grant:
+            roles.add(approval.MANAGER_ROLE)
+        if roles:
+            instance.manage_setLocalRoles(user_id, list(roles))
+        else:
+            instance.manage_delLocalRoles([user_id])
+        # Samples from before the approval existed do not know the role yet
+        if not api.is_temporary(instance):
+            get_workflow(SAMPLE_WORKFLOW).updateRoleMappingsFor(instance)
+
+    def validate(self, value, instance, errors=None, **kw):
+        if value and value != self.get_stored(instance):
+            if value not in approval.get_manager_ids():
+                return u"의뢰부서장 그룹에 등록된 사용자를 선택하십시오."
+        return super(ManagerField, self).validate(
+            value, instance, errors, **kw)
 
 
 def make_field(factory, widget, name, label, description=u"", **kw):
@@ -90,7 +156,9 @@ FIELDS = [
     text("StudyNumber", u"시험번호", u"없으면 NA를 입력합니다."),
     text("StudyTitle", u"시험명"),
     text("RequestDepartment", u"의뢰부서"),
-    text("RequestManager", u"의뢰부서장"),
+    make_field(ManagerField, SelectionWidget, "RequestManager", u"의뢰부서장",
+               u"이 사용자가 승인해야 검체를 접수할 수 있습니다.",
+               widget_options={"format": "select"}),
     date("RequestDate", u"의뢰일자"),
     text("ManufacturingNumber", u"제조번호",
          u"Batch No. 또는 Lot No. 없으면 NA를 입력합니다."),

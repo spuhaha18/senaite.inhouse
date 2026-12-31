@@ -5,17 +5,14 @@
 from datetime import datetime
 
 import pytz
-from archetypes.schemaextender.field import ExtensionField
 from archetypes.schemaextender.interfaces import IBrowserLayerAwareExtender
 from archetypes.schemaextender.interfaces import IOrderableSchemaExtender
+from archetypes.schemaextender.interfaces import ISchemaModifier
 from bika.lims import api
 from bika.lims.browser.widgets import SelectionWidget
+from bika.lims.adapters.widgetvisibility import SamplingFieldsVisibility
 from bika.lims.interfaces import IAddSampleRecordsValidator
 from bika.lims.interfaces import IAnalysisRequest
-from bika.lims.interfaces import IAnalysisRequestPartition
-from bika.lims.interfaces import IAnalysisRequestRetest
-from bika.lims.interfaces import IAnalysisRequestSecondary
-from plone.browserlayer.utils import registered_layers
 from Products.Archetypes.atapi import DisplayList
 from Products.Archetypes.atapi import StringField
 from Products.Archetypes.atapi import StringWidget
@@ -24,25 +21,15 @@ from senaite.core.idserver.idserver import make_storage_key
 from senaite.core.interfaces import IIdServer
 from senaite.core.interfaces import INumberGenerator
 from senaite.core.permissions import FieldEditClientSampleID
+from senaite.inhouse import approval
 from senaite.inhouse import messageFactory as _
 from senaite.inhouse import numbering
 from senaite.inhouse import request_form
+from senaite.inhouse.fields import LockableField
 from senaite.inhouse.interfaces import ISenaiteInhouseLayer
 from zope.component import adapter
 from zope.component import getUtility
 from zope.interface import implementer
-
-# Samples that take their number from the sample they derive from
-DERIVED = (
-    IAnalysisRequestPartition,
-    IAnalysisRequestRetest,
-    IAnalysisRequestSecondary,
-)
-
-
-def is_installed():
-    return ISenaiteInhouseLayer in registered_layers()
-
 
 def get_year():
     """Return the current year in the time zone of the site
@@ -52,7 +39,7 @@ def get_year():
     return datetime.now(pytz.timezone(zone)).year
 
 
-class NumberingField(ExtensionField, StringField):
+class NumberingField(LockableField, StringField):
     """Field the sample number is built from
 
     The value can no longer be changed once the sample has its number,
@@ -62,23 +49,13 @@ class NumberingField(ExtensionField, StringField):
     def is_locked(self, instance):
         if api.is_temporary(instance):
             return False
-        return bool(self.get(instance))
-
-    def checkPermission(self, mode, instance):
-        if mode in ("w", "write", "edit", "set") and self.is_locked(instance):
-            return False
-        return super(NumberingField, self).checkPermission(mode, instance)
-
-    def set(self, instance, value, **kw):
-        value = self.clean(value)
-        if self.is_locked(instance) and value != self.clean(
-                self.get(instance)):
-            raise ValueError("{} of {} cannot be changed".format(
-                self.getName(), api.get_id(instance)))
-        super(NumberingField, self).set(instance, value, **kw)
+        return bool(self.get_stored(instance))
 
     def clean(self, value):
         return (value or "").strip()
+
+    def set(self, instance, value, **kw):
+        super(NumberingField, self).set(instance, self.clean(value), **kw)
 
 
 class ProjectField(NumberingField):
@@ -93,7 +70,7 @@ class ProjectCodeField(ProjectField):
         # The code is not part of the number of samples requested before the
         # project got it, so it can be filled in later
         origin = instance.getField("RequestOrigin")
-        if origin and origin.get(instance) == numbering.PRECODE:
+        if origin and origin.get_stored(instance) == numbering.PRECODE:
             return False
         return super(ProjectCodeField, self).is_locked(instance)
 
@@ -192,6 +169,44 @@ class SampleSchemaExtender(object):
         return self.fields
 
 
+@implementer(ISchemaModifier, IBrowserLayerAwareExtender)
+@adapter(IAnalysisRequest)
+class SampleSchemaModifier(object):
+    """Applies the setup's "Date sampled required" to all the samples
+    """
+    layer = ISenaiteInhouseLayer
+
+    def __init__(self, context):
+        self.context = context
+
+    def fiddle(self, schema):
+        # The core sets the flag on a field that is shared by all samples
+        # when it displays one, so use a copy
+        field = schema["DateSampled"].copy()
+        field.required = bool(
+            api.get_senaite_setup().getDateSampledRequired())
+        schema["DateSampled"] = field
+
+
+class DateSampledVisibility(SamplingFieldsVisibility):
+    """Keeps the date optional in samples that have been received
+    """
+
+    def __init__(self, context):
+        super(DateSampledVisibility, self).__init__(context)
+        # Only the adapter with the highest sort is asked for a field
+        self.sort = 1000
+        self.field_names = ["DateSampled"]
+
+    def isVisible(self, field, mode="view", default="visible"):
+        visible = super(DateSampledVisibility, self).isVisible(
+            field, mode=mode, default=default)
+        if approval.is_installed() and field.required:
+            field.required = bool(
+                api.get_senaite_setup().getDateSampledRequired())
+        return visible
+
+
 @implementer(IAddSampleRecordsValidator)
 class SampleRecordsValidator(object):
     """Refuse the add form before any sample is created
@@ -201,7 +216,7 @@ class SampleRecordsValidator(object):
         self.request = request
 
     def validate(self, records):
-        if not is_installed():
+        if not approval.is_installed():
             return None
         errors = []
         for index, record in enumerate(records, 1):
@@ -219,6 +234,13 @@ class SampleRecordsValidator(object):
             if missing:
                 errors.append(u"검체 {}: 다음 항목을 입력하십시오: {}".format(
                     index, u", ".join(missing)))
+            if approval.is_requester(
+                    record.get("RequestManager"),
+                    api.get_current_user().getId(),
+                    record.get("Contact")):
+                errors.append(
+                    u"검체 {}: 의뢰부서장은 등록자나 의뢰자와 "
+                    u"다른 사람이어야 합니다.".format(index))
         if errors:
             return {"message": u" ".join(errors), "fielderrors": {}}
         return None
@@ -234,9 +256,9 @@ class SampleIdServer(object):
         self.context = context
 
     def generate_id(self, portal_type, batch_size=None):
-        if not is_installed():
+        if not approval.is_installed():
             return None
-        if any(iface.providedBy(self.context) for iface in DERIVED):
+        if approval.is_derived(self.context):
             # Falls back to <number>-P01, -R01 and -S01
             return None
 

@@ -1,5 +1,6 @@
 <configure
     xmlns="http://namespaces.zope.org/zope"
+    xmlns:browser="http://namespaces.zope.org/browser"
     xmlns:genericsetup="http://namespaces.zope.org/genericsetup"
     xmlns:i18n="http://namespaces.zope.org/i18n"
     i18n_domain="senaite.inhouse">
@@ -24,6 +25,80 @@
       factory=".sample.SampleIdServer"
       provides="senaite.core.interfaces.IIdServer" />
 
+  <adapter
+      name="senaite.inhouse.sample.datesampled"
+      factory=".sample.SampleSchemaModifier"
+      provides="archetypes.schemaextender.interfaces.ISchemaModifier" />
+  <adapter
+      name="senaite.inhouse.sample.datesampled"
+      for="bika.lims.interfaces.IAnalysisRequest"
+      factory=".sample.DateSampledVisibility"
+      provides="bika.lims.interfaces.IATWidgetVisibility" />
+
+  <!-- Approval of the request -->
+  <adapter
+      name="senaite.inhouse.sample.guard"
+      factory=".approval.SampleGuard"
+      provides="bika.lims.interfaces.IGuardAdapter" />
+  <browser:viewlet
+      name="senaite.inhouse.approval"
+      for="bika.lims.interfaces.IAnalysisRequest"
+      class=".viewlets.ApprovalViewlet"
+      manager="plone.app.layout.viewlets.interfaces.IAboveContent"
+      permission="zope2.View"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+  <browser:viewlet
+      name="senaite.core.viewlets.sample.not_sampled"
+      for="bika.lims.interfaces.IAnalysisRequest"
+      class=".viewlets.DateSampledViewlet"
+      manager="plone.app.layout.viewlets.interfaces.IAboveContent"
+      permission="zope2.View"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+
+  <!-- The core demands a permission for these pages that also opens others,
+  such as the publication. Same roles here, plus the one of the managers. -->
+  <permission
+      id="senaite.inhouse.permissions.ViewRequest"
+      title="senaite.inhouse: View Request">
+    <role name="Analyst" />
+    <role name="ClientGuest" />
+    <role name="LabClerk" />
+    <role name="LabManager" />
+    <role name="Manager" />
+    <role name="Owner" />
+    <role name="Publisher" />
+  </permission>
+  <browser:page
+      name="base_view"
+      for="bika.lims.interfaces.IAnalysisRequest"
+      class="bika.lims.browser.analysisrequest.AnalysisRequestViewView"
+      permission="senaite.inhouse.permissions.ViewRequest"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+  <browser:page
+      name="table_lab_analyses"
+      for="bika.lims.interfaces.IAnalysisRequest"
+      class="bika.lims.browser.analysisrequest.tables.LabAnalysesTable"
+      permission="senaite.inhouse.permissions.ViewRequest"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+  <browser:page
+      name="table_field_analyses"
+      for="bika.lims.interfaces.IAnalysisRequest"
+      class="bika.lims.browser.analysisrequest.tables.FieldAnalysesTable"
+      permission="senaite.inhouse.permissions.ViewRequest"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+  <browser:page
+      name="table_qc_analyses"
+      for="bika.lims.interfaces.IAnalysisRequest"
+      class="bika.lims.browser.analysisrequest.tables.QCAnalysesTable"
+      permission="senaite.inhouse.permissions.ViewRequest"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+  <browser:page
+      name="published_results"
+      for="bika.lims.interfaces.IAnalysisRequest"
+      class="bika.lims.browser.analysisrequest.AnalysisRequestPublishedResults"
+      permission="senaite.inhouse.permissions.ViewRequest"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+
   <genericsetup:registerProfile
       name="default"
       title="SENAITE INHOUSE"
@@ -37,6 +112,7 @@
       title="SENAITE INHOUSE (uninstall)"
       description="Uninstalls SENAITE INHOUSE. Settings are kept."
       directory="profiles/uninstall"
+      post_handler=".setuphandlers.post_uninstall"
       provides="Products.GenericSetup.interfaces.EXTENSION" />
 
   <genericsetup:upgradeDepends
@@ -45,5 +121,12 @@
       source="1"
       destination="2"
       import_steps="browserlayer" />
+
+  <genericsetup:upgradeStep
+      title="Add the approval of requests and make the date sampled optional"
+      profile="senaite.inhouse:default"
+      source="2"
+      destination="3"
+      handler=".setuphandlers.upgrade_to_3" />
 
 </configure>

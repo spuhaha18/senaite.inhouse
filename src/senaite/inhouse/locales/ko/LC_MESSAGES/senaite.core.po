@@ -12496,3 +12496,6 @@ msgstr "장비 유형"
 #: senaite/core/profiles/default/types.xml
 msgid "Sample Types"
 msgstr "검체 유형"
+
+msgid "Approve request"
+msgstr "의뢰 승인"
