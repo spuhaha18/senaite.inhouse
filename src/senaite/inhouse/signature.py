@@ -34,6 +34,8 @@ LOCK_MINUTES = 15
 
 APPROVE = approval.APPROVE
 APPROVE_RESULTS = results.APPROVE
+# No transition, signed by the form to correct results
+CORRECT = "correct"
 
 # Meaning of the signature, by action
 MEANINGS = {
@@ -42,6 +44,7 @@ MEANINGS = {
     "multi_verify": u"시험 결과를 검토하고 승인함",
     "retest": u"시험 결과를 검토하고 재시험을 지시함",
     APPROVE_RESULTS: u"검체의 시험 결과를 최종 승인함",
+    CORRECT: u"저장된 결과를 정정함",
     "invalidate": u"검체의 결과를 무효화함",
     "retract": u"내용을 확인하고 철회함",
     "reject": u"내용을 확인하고 반려함",
@@ -202,20 +205,15 @@ def after_transition(obj, event):
     if not is_signature_required(obj, action):
         return
     current = get_signing()
-    signature = PersistentMapping({
-        "user_id": current.user_id,
-        "fullname": approval.get_fullname(current.user_id),
-        "time": event.status.get("time") or DateTime(),
-        "action": action,
-        "meaning": MEANINGS[current.action],
-        "reason": current.reason,
-        "state": event.new_state.id,
-        "digest": current.digests[api.get_uid(obj)],
-    })
-    annotations = IAnnotations(obj)
-    if SIGNATURES_KEY not in annotations:
-        annotations[SIGNATURES_KEY] = PersistentList()
-    annotations[SIGNATURES_KEY].append(signature)
+    add_signature(
+        obj,
+        user_id=current.user_id,
+        time=event.status.get("time") or DateTime(),
+        action=action,
+        meaning=MEANINGS[current.action],
+        reason=current.reason,
+        state=event.new_state.id,
+        digest=current.digests[api.get_uid(obj)])
 
     if action == APPROVE:
         approval.store_tests(obj)
@@ -224,6 +222,33 @@ def after_transition(obj, event):
     elif action == "invalidate" and obj.getRetest():
         # The retest starts with the approval of this sample
         approval.store_tests(obj.getRetest())
+
+
+def add_signature(obj, **values):
+    values["fullname"] = approval.get_fullname(values["user_id"])
+    annotations = IAnnotations(obj)
+    if SIGNATURES_KEY not in annotations:
+        annotations[SIGNATURES_KEY] = PersistentList()
+    annotations[SIGNATURES_KEY].append(PersistentMapping(values))
+
+
+def sign_correction(analysis, changes, reason):
+    """Store the signature of a correction in the analysis
+
+    Must only be used after `check_password`.
+
+    :param changes: key, old and new value of the corrected values
+    """
+    content = "\n".join([get_digest([analysis])] + map(repr, changes))
+    add_signature(
+        analysis,
+        user_id=api.get_current_user().getId(),
+        time=DateTime(),
+        action=CORRECT,
+        meaning=MEANINGS[CORRECT],
+        reason=reason,
+        state=api.get_workflow_status_of(analysis),
+        digest=hashlib.sha256(content).hexdigest())
 
 
 def get_analyses(obj):

@@ -125,7 +125,7 @@ class SignView(InvalidateSamplesView):
         self.request.set("disable_border", True)
         form = self.request.form
         self.back_url = self.came_from
-        if self.action not in signature.MEANINGS:
+        if self.action not in signature.TITLES:
             return self.redirect(
                 message=u"서명할 작업이 없습니다.", level="error")
 

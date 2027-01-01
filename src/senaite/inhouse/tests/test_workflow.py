@@ -2,6 +2,8 @@
 """Approval, signatures, corrections and notifications. Started by run.py.
 """
 
+import functools
+import json
 from email import message_from_string
 from email.header import decode_header
 
@@ -11,6 +13,7 @@ from bika.lims.api.security import check_permission
 from bika.lims.utils.analysisrequest import create_duplicate_of
 from bika.lims.utils.analysisrequest import create_partition
 from DateTime import DateTime
+from plone.protect.authenticator import createToken
 from Products.CMFPlone.utils import get_installer
 from senaite.core.interfaces import IDataManager
 from senaite.impress.interfaces import IPdfReportStorage
@@ -349,21 +352,84 @@ class TestCorrections(TestCase):
         self.assertIn(u"정정", items["ASSAY"]["after"]["Result"])
         self.assertIn("W", items["WEIGHED"]["allow_edit"])
 
+    def post(self, analysis, **values):
+        """Send the form and return its response
+        """
+        new_request()
+        request = self.request
+        request.form.clear()
+        request.form.update(values, uid=api.get_uid(analysis), submitted="1")
+        request.form["_authenticator"] = createToken()
+        request.environ["REQUEST_METHOD"] = request.method = "POST"
+        request.response.setStatus(200)
+        try:
+            return analysis.restrictedTraverse("edit_analysis_modal")()
+        finally:
+            request.form.clear()
+            request.environ["REQUEST_METHOD"] = request.method = "GET"
+
     def test_form(self):
         analysis = self.analysis(self.receive())
-        self.enter(analysis, "Result", "5")
-        new_request()
-        form = self.request.form
-        form.clear()
-        form["uid"] = api.get_uid(analysis)
+        self.post(analysis, Result="5")
+        self.assertEqual(analysis.getResult(), "5")
+        self.assertEqual(signature.get_signatures(analysis), [])
+        self.request.form["uid"] = api.get_uid(analysis)
         html = analysis.restrictedTraverse("edit_analysis_modal")()
         self.assertIn(u"correction_reason", html)
-        form.update({"submitted": "1", "Result": "6",
-                     "correction_reason": "typo"})
-        new_request()
-        analysis.restrictedTraverse("edit_analysis_modal")()
-        form.clear()
+        self.assertIn(u"correction_password", html)
+
+        for values in ({}, {"correction_reason": "typo"},
+                       {"correction_password": PASSWORD}):
+            with self.assertRaises(corrections.CorrectionRequired):
+                self.post(analysis, Result="6", **values)
+        self.post(analysis, Result="6", correction_reason="typo",
+                  correction_password="wrong")
+        self.assertEqual(self.request.response.getStatus(), 403)
+        self.assertEqual(analysis.getResult(), "5")
+        self.assertEqual(signature.get_signatures(analysis), [])
+
+        self.post(analysis, Result="6", correction_reason="typo",
+                  correction_password=PASSWORD)
         self.assertEqual(analysis.getResult(), "6")
+        self.assertEqual(self.get_log(analysis), [("Result", "5", "6")])
+        entry, = signature.get_signatures(analysis)
+        self.assertEqual(entry["action"], signature.CORRECT)
+        self.assertEqual(entry["user_id"], "analyst")
+        self.assertEqual(entry["reason"], u"typo")
+        self.assertEqual(len(entry["digest"]), 64)
+
+    def test_form_without_correction(self):
+        # Other fields are not signed
+        analysis = self.analysis(self.receive())
+        self.post(analysis, Result="5")
+        self.post(analysis, Result="5", Method="")
+        self.assertEqual(signature.get_signatures(analysis), [])
+
+    def test_password_check(self):
+        analysis = self.analysis(self.receive())
+        self.enter(analysis, "Result", "5")
+        check = functools.partial(self.post, analysis, check_password="1")
+        self.assertEqual(
+            json.loads(check(correction_password=PASSWORD)), {"error": None})
+        for i in range(signature.MAX_FAILURES):
+            self.assertTrue(
+                json.loads(check(correction_password="wrong"))["error"])
+        # Locked now, the correction as well
+        self.assertTrue(
+            json.loads(check(correction_password=PASSWORD))["error"])
+        self.post(analysis, Result="6", correction_reason="typo",
+                  correction_password=PASSWORD)
+        self.assertEqual(analysis.getResult(), "5")
+
+    def test_signatures_of_calculated_results(self):
+        sample = self.receive("ASSAY", "DOUBLE")
+        source, target = self.analysis(sample), self.analysis(sample, "DOUBLE")
+        self.enter(source, "Result", "5")
+        self.correct(source, "Result", "6")
+        for analysis in (source, target):
+            self.assertEqual(
+                [item["action"] for item in
+                 signature.get_signatures(analysis)], [signature.CORRECT])
 
 
 class TestResultApproval(TestCase):
