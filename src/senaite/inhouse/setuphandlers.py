@@ -6,6 +6,7 @@ from Products.CMFCore.permissions import ListFolderContents
 from Products.CMFCore.permissions import View
 from senaite.core.api.workflow import get_workflow
 from senaite.core.api.workflow import update_workflow
+from senaite.core.catalog import SAMPLE_CATALOG
 from senaite.core.permissions import TransitionReceiveSample
 from senaite.core.workflow import SAMPLE_WORKFLOW
 from senaite.inhouse import approval
@@ -50,6 +51,23 @@ def upgrade_to_3(portal_setup):
     setup_request_approval()
 
 
+def upgrade_to_4(portal_setup):
+    """Ask for a new approval if the tests are changed
+    """
+    setup_request_approval()
+    # Their current tests count as approved
+    count = 0
+    for brain in api.search({"portal_type": "AnalysisRequest"},
+                            SAMPLE_CATALOG):
+        sample = api.get_object(brain)
+        if sample.getParentAnalysisRequest():
+            continue
+        if approval.get_approval(sample):
+            approval.store_tests(sample)
+            count += 1
+    logger.info("Stored the approved tests of %s samples", count)
+
+
 def setup_request_approval():
     """Create the group of managers and the transition to approve requests
     """
@@ -70,7 +88,8 @@ def setup_request_approval():
     states = {
         state_id: {"permissions": permissions}
         for state_id in get_workflow(SAMPLE_WORKFLOW).states.objectIds()}
-    states["sample_due"]["transitions"] = [approval.APPROVE]
+    for state_id in approval.APPROVAL_STATES:
+        states[state_id]["transitions"] = [approval.APPROVE]
 
     update_workflow(
         SAMPLE_WORKFLOW,

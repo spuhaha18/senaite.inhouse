@@ -40,6 +40,10 @@
       name="senaite.inhouse.sample.guard"
       factory=".approval.SampleGuard"
       provides="bika.lims.interfaces.IGuardAdapter" />
+  <adapter
+      name="senaite.inhouse.analysis.guard"
+      factory=".approval.AnalysisGuard"
+      provides="bika.lims.interfaces.IGuardAdapter" />
   <browser:viewlet
       name="senaite.inhouse.approval"
       for="bika.lims.interfaces.IAnalysisRequest"
@@ -74,6 +78,12 @@
       name="invalidate_samples"
       for="*"
       class=".sign.InvalidateRedirect"
+      permission="zope2.View"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+  <browser:page
+      name="reject_samples"
+      for="*"
+      class=".sign.RejectRedirect"
       permission="zope2.View"
       layer=".interfaces.ISenaiteInhouseLayer" />
   <adapter
@@ -146,7 +156,42 @@
            .interfaces.ISenaiteInhouseLayer"
       factory=".sign.SignListingTransition"
       provides="senaite.app.listing.interfaces.IListingWorkflowTransition" />
-  <!-- The core has an own adapter for these -->
+  <adapter
+      name="workflow_action_retract"
+      for="*
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignAction"
+      provides="bika.lims.interfaces.IWorkflowActionAdapter"
+      permission="zope.Public" />
+  <adapter
+      name="retract"
+      for="senaite.app.listing.interfaces.IListingView
+           *
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignListingTransition"
+      provides="senaite.app.listing.interfaces.IListingWorkflowTransition" />
+  <adapter
+      name="workflow_action_reject"
+      for="*
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignAction"
+      provides="bika.lims.interfaces.IWorkflowActionAdapter"
+      permission="zope.Public" />
+  <adapter
+      name="reject"
+      for="senaite.app.listing.interfaces.IListingView
+           *
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignListingTransition"
+      provides="senaite.app.listing.interfaces.IListingWorkflowTransition" />
+  <!-- The core has own adapters for these -->
+  <adapter
+      name="retract"
+      for="senaite.app.listing.interfaces.IAjaxListingView
+           bika.lims.interfaces.analysis.IRequestAnalysis
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignListingTransition"
+      provides="senaite.app.listing.interfaces.IListingWorkflowTransition" />
   <adapter
       name="retest"
       for="senaite.app.listing.interfaces.IAjaxListingView
@@ -163,7 +208,7 @@
       layer=".interfaces.ISenaiteInhouseLayer" />
   <browser:viewlet
       name="senaite.inhouse.signatures"
-      for="bika.lims.interfaces.IWorksheet"
+      for="senaite.core.interfaces.IWorksheet"
       class=".viewlets.SignaturesViewlet"
       manager="plone.app.layout.viewlets.interfaces.IBelowContent"
       permission="zope2.View"
@@ -242,5 +287,11 @@
       source="2"
       destination="3"
       handler=".setuphandlers.upgrade_to_3" />
+  <genericsetup:upgradeStep
+      title="Ask for a new approval if the tests are changed"
+      profile="senaite.inhouse:default"
+      source="3"
+      destination="4"
+      handler=".setuphandlers.upgrade_to_4" />
 
 </configure>

@@ -67,6 +67,11 @@ class ManagerField(ExtStringField):
     """Holds the id of the user that has to approve the request
     """
 
+    def is_locked(self, instance):
+        # Another one may have to approve the changed tests
+        return super(ManagerField, self).is_locked(instance) \
+            and not approval.needs_reapproval(instance)
+
     def Vocabulary(self, content_instance=None):
         user_ids = set(approval.get_manager_ids())
         if content_instance is not None:

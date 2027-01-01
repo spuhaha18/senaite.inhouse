@@ -30,12 +30,32 @@ class ApprovalViewlet(ViewletBase):
     def update(self):
         super(ApprovalViewlet, self).update()
         self.entry = approval.get_approval(self.context)
-        self.pending = (
+        status = api.get_workflow_status_of(self.context)
+        self.added, self.removed = [], []
+        if self.entry and status in approval.APPROVAL_STATES:
+            self.added, self.removed = approval.get_changed_tests(
+                self.context)
+        self.changed = bool(self.added or self.removed)
+        self.pending = self.changed or (
             not self.entry
             and not IReceived.providedBy(self.context)
-            and api.get_workflow_status_of(self.context) == "sample_due")
+            and status == "sample_due")
 
     def get_message(self):
+        if self.changed:
+            changes = []
+            if self.added:
+                changes.append(u"추가: {}".format(u", ".join(self.added)))
+            if self.removed:
+                changes.append(u"삭제: {}".format(u", ".join(self.removed)))
+            manager_id = approval.get_manager_id(
+                approval.get_root(self.context))
+            return (
+                u"승인 후 시험 목록이 바뀌었습니다({}). 의뢰부서장({})이 다시 "
+                u"승인해야 접수, 결과 검토, 발행을 할 수 있습니다.").format(
+                    u" / ".join(changes),
+                    manager_id and approval.get_fullname(manager_id)
+                    or u"미지정")
         if self.entry:
             return u"의뢰 승인: {} ({})".format(
                 approval.get_fullname(self.entry["actor"]),
@@ -62,12 +82,9 @@ class SignaturesViewlet(ViewletBase):
     index = ViewPageTemplateFile("templates/signatures.pt")
 
     def get_signatures(self):
-        if IAnalysisRequest.providedBy(self.context):
-            analyses = self.context.getAnalyses(full_objects=True)
-        else:
-            analyses = self.context.getAnalyses()
         items = []
-        for obj in [self.context] + list(analyses):
+        for obj in [self.context] + list(
+                signature.get_analyses(self.context)):
             for item in signature.get_signatures(obj):
                 items.append((item["time"], self.get_info(obj, item)))
         items.sort(key=lambda item: item[0])

@@ -8,16 +8,19 @@ from bika.lims import api
 from bika.lims.browser.workflow import RequestContextAware
 from bika.lims.interfaces import IAnalysisRequest
 from bika.lims.interfaces import IWorkflowActionAdapter
-from bika.lims.workflow import doActionFor
+from bika.lims.utils.analysisrequest import do_rejection
+from bika.lims.utils.analysisrequest import get_rejection_email_recipients
 from bika.lims.workflow import isTransitionAllowed
 from plone.protect import CheckAuthenticator
 from plone.protect import PostOnly
 from Products.CMFCore.utils import getToolByName
+from Products.CMFCore.WorkflowCore import WorkflowException
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 from senaite.app.listing.adapters.workflow import ListingWorkflowTransition
 from senaite.core.browser.samples.invalidate_samples import \
     InvalidateSamplesView
 from senaite.inhouse import approval
+from senaite.inhouse import logger
 from senaite.inhouse import signature
 from zope.interface import implementer
 
@@ -86,8 +89,27 @@ class SignView(InvalidateSamplesView):
         return signature.MEANINGS[self.action]
 
     @property
-    def is_invalidation(self):
-        return self.action == "invalidate"
+    def is_reason_asked(self):
+        return self.action in ("invalidate", "retract", "reject")
+
+    @property
+    def has_samples(self):
+        return any(map(IAnalysisRequest.providedBy, self.objects))
+
+    def can_notify(self):
+        """Return whether the action on samples can be notified by email
+        """
+        return self.has_samples and self.action in ("invalidate", "reject")
+
+    def notify_by_default(self):
+        if self.action == "invalidate":
+            return True
+        return api.get_senaite_setup().getNotifyOnSampleRejection()
+
+    def get_predefined_reasons(self):
+        if self.has_samples and self.action == "reject":
+            return api.get_senaite_setup().getRejectionReasons()
+        return []
 
     @property
     def came_from(self):
@@ -140,21 +162,24 @@ class SignView(InvalidateSamplesView):
         return objects
 
     def get_signed_objects(self):
-        """Return the objects and the analyses that are verified with them
+        """Return the objects and the analyses that change with them
         """
         objects = list(self.objects)
         for obj in self.objects:
-            if self.action in ("verify", "retest"):
-                for related in signature.get_related(obj, self.action):
-                    if related not in objects:
-                        objects.append(related)
+            for related in signature.get_related(obj, self.action):
+                if related not in objects:
+                    objects.append(related)
         return objects
 
     def sign(self, password):
         form = self.request.form
-        reason = form.get("reason", "").strip()
-        if self.is_invalidation and self.is_reason_required and not reason:
-            raise signature.SignatureError(u"무효화 사유를 입력하십시오.")
+        other = api.safe_unicode(form.get("reason", "")).strip()
+        selected = map(api.safe_unicode, form.get("reasons", []))
+        reason = u", ".join(filter(None, selected + [other]))
+        if self.is_reason_asked and not reason:
+            if self.action != "invalidate" or self.is_reason_required:
+                raise signature.SignatureError(
+                    u"{} 사유를 입력하십시오.".format(self.title))
         if form.get("digest") != self.digest:
             raise signature.SignatureError(
                 u"서명할 내용이 바뀌었습니다. 아래 내용을 다시 확인하십시오.")
@@ -164,17 +189,20 @@ class SignView(InvalidateSamplesView):
         with signature.signing(self.action, reason):
             for obj in self.objects:
                 count = len(signature.get_signatures(obj))
-                if self.is_invalidation:
-                    self.invalidate(obj, comment=reason)
+                if self.action == "reject" and \
+                        IAnalysisRequest.providedBy(obj):
+                    obj.setRejectionReasons(
+                        [{"selected": selected, "other": other}])
+                    do_rejection(obj, notify=bool(form.get("notify")))
                 else:
-                    doActionFor(obj, self.action)
+                    self.do_action(obj, reason)
                 # May also be done by a previous one it depends on
                 signed = len(signature.get_signatures(obj)) > count
                 if not signed:
                     signed = not isTransitionAllowed(obj, self.action)
                 (done if signed else failed).append(obj)
 
-        if self.is_invalidation and form.get("notify"):
+        if self.action == "invalidate" and form.get("notify"):
             for sample in done:
                 self.send_invalidation_email(sample)
         if failed:
@@ -186,11 +214,19 @@ class SignView(InvalidateSamplesView):
         return self.redirect(message=u"{} 서명 완료: {}".format(
             self.title, self.get_names(done)))
 
+    def do_action(self, obj, reason):
+        workflow = api.get_tool("portal_workflow")
+        try:
+            workflow.doActionFor(obj, self.action, comment=reason)
+        except WorkflowException as exc:
+            # e.g. already done together with a previous one
+            logger.warning("%s of %s: %s", self.action, api.get_id(obj), exc)
+
     def get_names(self, objects):
         return u", ".join(map(self.get_name, objects))
 
     def get_name(self, obj):
-        if IAnalysisRequest.providedBy(obj):
+        if signature.is_container(obj):
             return api.safe_unicode(api.get_id(obj))
         return u"{} {}".format(
             api.safe_unicode(self.get_parent_id(obj)),
@@ -216,15 +252,33 @@ class SignView(InvalidateSamplesView):
                     "analyses": u", ".join(
                         api.safe_unicode(api.get_title(analysis))
                         for analysis in obj.getAnalyses(full_objects=True)),
-                    "recipients": self.is_invalidation and u", ".join(
-                        map(api.safe_unicode, self.get_recipients(obj))),
+                    "recipients": u", ".join(self.get_emails(obj)),
+                    "changes": self.get_changes(obj),
                 }
+
+    def get_emails(self, sample):
+        if self.action == "invalidate":
+            return map(api.safe_unicode, self.get_recipients(sample))
+        if self.action == "reject":
+            return map(api.safe_unicode,
+                       get_rejection_email_recipients(sample))
+        return []
+
+    def get_changes(self, sample):
+        """Return the tests that were changed since the last approval
+        """
+        if self.action != approval.APPROVE:
+            return []
+        added, removed = approval.get_changed_tests(sample)
+        changes = [(u"승인 후 추가된 시험", u", ".join(added)),
+                   (u"승인 후 삭제된 시험", u", ".join(removed))]
+        return [change for change in changes if change[1]]
 
     def get_results(self):
         """Return the analyses with their results
         """
         for obj in self.signed_objects:
-            if not IAnalysisRequest.providedBy(obj):
+            if not signature.is_container(obj):
                 yield {
                     "sample": self.get_parent_id(obj),
                     "title": api.get_title(obj),
@@ -238,11 +292,22 @@ class SignView(InvalidateSamplesView):
 class InvalidateRedirect(InvalidateSamplesView):
     """Replaces the page of the core, that does not ask for a signature
     """
+    action = "invalidate"
 
     def __call__(self):
-        samples = self.get_samples()
+        samples = [api.get_object_by_uid(uid, default=None)
+                   for uid in self.uids]
+        samples = [sample for sample in samples
+                   if IAnalysisRequest.providedBy(sample)
+                   and isTransitionAllowed(sample, self.action)]
         if not samples:
             return self.redirect(
-                message=u"무효화할 수 있는 검체가 없습니다.", level="warning")
+                message=u"{}할 수 있는 검체가 없습니다.".format(
+                    signature.TITLES[self.action]),
+                level="warning")
         return self.redirect(redirect_url=get_sign_url(
-            "invalidate", samples, self.back_url))
+            self.action, samples, self.back_url))
+
+
+class RejectRedirect(InvalidateRedirect):
+    action = "reject"

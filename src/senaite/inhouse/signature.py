@@ -16,6 +16,7 @@ from DateTime import DateTime
 from persistent.list import PersistentList
 from persistent.mapping import PersistentMapping
 from Products.CMFCore.WorkflowCore import WorkflowException
+from senaite.core.interfaces import IWorksheet
 from senaite.inhouse import approval
 from senaite.inhouse import logger
 from senaite.inhouse import request_form
@@ -39,6 +40,8 @@ MEANINGS = {
     "multi_verify": u"시험 결과를 검토하고 승인함",
     "retest": u"시험 결과를 검토하고 재시험을 지시함",
     "invalidate": u"검체의 결과를 무효화함",
+    "retract": u"내용을 확인하고 철회함",
+    "reject": u"내용을 확인하고 반려함",
 }
 
 TITLES = {
@@ -47,13 +50,22 @@ TITLES = {
     "multi_verify": u"결과 검토",
     "retest": u"재시험",
     "invalidate": u"무효화",
+    "retract": u"철회",
+    "reject": u"반려",
 }
 
 # The core verifies the retested result, so it must be signed as well
-ANALYSIS_ACTIONS = ("verify", "multi_verify", "retest")
+ANALYSIS_ACTIONS = (
+    "verify",
+    "multi_verify",
+    "retest",
+    "retract",
+    "reject",
+)
 
 SIGNED_ACTIONS = {
-    "AnalysisRequest": (APPROVE, "invalidate"),
+    "AnalysisRequest": (APPROVE, "invalidate", "retract", "reject"),
+    "Worksheet": ("retract", ),
     "Analysis": ANALYSIS_ACTIONS,
     "DuplicateAnalysis": ANALYSIS_ACTIONS,
     "ReferenceAnalysis": ANALYSIS_ACTIONS,
@@ -139,6 +151,7 @@ class signing(object):
         self.actions = (action, ) + CASCADES.get(action, ())
         self.reason = api.safe_unicode(reason)
         self.user_id = api.get_current_user().getId()
+        self.digests = {}
 
     def __enter__(self):
         IAnnotations(getRequest())[CONTEXT_KEY] = self
@@ -171,6 +184,8 @@ def before_transition(obj, event):
     if current is None or not current.covers(action):
         raise SignatureRequired("'{}' of {} requires a signature".format(
             action, api.get_id(obj)))
+    # The transition may change what was signed, e.g. create retests
+    current.digests[api.get_uid(obj)] = get_digest([obj])
 
 
 def after_transition(obj, event):
@@ -190,21 +205,47 @@ def after_transition(obj, event):
         "meaning": MEANINGS[current.action],
         "reason": current.reason,
         "state": event.new_state.id,
-        "digest": get_digest([obj]),
+        "digest": current.digests[api.get_uid(obj)],
     })
     annotations = IAnnotations(obj)
     if SIGNATURES_KEY not in annotations:
         annotations[SIGNATURES_KEY] = PersistentList()
     annotations[SIGNATURES_KEY].append(signature)
 
+    if action == APPROVE:
+        approval.store_tests(obj)
+    elif action == "invalidate" and obj.getRetest():
+        # The retest starts with the approval of this sample
+        approval.store_tests(obj.getRetest())
 
-def get_related(analysis, action):
-    """Return the analyses the core verifies together with this one
+
+def get_analyses(obj):
+    """Return the analyses of a sample or worksheet
     """
-    related = list(analysis.getDependencies(recursive=True))
+    if IAnalysisRequest.providedBy(obj):
+        return obj.getAnalyses(full_objects=True)
+    return obj.getAnalyses()
+
+
+def is_container(obj):
+    return IAnalysisRequest.providedBy(obj) or IWorksheet.providedBy(obj)
+
+
+def get_related(obj, action):
+    """Return the analyses the core transitions together with this object
+    """
+    related = []
+    if is_container(obj):
+        if action in ("retract", "reject"):
+            related.extend(get_analyses(obj))
+    else:
+        if action in ("verify", "retest", "retract"):
+            related.extend(obj.getDependencies(recursive=True))
+        if action in ("retest", "retract", "reject"):
+            related.extend(obj.getDependents(recursive=True))
     if action == "retest":
-        related.extend(analysis.getDependents(recursive=True))
-    return [obj for obj in related if isTransitionAllowed(obj, "verify")]
+        action = "verify"
+    return [item for item in related if isTransitionAllowed(item, action)]
 
 
 def get_digest(objects):
@@ -216,9 +257,10 @@ def get_digest(objects):
         if IAnalysisRequest.providedBy(obj):
             parts.extend(
                 repr(value) for label, value in get_sample_values(obj))
+        if is_container(obj):
             parts.extend(sorted(
                 "{} {}".format(api.get_uid(analysis), get_result(analysis))
-                for analysis in obj.getAnalyses(full_objects=True)))
+                for analysis in get_analyses(obj)))
         else:
             parts.append(get_result(obj))
     return hashlib.sha256("\n".join(parts)).hexdigest()

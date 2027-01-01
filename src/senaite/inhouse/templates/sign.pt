@@ -22,6 +22,10 @@
         <th class="w-25">시험항목</th>
         <td tal:content="item/analyses">Tests</td>
       </tr>
+      <tr class="table-warning" tal:repeat="change item/changes">
+        <th class="w-25" tal:content="python: change[0]">Change</th>
+        <td tal:content="python: change[1]">Tests</td>
+      </tr>
       <tr tal:condition="item/recipients">
         <th class="w-25">알림 받는 사람</th>
         <td tal:content="item/recipients">Recipients</td>
@@ -56,17 +60,28 @@
            tal:attributes="value view/came_from" />
     <input type="hidden" name="digest" tal:attributes="value view/digest" />
 
-    <tal:invalidation condition="view/is_invalidation">
+    <tal:reason condition="view/is_reason_asked">
+      <div class="form-group" tal:define="reasons view/get_predefined_reasons"
+           tal:condition="reasons">
+        <div tal:repeat="reason reasons">
+          <label>
+            <input type="checkbox" name="reasons:list"
+                   tal:attributes="value reason" />
+            <span tal:replace="reason">Reason</span>
+          </label>
+        </div>
+      </div>
       <div class="form-group">
-        <label for="sign-reason" class="font-weight-bold">무효화 사유</label>
+        <label for="sign-reason" class="font-weight-bold"><span tal:replace="view/title">Action</span> 사유</label>
         <textarea id="sign-reason" name="reason" rows="3" class="form-control"
                   tal:content="request/form/reason|nothing"></textarea>
       </div>
-      <div class="form-group">
-        <input type="checkbox" id="sign-notify" name="notify" value="1" checked="checked" />
+      <div class="form-group" tal:condition="view/can_notify">
+        <input type="checkbox" id="sign-notify" name="notify" value="1"
+               tal:attributes="checked view/notify_by_default" />
         <label for="sign-notify">이메일로 알리기</label>
       </div>
-    </tal:invalidation>
+    </tal:reason>
 
     <dl>
       <dt>서명자</dt>
