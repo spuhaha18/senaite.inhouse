@@ -541,8 +541,7 @@ class TestSession(TestCase):
         return viewlet.render()
 
     def test_renewal(self):
-        login("admin")
-        self.site.setup.setAutoLogOff(15)
+        # Set by the installation
         login("analyst")
         self.assertIn('data-seconds="900"', self.render())
         login("admin")
@@ -562,6 +561,7 @@ class TestSetup(TestCase):
             self.site.portal_groups.removeGroup(group)
         registry = self.site.portal_registry
         del registry.records["senaite.inhouse.result_approval"]
+        self.site.setup.setAutoLogOff(0)
         tool.setLastVersionForProfile(PROFILE, "1")
         tool.upgradeProfile(PROFILE)
         self.assertEqual(
@@ -572,6 +572,8 @@ class TestSetup(TestCase):
         self.assertIn(
             "approve_results", workflow.states.verified.transitions)
         self.assertFalse(registry["senaite.inhouse.result_approval"])
+        self.assertEqual(self.site.setup.getAutoLogOff(), 15)
+        self.assertEqual(self.site.acl_users.session.timeout, 900)
         for group in (approval.MANAGERS_GROUP, results.APPROVERS_GROUP):
             self.assertIsNotNone(
                 self.site.portal_groups.getGroupById(group))

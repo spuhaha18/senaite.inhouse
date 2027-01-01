@@ -405,5 +405,11 @@
       source="4"
       destination="5"
       handler=".setuphandlers.upgrade_to_5" />
+  <genericsetup:upgradeStep
+      title="Log off users after 15 minutes without activity"
+      profile="senaite.inhouse:default"
+      source="5"
+      destination="6"
+      handler=".setuphandlers.upgrade_to_6" />
 
 </configure>

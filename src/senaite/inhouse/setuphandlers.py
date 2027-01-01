@@ -17,6 +17,9 @@ PROFILE = "profile-senaite.inhouse:default"
 
 VIEW_PERMISSIONS = (View, AccessContentsInformation, ListFolderContents)
 
+# Minutes without activity
+AUTO_LOG_OFF = 15
+
 # Initial values of the SENAITE setup, as (setter, value)
 INITIAL_SETTINGS = (
     # Who submits a result must not verify it
@@ -26,6 +29,7 @@ INITIAL_SETTINGS = (
     ("setEnableGlobalAuditlog", True),
     ("setInvalidationReasonRequired", True),
     ("setDateSampledRequired", False),
+    ("setAutoLogOff", AUTO_LOG_OFF),
 )
 
 
@@ -78,6 +82,12 @@ def upgrade_to_5(portal_setup):
     for step in ("plone.app.registry", "controlpanel"):
         portal_setup.runImportStepFromProfile(PROFILE, step)
     setup_result_approval()
+
+
+def upgrade_to_6(portal_setup):
+    """Log off users after 15 minutes without activity
+    """
+    api.get_senaite_setup().setAutoLogOff(AUTO_LOG_OFF)
 
 
 def add_group(group_id, title):
