@@ -1,0 +1,2 @@
+# Windows would add carriage returns, which the shell in the image refuses
+* text=auto eol=lf

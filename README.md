@@ -154,6 +154,31 @@ SENAITE 설정(`/setup/edit`)에서 정합니다.
 - **필요한 검토 횟수**: 결과마다 필요한 검토 횟수이며 기본값은 1입니다. 시험항목마다 다르게 정할 수도
   있습니다. 2 이상이면 서로 다른 사람이 검토해야 합니다.
 
+## 체험
+
+지어낸 사용자와 검체가 든 LIMS를 PC에 띄워 기능을 눌러 볼 수 있습니다. Docker Desktop이 필요합니다.
+비밀번호가 공개되어 있으므로 **실제 데이터를 입력하지 마십시오.**
+
+```bash
+docker compose -f docker-compose.demo.yml up -d --build
+```
+
+이미지를 받은 뒤 사이트를 만드는 데 1~2분 걸립니다. <http://localhost:8081/demo>에 접속하며, 모든 계정의
+비밀번호는 `Passw0rd!x`입니다. 메일 서버가 없으므로 이메일은 보내지 않습니다.
+
+| 계정 | 역할 | 해 볼 것 |
+| --- | --- | --- |
+| `manager1` | 의뢰부서장 | `AN-DEMO01-0001` 의뢰 승인 |
+| `clerk` | 접수 | `AN-DEMO02-0001` 접수, 새 검체 등록 |
+| `analyst` | 시험자 | `AN-DEMO03-0001` 결과 입력, 정정, 제출 |
+| `verifier` | 검토자 | `AN-DEMO04-0001` 결과 검토, `AN-DEMO05-0001` 발행 |
+
+체험용 LIMS와 데이터는 다음 명령으로 지웁니다. 운영용 데이터에는 영향을 주지 않습니다.
+
+```bash
+docker compose -f docker-compose.demo.yml down -v
+```
+
 ## 실행
 
 ```bash

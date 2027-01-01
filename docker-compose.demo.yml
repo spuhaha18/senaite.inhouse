@@ -1,0 +1,22 @@
+# A LIMS with invented data to try the add-on, see README.md
+name: senaite-demo
+services:
+  demo:
+    build: .
+    image: senaite-inhouse:0.1.0
+    environment:
+      TZ: Asia/Seoul
+    command:
+      - bash
+      - -c
+      - >-
+        gosu senaite bin/instance run
+        src/senaite.inhouse/src/senaite/inhouse/demo/run.py
+        && exec /docker-entrypoint.sh start
+    ports:
+      - "127.0.0.1:8081:8080"
+    volumes:
+      - demo-data:/data
+
+volumes:
+  demo-data:
