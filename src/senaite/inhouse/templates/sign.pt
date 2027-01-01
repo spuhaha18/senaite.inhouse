@@ -37,7 +37,7 @@
          tal:define="results python: list(view.get_results())"
          tal:condition="results">
     <thead>
-      <tr><th>검체</th><th>시험항목</th><th>결과</th><th>단위</th><th>입력자</th></tr>
+      <tr><th>검체</th><th>시험항목</th><th>결과</th><th>단위</th><th>입력자</th><th>결과 정정</th></tr>
     </thead>
     <tbody>
       <tr tal:repeat="item results">
@@ -46,6 +46,7 @@
         <td tal:content="item/result">Result</td>
         <td tal:content="item/unit">Unit</td>
         <td tal:content="item/analyst">Analyst</td>
+        <td><div tal:repeat="text item/corrections" tal:content="text">Correction</div></td>
       </tr>
     </tbody>
   </table>

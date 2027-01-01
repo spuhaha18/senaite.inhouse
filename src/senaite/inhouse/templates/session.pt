@@ -1,0 +1,38 @@
+<script tal:condition="view/get_seconds"
+        tal:attributes="data-seconds view/get_seconds;
+                        data-url string:${view/portal_url}/acl_users/session/refresh?type=gif">
+(function () {
+  var data = document.currentScript.dataset;
+  var limit = data.seconds * 1000, every = 30000, timer = null, renewed = 0;
+  // Shared by all tabs, because they also share the session
+  var KEY = "senaite.inhouse.last_activity", last = 0;
+
+  function renew() {
+    timer = null;
+    renewed = Date.now();
+    fetch(data.url, {credentials: "same-origin", cache: "no-store"})
+      .catch(function () {});
+  }
+  function active() {
+    last = Date.now();
+    try { localStorage.setItem(KEY, last); } catch (e) {}
+    if (timer === null) {
+      timer = setTimeout(renew, Math.max(0, renewed + every - last));
+    }
+  }
+  function check() {
+    var other = 0;
+    try { other = Number(localStorage.getItem(KEY)) || 0; } catch (e) {}
+    // Some seconds later, when the server does not accept the session anymore
+    if (Date.now() - Math.max(last, other) > limit + every + 5000) {
+      clearInterval(interval);
+      window.location.reload();
+    }
+  }
+  ["click", "keydown", "input", "wheel", "touchstart"].forEach(function (name) {
+    window.addEventListener(name, active, {capture: true, passive: true});
+  });
+  var interval = setInterval(check, 5000);
+  active();
+})();
+</script>

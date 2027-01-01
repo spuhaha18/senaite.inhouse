@@ -20,7 +20,9 @@ from senaite.app.listing.adapters.workflow import ListingWorkflowTransition
 from senaite.core.browser.samples.invalidate_samples import \
     InvalidateSamplesView
 from senaite.inhouse import approval
+from senaite.inhouse import corrections
 from senaite.inhouse import logger
+from senaite.inhouse import results
 from senaite.inhouse import signature
 from zope.interface import implementer
 
@@ -277,7 +279,11 @@ class SignView(InvalidateSamplesView):
     def get_results(self):
         """Return the analyses with their results
         """
-        for obj in self.signed_objects:
+        objects = self.signed_objects
+        if self.action == results.APPROVE:
+            objects = [analysis for sample in self.objects
+                       for analysis in results.get_reported(sample)]
+        for obj in objects:
             if not signature.is_container(obj):
                 yield {
                     "sample": self.get_parent_id(obj),
@@ -286,6 +292,10 @@ class SignView(InvalidateSamplesView):
                     "unit": obj.getUnit(),
                     "analyst": approval.get_fullname(
                         obj.getSubmittedBy() or ""),
+                    "corrections": [
+                        u"{label}: {old} → {new} ({fullname}, {reason})"
+                        .format(**item)
+                        for item in corrections.get_corrections(obj)],
                 }
 
 

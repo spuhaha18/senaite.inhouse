@@ -12500,3 +12500,9 @@ msgstr "검체 유형"
 
 msgid "Approve request"
 msgstr "의뢰 승인"
+
+msgid "In-house LIMS settings"
+msgstr "사내 LIMS 설정"
+
+msgid "Approve results"
+msgstr "결과 최종 승인"

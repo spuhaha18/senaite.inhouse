@@ -21,6 +21,7 @@ from senaite.core.permissions import FieldEditClientSampleID
 from senaite.core.workflow import SAMPLE_WORKFLOW
 from senaite.inhouse import approval
 from senaite.inhouse import messageFactory as _
+from senaite.inhouse import notification
 from senaite.inhouse.fields import LockableField
 
 EMPTY = (("", u"선택하십시오"), )
@@ -90,6 +91,8 @@ class ManagerField(ExtStringField):
             self.update_role(instance, previous, False)
         if value:
             self.update_role(instance, value, True)
+        if previous != value:
+            notification.check(instance)
 
     def update_role(self, instance, user_id, grant):
         """Let the manager view the sample, or no longer

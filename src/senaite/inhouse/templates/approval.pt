@@ -3,6 +3,6 @@
     <span tal:content="view/get_message">Message</span>
     <a class="btn btn-sm btn-success ml-3"
        tal:condition="view/can_approve"
-       tal:attributes="href view/approve_url">의뢰 승인</a>
+       tal:attributes="href view/approve_url" tal:content="view/button">Approve</a>
   </div>
 </tal:viewlet>

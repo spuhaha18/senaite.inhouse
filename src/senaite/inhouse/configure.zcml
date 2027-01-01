@@ -6,6 +6,7 @@
     i18n_domain="senaite.inhouse">
 
   <include package="archetypes.schemaextender" />
+  <include package="senaite.core.permissions" />
   <include package="senaite.lims" />
 
   <i18n:registerTranslations directory="locales" />
@@ -214,6 +215,111 @@
       permission="zope2.View"
       layer=".interfaces.ISenaiteInhouseLayer" />
 
+  <!-- Final approval of the results -->
+  <browser:page
+      name="inhouse-controlpanel"
+      for="Products.CMFPlone.interfaces.IPloneSiteRoot"
+      class=".settings.SettingsView"
+      permission="senaite.core.permissions.ManageBika"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+  <adapter
+      name="senaite.inhouse.sample.results.guard"
+      factory=".results.ResultsGuard"
+      provides="bika.lims.interfaces.IGuardAdapter" />
+  <adapter
+      name="workflow_action_publish"
+      for="*
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".results.PublishAction"
+      provides="bika.lims.interfaces.IWorkflowActionUIDsAdapter"
+      permission="zope.Public" />
+  <adapter
+      for="*
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".results.ReportStorage"
+      provides="senaite.impress.interfaces.IPdfReportStorage"
+      permission="zope.Public" />
+  <adapter
+      name="workflow_action_approve_results"
+      for="*
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignAction"
+      provides="bika.lims.interfaces.IWorkflowActionAdapter"
+      permission="zope.Public" />
+  <adapter
+      name="approve_results"
+      for="senaite.app.listing.interfaces.IListingView
+           *
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignListingTransition"
+      provides="senaite.app.listing.interfaces.IListingWorkflowTransition" />
+  <browser:viewlet
+      name="senaite.inhouse.results"
+      for="bika.lims.interfaces.IAnalysisRequest"
+      class=".viewlets.ResultApprovalViewlet"
+      manager="plone.app.layout.viewlets.interfaces.IAboveContent"
+      permission="zope2.View"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+
+  <!-- Automatic log-off -->
+  <browser:viewlet
+      name="senaite.inhouse.session"
+      for="*"
+      class=".viewlets.SessionViewlet"
+      manager="plone.app.layout.viewlets.interfaces.IPortalFooter"
+      permission="zope2.View"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+
+  <!-- Emails to the managers -->
+  <subscriber
+      for="bika.lims.interfaces.analysis.IRequestAnalysis
+           zope.lifecycleevent.interfaces.IObjectAddedEvent"
+      handler=".notification.analysis_changed" />
+  <subscriber
+      for="bika.lims.interfaces.analysis.IRequestAnalysis
+           zope.lifecycleevent.interfaces.IObjectRemovedEvent"
+      handler=".notification.analysis_changed" />
+
+  <!-- Corrections of results -->
+  <adapter
+      name="senaite.inhouse.analysis.recorded"
+      factory=".corrections.AnalysisSchemaModifier"
+      provides="archetypes.schemaextender.interfaces.ISchemaModifier" />
+  <subscriber
+      for="bika.lims.interfaces.IAnalysis
+           zope.lifecycleevent.interfaces.IObjectAddedEvent"
+      handler=".corrections.analysis_added" />
+  <subscriber
+      for="bika.lims.browser.analyses.view.AnalysesView
+           *"
+      factory=".corrections.AnalysesListing"
+      provides="senaite.app.listing.interfaces.IListingViewAdapter" />
+  <subscriber
+      for="bika.lims.browser.batch.batchbook.BatchBookView
+           *"
+      factory=".corrections.BatchBookListing"
+      provides="senaite.app.listing.interfaces.IListingViewAdapter" />
+  <browser:page
+      name="edit_analysis_modal"
+      for="*"
+      class=".corrections.CorrectAnalysisForm"
+      permission="senaite.core.permissions.FieldEditAnalysisResult"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+  <browser:viewlet
+      name="senaite.inhouse.corrections"
+      for="bika.lims.interfaces.IAnalysisRequest"
+      class=".viewlets.CorrectionsViewlet"
+      manager="plone.app.layout.viewlets.interfaces.IBelowContent"
+      permission="zope2.View"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+  <browser:viewlet
+      name="senaite.inhouse.corrections"
+      for="senaite.core.interfaces.IWorksheet"
+      class=".viewlets.CorrectionsViewlet"
+      manager="plone.app.layout.viewlets.interfaces.IBelowContent"
+      permission="zope2.View"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+
   <!-- The core demands a permission for these pages that also opens others,
   such as the publication. Same roles here, plus the one of the managers. -->
   <permission
@@ -293,5 +399,11 @@
       source="3"
       destination="4"
       handler=".setuphandlers.upgrade_to_4" />
+  <genericsetup:upgradeStep
+      title="Add the settings and the final approval of results"
+      profile="senaite.inhouse:default"
+      source="4"
+      destination="5"
+      handler=".setuphandlers.upgrade_to_5" />
 
 </configure>

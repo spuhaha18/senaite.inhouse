@@ -1,0 +1,21 @@
+<div class="my-3" id="corrections"
+     tal:define="corrections view/get_corrections"
+     tal:condition="corrections">
+  <h3>결과 정정 이력</h3>
+  <table class="table table-sm table-bordered">
+    <thead>
+      <tr><th>시험항목</th><th>정정한 값</th><th>이전 값</th><th>새 값</th><th>정정자</th><th>일시</th><th>사유</th></tr>
+    </thead>
+    <tbody>
+      <tr tal:repeat="item corrections">
+        <td tal:content="item/target">Test</td>
+        <td tal:content="item/label">Field</td>
+        <td tal:content="item/old">Old</td>
+        <td tal:content="item/new">New</td>
+        <td tal:content="item/user">User</td>
+        <td tal:content="item/when">Time</td>
+        <td tal:content="item/reason">Reason</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

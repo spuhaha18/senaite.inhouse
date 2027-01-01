@@ -1,0 +1,8 @@
+# Runs the tests in a new database that is deleted afterwards, see README.md
+services:
+  tests:
+    build: .
+    image: senaite-inhouse:0.1.0
+    environment:
+      TZ: Asia/Seoul
+    command: run src/senaite.inhouse/src/senaite/inhouse/tests/run.py

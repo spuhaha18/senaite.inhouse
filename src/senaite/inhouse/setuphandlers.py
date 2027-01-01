@@ -11,6 +11,9 @@ from senaite.core.permissions import TransitionReceiveSample
 from senaite.core.workflow import SAMPLE_WORKFLOW
 from senaite.inhouse import approval
 from senaite.inhouse import logger
+from senaite.inhouse import results
+
+PROFILE = "profile-senaite.inhouse:default"
 
 VIEW_PERMISSIONS = (View, AccessContentsInformation, ListFolderContents)
 
@@ -34,6 +37,7 @@ def post_install(portal_setup):
         logger.info("%s(%r)", setter, value)
         getattr(setup, setter)(value)
     setup_request_approval()
+    setup_result_approval()
 
 
 def post_uninstall(portal_setup):
@@ -68,12 +72,51 @@ def upgrade_to_4(portal_setup):
     logger.info("Stored the approved tests of %s samples", count)
 
 
+def upgrade_to_5(portal_setup):
+    """Add the settings and the final approval of results
+    """
+    for step in ("plone.app.registry", "controlpanel"):
+        portal_setup.runImportStepFromProfile(PROFILE, step)
+    setup_result_approval()
+
+
+def add_group(group_id, title):
+    groups = api.get_tool("portal_groups")
+    if not groups.getGroupById(group_id):
+        groups.addGroup(group_id, title=title)
+
+
+def setup_result_approval():
+    """Create the group of approvers and the transition to approve results
+    """
+    add_group(results.APPROVERS_GROUP, "결과 승인자")
+    update_workflow(
+        SAMPLE_WORKFLOW,
+        states={results.STATE: {"transitions": [results.APPROVE]}},
+        transitions={
+            results.APPROVE: get_approve_transition(
+                results.APPROVE, "Approve results"),
+        })
+
+
+def get_approve_transition(transition_id, title):
+    return {
+        "title": title,
+        "action": title,
+        # remains in the same state
+        "new_state": "",
+        "guard": {
+            "guard_permissions": "",
+            "guard_roles": "",
+            "guard_expr": get_guard(transition_id),
+        },
+    }
+
+
 def setup_request_approval():
     """Create the group of managers and the transition to approve requests
     """
-    groups = api.get_tool("portal_groups")
-    if not groups.getGroupById(approval.MANAGERS_GROUP):
-        groups.addGroup(approval.MANAGERS_GROUP, title="의뢰부서장")
+    add_group(approval.MANAGERS_GROUP, "의뢰부서장")
     # Open the list of samples to them. The samples are not stored there, so
     # they only see those they have the local role for.
     samples = api.get_portal().samples
@@ -95,17 +138,8 @@ def setup_request_approval():
         SAMPLE_WORKFLOW,
         states=states,
         transitions={
-            approval.APPROVE: {
-                "title": "Approve request",
-                "action": "Approve request",
-                # remains in the same state
-                "new_state": "",
-                "guard": {
-                    "guard_permissions": "",
-                    "guard_roles": "",
-                    "guard_expr": get_guard(approval.APPROVE),
-                },
-            },
+            approval.APPROVE: get_approve_transition(
+                approval.APPROVE, "Approve request"),
         })
     set_receive_guard(approval.RECEIVE)
 

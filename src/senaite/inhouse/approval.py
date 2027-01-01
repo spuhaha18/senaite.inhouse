@@ -209,8 +209,6 @@ class SampleGuard(object):
             if get_approval(self.context) is None:
                 return False
             return not needs_reapproval(self.context)
-        if action == "publish" and is_installed():
-            return not needs_reapproval(self.context)
         return True
 
     def is_date_sampled_valid(self):

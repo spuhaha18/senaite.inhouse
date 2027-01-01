@@ -1,0 +1,10 @@
+<?xml version="1.0"?>
+<object name="portal_controlpanel"
+        xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+        i18n:domain="senaite.core">
+  <configlet
+      title="In-house LIMS settings"
+      i18n:attributes="title"
+      action_id="senaite.inhouse"
+      remove="True" />
+</object>

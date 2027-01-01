@@ -1,0 +1,17 @@
+<?xml version="1.0"?>
+<object name="portal_controlpanel"
+        xmlns:i18n="http://xml.zope.org/namespaces/i18n"
+        i18n:domain="senaite.core">
+  <configlet
+      title="In-house LIMS settings"
+      i18n:attributes="title"
+      action_id="senaite.inhouse"
+      appId="senaite.inhouse"
+      category="Products"
+      condition_expr=""
+      icon_expr="string:++plone++senaite.core.static/assets/svg/setup.svg"
+      url_expr="string:${portal_url}/@@inhouse-controlpanel"
+      visible="True">
+    <permission>senaite.core: Manage Bika</permission>
+  </configlet>
+</object>

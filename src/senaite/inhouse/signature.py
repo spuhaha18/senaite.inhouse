@@ -20,6 +20,7 @@ from senaite.core.interfaces import IWorksheet
 from senaite.inhouse import approval
 from senaite.inhouse import logger
 from senaite.inhouse import request_form
+from senaite.inhouse import results
 from zope.annotation.interfaces import IAnnotations
 from zope.globalrequest import getRequest
 
@@ -32,6 +33,7 @@ MAX_FAILURES = 5
 LOCK_MINUTES = 15
 
 APPROVE = approval.APPROVE
+APPROVE_RESULTS = results.APPROVE
 
 # Meaning of the signature, by action
 MEANINGS = {
@@ -39,6 +41,7 @@ MEANINGS = {
     "verify": u"시험 결과를 검토하고 승인함",
     "multi_verify": u"시험 결과를 검토하고 승인함",
     "retest": u"시험 결과를 검토하고 재시험을 지시함",
+    APPROVE_RESULTS: u"검체의 시험 결과를 최종 승인함",
     "invalidate": u"검체의 결과를 무효화함",
     "retract": u"내용을 확인하고 철회함",
     "reject": u"내용을 확인하고 반려함",
@@ -49,6 +52,7 @@ TITLES = {
     "verify": u"결과 검토",
     "multi_verify": u"결과 검토",
     "retest": u"재시험",
+    APPROVE_RESULTS: u"결과 최종 승인",
     "invalidate": u"무효화",
     "retract": u"철회",
     "reject": u"반려",
@@ -64,7 +68,8 @@ ANALYSIS_ACTIONS = (
 )
 
 SIGNED_ACTIONS = {
-    "AnalysisRequest": (APPROVE, "invalidate", "retract", "reject"),
+    "AnalysisRequest": (
+        APPROVE, APPROVE_RESULTS, "invalidate", "retract", "reject"),
     "Worksheet": ("retract", ),
     "Analysis": ANALYSIS_ACTIONS,
     "DuplicateAnalysis": ANALYSIS_ACTIONS,
@@ -214,6 +219,8 @@ def after_transition(obj, event):
 
     if action == APPROVE:
         approval.store_tests(obj)
+    elif action == APPROVE_RESULTS:
+        results.store_approval(obj)
     elif action == "invalidate" and obj.getRetest():
         # The retest starts with the approval of this sample
         approval.store_tests(obj.getRetest())
