@@ -1,0 +1,92 @@
+<html xmlns="http://www.w3.org/1999/xhtml"
+      xmlns:tal="http://xml.zope.org/namespaces/tal"
+      xmlns:metal="http://xml.zope.org/namespaces/metal"
+      metal:use-macro="here/main_template/macros/master">
+<body>
+<metal:title fill-slot="content-title">
+  <h2>전자서명: <span tal:replace="view/title">Action</span></h2>
+</metal:title>
+<metal:description fill-slot="content-description"></metal:description>
+<metal:core fill-slot="content-core">
+  <div class="alert alert-danger" role="alert"
+       tal:condition="view/error" tal:content="view/error">Error</div>
+
+  <div class="card mb-3" tal:repeat="item view/get_requests">
+    <div class="card-header font-weight-bold" tal:content="item/name">ID</div>
+    <table class="table table-sm mb-0">
+      <tr tal:repeat="value item/fields">
+        <th class="w-25" tal:content="python: value[0]">Label</th>
+        <td tal:content="python: value[1]">Value</td>
+      </tr>
+      <tr>
+        <th class="w-25">시험항목</th>
+        <td tal:content="item/analyses">Tests</td>
+      </tr>
+      <tr tal:condition="item/recipients">
+        <th class="w-25">알림 받는 사람</th>
+        <td tal:content="item/recipients">Recipients</td>
+      </tr>
+    </table>
+  </div>
+
+  <table class="table table-sm table-bordered"
+         tal:define="results python: list(view.get_results())"
+         tal:condition="results">
+    <thead>
+      <tr><th>검체</th><th>시험항목</th><th>결과</th><th>단위</th><th>입력자</th></tr>
+    </thead>
+    <tbody>
+      <tr tal:repeat="item results">
+        <td tal:content="item/sample">Sample</td>
+        <td tal:content="item/title">Test</td>
+        <td tal:content="item/result">Result</td>
+        <td tal:content="item/unit">Unit</td>
+        <td tal:content="item/analyst">Analyst</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <form method="POST" id="sign-form" style="max-width: 40rem"
+        tal:attributes="action string:${context/absolute_url}/sign">
+    <input tal:replace="structure context/@@authenticator/authenticator" />
+    <input type="hidden" name="action" tal:attributes="value view/action" />
+    <input type="hidden" name="uids"
+           tal:attributes="value python: ','.join(view.uids)" />
+    <input type="hidden" name="came_from"
+           tal:attributes="value view/came_from" />
+    <input type="hidden" name="digest" tal:attributes="value view/digest" />
+
+    <tal:invalidation condition="view/is_invalidation">
+      <div class="form-group">
+        <label for="sign-reason" class="font-weight-bold">무효화 사유</label>
+        <textarea id="sign-reason" name="reason" rows="3" class="form-control"
+                  tal:content="request/form/reason|nothing"></textarea>
+      </div>
+      <div class="form-group">
+        <input type="checkbox" id="sign-notify" name="notify" value="1" checked="checked" />
+        <label for="sign-notify">이메일로 알리기</label>
+      </div>
+    </tal:invalidation>
+
+    <dl>
+      <dt>서명자</dt>
+      <dd tal:content="view/get_signer">Name</dd>
+      <dt>서명의 의미</dt>
+      <dd tal:content="view/meaning">Meaning</dd>
+    </dl>
+    <div class="form-group">
+      <label for="sign-password" class="font-weight-bold">비밀번호</label>
+      <input type="password" id="sign-password" name="password"
+             class="form-control" autocomplete="off" autofocus="autofocus" />
+      <small class="form-text text-muted">
+        LIMS 로그인 비밀번호를 다시 입력하면 위 내용에 서명합니다.
+      </small>
+    </div>
+    <button type="submit" name="button_sign" value="1"
+            class="btn btn-success">서명</button>
+    <button type="submit" name="button_cancel" value="1"
+            class="btn btn-outline-secondary">취소</button>
+  </form>
+</metal:core>
+</body>
+</html>

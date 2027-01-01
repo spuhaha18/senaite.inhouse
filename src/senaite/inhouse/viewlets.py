@@ -2,12 +2,14 @@
 
 from bika.lims import api
 from bika.lims.browser import ulocalized_time
+from bika.lims.interfaces import IAnalysisRequest
 from bika.lims.interfaces import IReceived
 from plone.app.layout.viewlets import ViewletBase
-from plone.protect.utils import addTokenToUrl
 from Products.Five.browser.pagetemplatefile import ViewPageTemplateFile
 from senaite.core.browser.viewlets.sample.not_sampled import NotSampledViewlet
 from senaite.inhouse import approval
+from senaite.inhouse import signature
+from senaite.inhouse.sign import get_sign_url
 
 
 class DateSampledViewlet(NotSampledViewlet):
@@ -50,7 +52,39 @@ class ApprovalViewlet(ViewletBase):
         return self.pending and approval.can_approve(self.context)
 
     def approve_url(self):
-        # Without the token, Plone asks for an additional confirmation
-        return addTokenToUrl("{}/content_status_modify?workflow_action={}"
-                             .format(api.get_url(self.context),
-                                     approval.APPROVE))
+        return get_sign_url(
+            approval.APPROVE, [self.context], api.get_url(self.context))
+
+
+class SignaturesViewlet(ViewletBase):
+    """Lists the signatures of a sample or worksheet and its analyses
+    """
+    index = ViewPageTemplateFile("templates/signatures.pt")
+
+    def get_signatures(self):
+        if IAnalysisRequest.providedBy(self.context):
+            analyses = self.context.getAnalyses(full_objects=True)
+        else:
+            analyses = self.context.getAnalyses()
+        items = []
+        for obj in [self.context] + list(analyses):
+            for item in signature.get_signatures(obj):
+                items.append((item["time"], self.get_info(obj, item)))
+        items.sort(key=lambda item: item[0])
+        return [info for time, info in items]
+
+    def get_info(self, obj, item):
+        target = api.get_title(obj)
+        if obj != self.context and not IAnalysisRequest.providedBy(
+                self.context):
+            target = "{} {}".format(api.get_id(api.get_parent(obj)), target)
+        return {
+            "target": api.safe_unicode(target),
+            "meaning": item["meaning"],
+            "signer": u"{} ({})".format(
+                item["fullname"], api.safe_unicode(item["user_id"])),
+            "time": ulocalized_time(
+                item["time"], long_format=True,
+                context=self.context, request=self.request),
+            "reason": item["reason"],
+        }

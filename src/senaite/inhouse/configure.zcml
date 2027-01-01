@@ -55,6 +55,120 @@
       permission="zope2.View"
       layer=".interfaces.ISenaiteInhouseLayer" />
 
+  <!-- Electronic signatures -->
+  <subscriber
+      for="*
+           Products.DCWorkflow.interfaces.IBeforeTransitionEvent"
+      handler=".signature.before_transition" />
+  <subscriber
+      for="*
+           Products.DCWorkflow.interfaces.IAfterTransitionEvent"
+      handler=".signature.after_transition" />
+  <browser:page
+      name="sign"
+      for="*"
+      class=".sign.SignView"
+      permission="zope2.View"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+  <browser:page
+      name="invalidate_samples"
+      for="*"
+      class=".sign.InvalidateRedirect"
+      permission="zope2.View"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+  <adapter
+      name="workflow_action_approve_request"
+      for="*
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignAction"
+      provides="bika.lims.interfaces.IWorkflowActionAdapter"
+      permission="zope.Public" />
+  <adapter
+      name="approve_request"
+      for="senaite.app.listing.interfaces.IListingView
+           *
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignListingTransition"
+      provides="senaite.app.listing.interfaces.IListingWorkflowTransition" />
+  <adapter
+      name="workflow_action_verify"
+      for="*
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignAction"
+      provides="bika.lims.interfaces.IWorkflowActionAdapter"
+      permission="zope.Public" />
+  <adapter
+      name="verify"
+      for="senaite.app.listing.interfaces.IListingView
+           *
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignListingTransition"
+      provides="senaite.app.listing.interfaces.IListingWorkflowTransition" />
+  <adapter
+      name="workflow_action_multi_verify"
+      for="*
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignAction"
+      provides="bika.lims.interfaces.IWorkflowActionAdapter"
+      permission="zope.Public" />
+  <adapter
+      name="multi_verify"
+      for="senaite.app.listing.interfaces.IListingView
+           *
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignListingTransition"
+      provides="senaite.app.listing.interfaces.IListingWorkflowTransition" />
+  <adapter
+      name="workflow_action_retest"
+      for="*
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignAction"
+      provides="bika.lims.interfaces.IWorkflowActionAdapter"
+      permission="zope.Public" />
+  <adapter
+      name="retest"
+      for="senaite.app.listing.interfaces.IListingView
+           *
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignListingTransition"
+      provides="senaite.app.listing.interfaces.IListingWorkflowTransition" />
+  <adapter
+      name="workflow_action_invalidate"
+      for="*
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignAction"
+      provides="bika.lims.interfaces.IWorkflowActionAdapter"
+      permission="zope.Public" />
+  <adapter
+      name="invalidate"
+      for="senaite.app.listing.interfaces.IListingView
+           *
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignListingTransition"
+      provides="senaite.app.listing.interfaces.IListingWorkflowTransition" />
+  <!-- The core has an own adapter for these -->
+  <adapter
+      name="retest"
+      for="senaite.app.listing.interfaces.IAjaxListingView
+           bika.lims.interfaces.analysis.IRequestAnalysis
+           .interfaces.ISenaiteInhouseLayer"
+      factory=".sign.SignListingTransition"
+      provides="senaite.app.listing.interfaces.IListingWorkflowTransition" />
+  <browser:viewlet
+      name="senaite.inhouse.signatures"
+      for="bika.lims.interfaces.IAnalysisRequest"
+      class=".viewlets.SignaturesViewlet"
+      manager="plone.app.layout.viewlets.interfaces.IBelowContent"
+      permission="zope2.View"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+  <browser:viewlet
+      name="senaite.inhouse.signatures"
+      for="bika.lims.interfaces.IWorksheet"
+      class=".viewlets.SignaturesViewlet"
+      manager="plone.app.layout.viewlets.interfaces.IBelowContent"
+      permission="zope2.View"
+      layer=".interfaces.ISenaiteInhouseLayer" />
+
   <!-- The core demands a permission for these pages that also opens others,
   such as the publication. Same roles here, plus the one of the managers. -->
   <permission

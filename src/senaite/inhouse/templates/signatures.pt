@@ -1,0 +1,19 @@
+<div class="my-3" id="signatures"
+     tal:define="signatures view/get_signatures"
+     tal:condition="signatures">
+  <h3>전자서명</h3>
+  <table class="table table-sm table-bordered">
+    <thead>
+      <tr><th>대상</th><th>서명의 의미</th><th>서명자</th><th>서명 일시</th><th>사유</th></tr>
+    </thead>
+    <tbody>
+      <tr tal:repeat="item signatures">
+        <td tal:content="item/target">Target</td>
+        <td tal:content="item/meaning">Meaning</td>
+        <td tal:content="item/signer">Signer</td>
+        <td tal:content="item/time">Time</td>
+        <td tal:content="item/reason">Reason</td>
+      </tr>
+    </tbody>
+  </table>
+</div>
